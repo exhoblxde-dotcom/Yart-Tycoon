@@ -55,6 +55,23 @@ body.legend-royal{--bg:#170b2c;--panel:#291442;--panel2:#40205f;--line:#e7c46e;-
 body.legend-void{--bg:#05030c;--panel:#100b20;--panel2:#1c1232;--line:#a98aff;--muted:#c8baff;background:radial-gradient(ellipse at 15% 10%,#32145c 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#160d35 0,transparent 42%),#05030c}
 .design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.design-card{background:#1e2940;border:1px solid #354361;border-radius:13px;padding:12px;min-width:0}.design-swatch{height:48px;border-radius:9px;margin-bottom:8px;border:2px solid #ffffff55}.design-card h3{margin:0 0 3px;font-size:14px}.design-card p{margin:0 0 8px;color:var(--muted);font-size:11px}.design-card button{width:100%;margin-top:5px;padding:7px}.design-card .fav{background:#59451b;border-color:#fbbf24}
 @media(max-width:520px){.left,.right{padding:15px}.two-col{grid-template-columns:1fr 1fr}.card{padding:11px}.buy{min-width:96px;padding:9px 8px}.tabs{gap:5px}.tab{padding:8px 9px;font-size:12px}.money{font-size:34px}}
+
+/* Fictional handheld energy gadget: compact rounded body with a short flat cap and amber status band. */
+.device{width:112px;height:300px;border-radius:23px;border-width:4px;background:linear-gradient(100deg,#263044,#101725 42%,#354056);box-shadow:inset 0 0 0 2px #aab4c855,0 24px 45px #0009}
+.device:before{inset:5px;border-radius:17px}
+.device:after{inset:7px;border-radius:15px}
+.mouth{top:-2px;left:25px;right:25px;height:39px;border-radius:8px 8px 5px 5px;background:linear-gradient(90deg,#111827,#46536a 48%,#111827);border:2px solid #8995aa;box-shadow:inset 0 -7px 8px #000b,0 4px 7px #0008}
+.mouth:before{left:5px;right:5px;top:5px;height:5px;border-radius:3px;background:linear-gradient(90deg,#1b2639,#64748b,#1b2639);border:0}
+.mouth:after{display:none}
+.window{left:7px;right:7px;top:72px;height:35px;border-radius:7px;border-width:3px;font-size:0;background:linear-gradient(90deg,#e0a928,#fff08a 24%,#c48a1d 55%,#f8d65d 78%,#9e6415);box-shadow:inset 0 0 12px #fff9,0 0 10px #f7c85a55}
+.window:before{inset:4px 8px auto;height:7px;border-radius:50%;opacity:.65}
+.blink-light{top:127px;width:12px;height:7px}
+.screenlabel{bottom:39px;font-size:9px;letter-spacing:.15em}
+.base{left:25px;right:25px;bottom:14px}
+/* Click feedback is an energy shimmer rather than a vapor/smoke effect. */
+.puff{border-radius:50%;filter:blur(2px);opacity:.5;animation:energyRise 1.05s ease-out forwards;background:radial-gradient(circle,#fff6b5 0 8%,#f7c85a99 20%,#70c8ff44 48%,transparent 72%)}
+.puff.rainbow{filter:blur(3px) saturate(1.8);opacity:.65}
+@keyframes energyRise{0%{transform:translateY(8px) scale(.25);opacity:0}18%{opacity:.7}100%{transform:translateY(-85px) scale(1.25);opacity:0}}
 </style></head>
 <body><div class="smoke-layer" id="smokeLayer" aria-hidden="true"></div>
 <main class="app">
