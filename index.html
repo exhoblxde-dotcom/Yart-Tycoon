@@ -720,6 +720,105 @@ body .tabs{gap:6px}
 body .tabs .tab{padding:5px 9px;font-size:13px}
 body .right .topline h2{font-size:24px}
 }
+/* ---- Design Studio ---- */
+.dq-head{font-size:14px}
+.design-card.dq{display:flex;flex-direction:column;gap:6px;position:relative}
+.design-card.dq h3{margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.04em}
+.design-card.dq .design-swatch{height:70px;position:relative;margin-bottom:2px;overflow:hidden}
+.design-card.dq .design-swatch.preview{filter:grayscale(.55) brightness(.95) contrast(.9)}
+.design-card.dq.ready .design-swatch.preview{filter:none}
+.dq-tag{position:absolute;left:6px;top:6px;background:var(--ink);color:var(--hazard);font-family:var(--marker);font-size:10px;letter-spacing:.08em;padding:2px 7px;border-radius:99px}
+.dq-story{font-style:italic;margin:0 0 2px!important;font-size:13px;opacity:.8}
+.dq-step{margin:3px 0}
+.dq-t{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600}
+.dq-t b{white-space:nowrap;font-family:var(--marker);font-weight:400}
+.dq-bar{height:11px;border:2.5px solid var(--ink);border-radius:99px;background:#d9d2ac;overflow:hidden;margin-top:2px}
+.dq-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--portal),var(--portal2));transition:width .4s}
+.dq-step.done .dq-bar i{background:linear-gradient(90deg,#ffd93b,#fff3a0)}
+.dq-btns{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:6px}
+.dq-btns button{width:100%}
+.design-card.dq.ready{box-shadow:5px 5px 0 var(--ink),0 0 0 4px var(--hazard);animation:dqglow 1.2s ease-in-out infinite alternate}
+@keyframes dqglow{from{box-shadow:5px 5px 0 var(--ink),0 0 0 4px var(--hazard)}to{box-shadow:5px 5px 0 var(--ink),0 0 0 4px var(--hazard),0 0 26px 6px #ffd93bcc}}
+@keyframes dqpulse{to{transform:scale(1.25)}}
+.design-card.dq.leg{background:linear-gradient(160deg,#f7f1d3,#ffe9a8)}
+.dq-btns .claim{background:var(--hazard);color:var(--ink);font-family:var(--display);font-size:19px;letter-spacing:.06em}
+.dq-next{display:flex;gap:12px;align-items:center}
+.dq-next .design-swatch{flex:0 0 80px;height:54px;margin:0}
+.dq-next span{font-size:13px}
+.tab.has-dot{position:relative}
+.tab.has-dot:after{content:'';position:absolute;right:-5px;top:-5px;width:15px;height:15px;border-radius:50%;background:#ff4d6d;border:3px solid var(--ink);animation:dqpulse .7s ease-in-out infinite alternate}
+.dz-reveal{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 45%,#97ce4c55,#0d1f1acc 70%);display:flex;align-items:center;justify-content:center;animation:dzfade .25s}
+.dz-card{background:var(--lab);color:var(--ink);border:5px solid var(--ink);border-radius:24px;box-shadow:9px 9px 0 var(--ink),0 0 0 5px var(--portal);padding:22px 28px;text-align:center;max-width:min(380px,90vw);animation:dzpop .45s cubic-bezier(.2,1.5,.4,1)}
+.dz-reveal.legend .dz-card{box-shadow:9px 9px 0 var(--ink),0 0 0 5px var(--hazard),0 0 60px #ffd93b99}
+.dz-k{font-family:var(--display);font-size:28px;letter-spacing:.07em;color:var(--portal);text-shadow:var(--outline),3px 3px 0 var(--ink)}
+.dz-sw{height:110px;border:4px solid var(--ink);border-radius:16px;margin:14px 0 10px;box-shadow:inset 0 0 0 3px #ffffff77}
+.dz-n{font-family:var(--display);font-size:30px;letter-spacing:.04em}
+.dz-d{font-size:14px;opacity:.8;margin:2px 0 14px}
+.dz-b{display:flex;gap:10px;justify-content:center}
+.dz-b button{font-family:var(--display);font-size:19px;letter-spacing:.05em;padding:8px 18px;border:4px solid var(--ink);border-radius:14px;background:var(--portal);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.dz-b button.ghost{background:var(--lab)}
+@keyframes dzpop{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+@keyframes dzfade{from{opacity:0}}
+#sndBtn{position:absolute;right:12px;top:12px;z-index:20;width:42px;height:42px;border-radius:50%;border:4px solid var(--ink);background:var(--lab);font-size:20px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--ink);padding:0}
+#sndBtn:hover{background:var(--portal)}
+.snd-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:600}
+.snd-row input[type=range]{flex:1;accent-color:#3fbf5a;max-width:220px}
+.snd-row input[type=checkbox]{width:20px;height:20px;accent-color:#3fbf5a}
+/* ---- living shop ---- */
+.panel.left{isolation:isolate}
+#scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#scene .sc-wrap{position:absolute}
+#scene #scStrands,#scene #scSvg{position:absolute;inset:0;width:100%;height:100%}
+#scene #scSky{position:absolute;left:0;top:0;width:100%}
+#scene .sc-vine{position:absolute;background-image:var(--shop);background-repeat:no-repeat;transform-origin:50% 0;
+ animation:scSway 6s ease-in-out infinite alternate;will-change:transform;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,#000 78%,transparent);
+ -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,#000 78%,transparent);mask-composite:intersect}
+@keyframes scSway{from{transform:skewX(var(--a))}to{transform:skewX(calc(var(--a) * -1))}}
+#scene .sc-dim{position:absolute;inset:0;background:#0b0816;opacity:0;pointer-events:none}
+#scene.off .sc-vine{animation:none}
+#scene.off #scSky,#scene.off .sc-fly,#scene.off .sc-glow{display:none}
+.sc-bulb{transition:opacity 1.2s;animation:scTw var(--d,4s) ease-in-out infinite alternate}
+.sc-bulb.buzz{animation:scBuzz .6s steps(1) 1}
+@keyframes scTw{from{filter:brightness(.82)}to{filter:brightness(1.12)}}
+@keyframes scBuzz{0%{filter:brightness(1.2)}15%{filter:brightness(.15)}30%{filter:brightness(1.1)}45%{filter:brightness(.2)}65%{filter:brightness(1)}80%{filter:brightness(.4)}100%{filter:brightness(1)}}
+.sc-crate{transition:opacity 1s}
+.sc-glow{animation:scPulse 5s ease-in-out infinite alternate;filter:blur(10px);transition:opacity 2s}
+@keyframes scPulse{from{transform:scale(.92)}to{transform:scale(1.08)}}
+.sc-glow{transform-box:fill-box;transform-origin:center}
+.sc-fly{animation-name:scDrift,scBlink;animation-iteration-count:infinite,infinite;animation-timing-function:ease-in-out,ease-in-out;animation-direction:alternate,alternate;filter:drop-shadow(0 0 4px #e8ff8a);transition:opacity 2s}
+@keyframes scDrift{to{transform:translate(var(--dx),var(--dy))}}
+@keyframes scBlink{from{opacity:.25}to{opacity:1}}
+#scNeon{transition:opacity 1.5s;filter:drop-shadow(0 0 5px #ff3fb4)}
+#scNeon .sc-neon-t{animation:scNeon 9s steps(1) infinite}
+@keyframes scNeon{0%,92%,96%,100%{opacity:1}93%{opacity:.35}94%{opacity:1}95%{opacity:.5}}
+#scNeon.rainbow{animation:scRb 8s linear infinite}
+@keyframes scRb{to{filter:drop-shadow(0 0 5px #ff3fb4) hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#scene .sc-vine,.sc-bulb,.sc-glow,.sc-fly{animation:none}}
+/* ---- Rebirth tree ---- */
+.rb-rank{background:var(--lab);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;margin-bottom:14px}
+.rb-rank-t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.rb-rank-t b{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.05em}
+.rb-rank-t span{font-size:13px;font-weight:600}
+.rb-rank .progress{height:12px;border:2.5px solid var(--ink);border-radius:99px;background:#d9d2ac;overflow:hidden}
+.rb-rank .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--portal),var(--portal2))}
+.rb-rank small{display:block;margin-top:5px;font-size:12px}
+.rb-branch{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;padding:6px 14px;background:var(--bc);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-.6deg)}
+.rb-branch span{font-family:var(--display);font-size:22px;letter-spacing:.06em}
+.rb-branch em{font-style:normal;font-family:var(--marker);font-size:12px}
+.card.rb-node{display:grid;grid-template-columns:66px 1fr auto;gap:12px;align-items:center}
+.rb-ic{width:62px;height:62px;border-radius:50%;border:3.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;align-items:center;justify-content:center;flex:0 0 62px}
+.rb-ic svg{width:48px;height:48px;overflow:visible}
+.rb-node.locked .rb-ic{filter:grayscale(.8) brightness(.9)}
+.rb-node.locked{opacity:.78}
+.rb-node.maxed{box-shadow:5px 5px 0 var(--ink),0 0 0 3px var(--hazard)}
+.rb-body h3{margin:0 0 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rb-body p{margin:2px 0;font-size:13px}
+.rb-pips{display:inline-flex;gap:3px}
+.rb-pips i{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink);background:#d9d2ac}
+.rb-pips i.on{background:var(--bc)}
+.rb-now{font-size:12.5px!important;color:#14503a}
+.rb-lock{color:#8a3b00;font-weight:700;font-size:12.5px!important}
 </style></head>
 <body><div class="smoke-layer" id="smokeLayer" aria-hidden="true"></div>
 <main class="app">
@@ -788,7 +887,7 @@ body .right .topline h2{font-size:24px}
 <div class="content" id="content"></div><div class="footer-note">Your progress saves automatically in this browser. <button id="importSave" style="padding:4px 8px;font-size:10px;margin-left:6px">Import desktop save</button><input id="saveFile" type="file" accept="application/json,.json" hidden><span style="display:block;margin-top:5px;font-size:9px;opacity:.62">Store photo: <a href="https://budgetpixel.com/images/plant-shop-interior-with-houseplants-972f3a00" target="_blank" rel="noopener">BudgetPixel AI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></div></section>
 </main><div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);const baseSkins=['blue','red','purple','green','orange'];const designDefs=[['aurora','Aurora Bloom','A shimmering aurora casing','special'],['inferno','Inferno Core','A blazing layered finish','special'],['glacier','Glacier Glass','A frosted ice finish','special'],['matrix','Matrix Circuit','Animated-looking digital circuitry','special'],['royal','Royal Relic','Gold and violet royal plating','special'],['void','Void Star','A deep-space finish','special'],['prism','Prismatic','A brilliant spectrum casing','special'],['ocean','Ocean Blue','Wave-pattern blue casing','special'],['crimson','Crimson Crossfire','Crossed crimson stripes','special'],['nebula','Nebula','Starfield purple casing','special'],['toxic','Toxic Rings','Radiating green rings','special'],['sunset','Sunset Layers','Warm layered stripes','special'],['chrome','Chrome Arcade','Polished metallic finish','special'],['arcade','Arcade Neon','Neon arcade pattern','special'],['legend_aurora','LEGENDARY · Celestial Aurora','Transforms the entire game into an aurora realm','legend'],['legend_inferno','LEGENDARY · Eternal Inferno','Transforms the entire game into an inferno realm','legend'],['legend_glacier','LEGENDARY · Frozen Cosmos','Transforms the entire game into an icy realm','legend'],['legend_matrix','LEGENDARY · Digital Overlord','Transforms the entire game into a digital realm','legend'],['legend_royal','LEGENDARY · Astral Monarch','Transforms the entire game into a royal realm','legend'],['legend_void','LEGENDARY · Event Horizon','Transforms the entire game into a cosmic void','legend']];const designById=id=>designDefs.find(d=>d[0]===id);$('device').dataset.skin=baseSkins[Math.floor(Math.random()*baseSkins.length)];const fmt=n=>{if(!Number.isFinite(n))return 'MAX';if(Math.abs(n)>=1e15)return (n/1e15).toFixed(2)+'Qa';if(Math.abs(n)>=1e12)return (n/1e12).toFixed(2)+'T';if(Math.abs(n)>=1e9)return (n/1e9).toFixed(2)+'B';if(Math.abs(n)>=1e6)return (n/1e6).toFixed(2)+'M';if(Math.abs(n)>=1e4)return (n/1e3).toFixed(1)+'k';return Math.floor(n).toLocaleString('en-US')};
+const $=id=>document.getElementById(id);const baseSkins=['blue','red','purple','green','orange'];const designDefs=[['aurora','Aurora Bloom','A shimmering aurora casing','special'],['inferno','Inferno Core','A blazing layered finish','special'],['glacier','Glacier Glass','A frosted ice finish','special'],['matrix','Matrix Circuit','Animated-looking digital circuitry','special'],['royal','Royal Relic','Gold and violet royal plating','special'],['void','Void Star','A deep-space finish','special'],['prism','Prismatic','A brilliant spectrum casing','special'],['ocean','Ocean Blue','Wave-pattern blue casing','special'],['crimson','Crimson Crossfire','Crossed crimson stripes','special'],['nebula','Nebula','Starfield purple casing','special'],['toxic','Toxic Rings','Radiating green rings','special'],['sunset','Sunset Layers','Warm layered stripes','special'],['chrome','Chrome Arcade','Polished metallic finish','special'],['arcade','Arcade Neon','Neon arcade pattern','special'],['legend_aurora','LEGENDARY · Celestial Aurora','Transforms the entire game into an aurora realm','legend'],['legend_inferno','LEGENDARY · Eternal Inferno','Transforms the entire game into an inferno realm','legend'],['legend_glacier','LEGENDARY · Frozen Cosmos','Transforms the entire game into an icy realm','legend'],['legend_matrix','LEGENDARY · Digital Overlord','Transforms the entire game into a digital realm','legend'],['legend_royal','LEGENDARY · Astral Monarch','Transforms the entire game into a royal realm','legend'],['legend_void','LEGENDARY · Event Horizon','Transforms the entire game into a cosmic void','legend']];const designById=id=>designDefs.find(d=>d[0]===id);$('device').dataset.skin=baseSkins[Math.floor(Math.random()*baseSkins.length)];const fmt=n=>{if(!Number.isFinite(n))return 'MAX';if(Math.abs(n)>=1e36)return n.toExponential(2).replace('e+','e');if(Math.abs(n)>=1e15){const S=['Qa','Qi','Sx','Sp','Oc','No','Dc'];let i=0,v=n/1e15;while(Math.abs(v)>=1000&&i<S.length-1){v/=1000;i++}return v.toFixed(2)+S[i]}if(Math.abs(n)>=1e12)return (n/1e12).toFixed(2)+'T';if(Math.abs(n)>=1e9)return (n/1e9).toFixed(2)+'B';if(Math.abs(n)>=1e6)return (n/1e6).toFixed(2)+'M';if(Math.abs(n)>=1e4)return (n/1e3).toFixed(1)+'k';return Math.floor(n).toLocaleString('en-US')};
 const passiveSpecs=[['passive_0','Intern Seller',1],['passive_1','Pop-Up Sellers',5],['passive_2','Veteran Sellers',25],['passive_3','Online Storefront',125],['passive_4','Sidewalk Yart Stand',625],['passive_5','Yart Dispensary',3125],['passive_6','Strain Lab',15625],['passive_7','Custom Strain Lab',78125],['passive_14','Celebrity Endorsements',390625],['passive_8','Mutant Plant Farm',1953125],['passive_9','Moon Greenhouse',9765625],['passive_15','Stellar Yarts',48828125],['passive_12','Alien Distributors',244140625],['passive_11','Intergalactic Yart Empire',1220703125],['passive_16','Parallel-Universe Franchise',6103515625],['passive_17','Time-Loop Subscriptions',30517578125],['passive_18','Black Hole Warehouse',152587890625],['passive_19','Cosmic Yart Council',762939453125],['passive_20','Reality Printer',3814697265625],['passive_21','The Yart Singularity',19073486328125]];
 const icons=[
 ['og','Yart OG','OG',0,'none',0,'The original. No gameplay bonus.','#e0b052'],
@@ -820,7 +919,7 @@ const achievements=[
 const nodes={legacy:['Yart Legacy',1,10,'+5% all income per level'],click:['Finger Strength',2,10,'+10% click income per level'],passive:['Production Lines',2,10,'+10% passive income per level'],discount:['Smart Spending',3,5,'-2% upgrade prices per level'],headstart:['Head Start',4,5,'+$10,000 starting cash per level after rebirth']};
 const clickTimes=[];const prefs={smoke:true,distortion:true};try{Object.assign(prefs,JSON.parse(localStorage.getItem('yart_tycoon_options')||'{}'))}catch(e){};const state={money:0,total_earned:0,run_earned:0,prestige_points:0,total_clicks:0,total_upgrades_bought:0,total_passive_levels_bought:0,total_prestiges:0,total_prestige_points_earned:0,style_credits:0,style_credit_milestones:0,completed_achievements:[],unlocked_icons:['og'],equipped_icons:['og'],prestige_nodes:{legacy:0,click:0,passive:0,discount:0,headstart:0},levels:Object.fromEntries([['stronger_yart',0],...passiveSpecs.map(x=>[x[0],0])]),multipliers:{},purchased_income:[],tab:'upgrades',charge:0,active:0,lockout:0,overdriveReadyAt:0,lastClick:0,streak:0,passiveFrac:0,passiveSoldFrac:0,smokeTimer:0,smokeLevel:0,blink:0,sold:0,total_sold:0,style_draws:0,unlocked_designs:[],favorite_designs:[],active_design:'',iconRollTimer:0,iconBoostUntil:0,iconBoostMult:1,factory_name:'YART TYCOON'};
 passiveSpecs.forEach(x=>state.levels[x[0]]=0);
-const saveKeys=['money','total_earned','run_earned','prestige_points','total_clicks','total_upgrades_bought','total_passive_levels_bought','total_prestiges','total_prestige_points_earned','style_credits','style_credit_milestones','completed_achievements','unlocked_icons','equipped_icons','prestige_nodes','levels','multipliers','purchased_income','sold','total_sold','style_draws','unlocked_designs','favorite_designs','active_design','overdriveReadyAt','factory_name','perks','icon_levels','overdrive_count','icon_system'];
+const saveKeys=['money','total_earned','run_earned','prestige_points','total_clicks','total_upgrades_bought','total_passive_levels_bought','total_prestiges','total_prestige_points_earned','style_credits','style_credit_milestones','completed_achievements','unlocked_icons','equipped_icons','prestige_nodes','levels','multipliers','purchased_income','sold','total_sold','style_draws','unlocked_designs','favorite_designs','active_design','overdriveReadyAt','factory_name','perks','icon_levels','overdrive_count','icon_system','rtree','rtree_v'];
 let isWiping=false;
 try{const old=JSON.parse(localStorage.getItem('yart_tycoon_browser_save')||'null');if(old)saveKeys.forEach(k=>{if(old[k]!==undefined)state[k]=old[k]});}catch(e){}
 // Sanitize old or malformed saves so one corrupt value cannot turn the income display into Infinity.
@@ -838,7 +937,7 @@ function randomDesign(){const pool=designDefs.filter(d=>d[3]==='special'&&!state
 function rollDesignGacha(){state.style_draws++;if(Math.random()<.01){const legends=designDefs.filter(d=>d[3]==='legend'&&!state.unlocked_designs.includes(d[0]));if(legends.length){const d=legends[Math.floor(Math.random()*legends.length)];state.unlocked_designs.push(d[0]);toast('★ LEGENDARY DESIGN! '+d[1]+' ★');save();return}}randomDesign();}
 function checkDesignMilestones(){while(state.style_draws<saleMilestones.length&&state.total_sold>=saleMilestones[state.style_draws]){toast('SALE MILESTONE REACHED · GACHA DRAW!');rollDesignGacha();}}
 
-if(Math.random()<.01){const available=designDefs.filter(d=>d[3]==='special'&&!state.unlocked_designs.includes(d[0]));if(available.length){const prize=available[Math.floor(Math.random()*available.length)];state.unlocked_designs.push(prize[0]);state.login_design_prize=prize[0];}}
+if(false){const available=designDefs.filter(d=>d[3]==='special'&&!state.unlocked_designs.includes(d[0]));if(available.length){const prize=available[Math.floor(Math.random()*available.length)];state.unlocked_designs.push(prize[0]);state.login_design_prize=prize[0];}}
 function save(){if(isWiping)return;try{const o={};saveKeys.forEach(k=>o[k]=state[k]);localStorage.setItem('yart_tycoon_browser_save',JSON.stringify(o))}catch(e){console.warn('Browser storage unavailable',e)}}if(state.login_design_prize)save();
 function updateFactoryName(){const el=$('factoryName');if(el)el.textContent=state.factory_name||'YART TYCOON';document.title=(state.factory_name||'YART TYCOON')+' · Tycoon';}
 function renameFactory(){const next=prompt('Name your factory:',state.factory_name||'YART TYCOON');if(next===null)return;const clean=next.trim().slice(0,28);if(!clean){toast('Factory name cannot be blank.');return}state.factory_name=clean;updateFactoryName();save();if(clean==='YART'){toast('SECRET ADMIN MODE UNLOCKED! Open Options.')}else toast('Factory renamed!');if(state.tab==='options')renderOptions();}
@@ -852,7 +951,7 @@ function passiveShare(id){const total=passiveBaseTotal();if(total<=0)return 0;co
 function perSecond(){const raw=passiveBaseTotal()*(1+(state.prestige_nodes.legacy||0)*.05)*(1+(state.prestige_nodes.passive||0)*.10)*(1+iconBonus('passive'))*(1+iconBonus('all'))*(1+achBonus('passive')+achBonus('all'))*(state.active>0?odMult():1)*iconProcMultiplier();return Number.isFinite(raw)?Math.min(raw,1e100):1e100}
 function discount(){return Math.max(.55,1-(state.prestige_nodes.discount||0)*.02-iconBonus('discount')-achBonus('discount'))}
 function prestigeReward(){return Math.floor(Math.pow(Math.max(0,state.run_earned)/1e6,.35)*(1+iconBonus('prestige')))}
-function priceClick(){return Math.max(1,Math.round(5*Math.pow(1.17,state.levels.stronger_yart)))}function pricePassive(x){return Math.max(1,Math.round(x[2]*7*Math.pow(1.16,state.levels[x[0]])))}
+function priceClick(){return Math.max(1,Math.round(5*Math.pow(1.17,state.levels.stronger_yart)))}function pricePassive(x){return Math.max(1,Math.round(x[2]*7*Math.pow(priceGrowth(),state.levels[x[0]])))}
 function metric(key){return ({clicks:state.total_clicks,total_earned:state.total_earned,upgrades:state.total_upgrades_bought,passive_levels:state.total_passive_levels_bought,prestiges:state.total_prestiges,prestige_points:state.total_prestige_points_earned})[key]||0}
 function checkAchievements(){let changed=false;for(const a of achievements){if(!state.completed_achievements.includes(a[0])&&metric(a[3])>=a[4]){state.completed_achievements.push(a[0]);changed=true;toast('Achievement unlocked: '+a[1]);}}if(changed)save()}
 function earn(n){state.money+=n;state.total_earned+=n;state.run_earned+=n;checkAchievements()}
@@ -860,16 +959,16 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');
 function popup(text,x,y,cls){const e=document.createElement('div');e.className='popup'+(cls?' '+cls:'');e.textContent=text;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),950)}
 function puff(x,y,rainbow=false,nozzle=false,sizeBoost=1){const host=$('smokeLayer');if(host.children.length>54)host.firstElementChild.remove();const e=document.createElement('div');e.className='puff'+(rainbow?' rainbow':'');const size=(48+Math.random()*82)*sizeBoost;e.style.width=size+'px';e.style.height=size+'px';e.style.left=(x-size/2)+'px';e.style.top=(y-size/2)+'px';e.style.background=rainbow?`radial-gradient(circle,hsla(${Math.random()*360},85%,72%,.48),transparent 72%)`:'radial-gradient(circle,#c5b6a488,#9b9aaa66,transparent 72%)';host.append(e);setTimeout(()=>e.remove(),6400)}
 function clickYart(){const now=performance.now()/1000;clickTimes.push(now);while(clickTimes.length&&now-clickTimes[0]>1)clickTimes.shift();const gap=state.lastClick?now-state.lastClick:99;state.lastClick=now;if(state.burstUntil&&now<state.burstUntil)state.burstCount=(state.burstCount||0)+1;else state.burstCount=1;state.burstUntil=now+1.35;if(state.burstCount>=5){state.blink=1.15;$('device').classList.add('blink')}
-let gain=perClick();const crit=Math.random()<critChance();if(crit)gain=Math.floor(gain*CRIT_MULT);earn(gain);state.total_clicks++;state.sold++;state.total_sold++;checkDesignMilestones();const rect=$('device').getBoundingClientRect();popup((crit?'CRIT! +$':'+$')+fmt(gain),rect.left+rect.width/2,rect.top+30,crit?'crit':'');if(prefs.smoke){const layerRect=$('smokeLayer').getBoundingClientRect();for(let i=0;i<2;i++)puff(rect.left+rect.width/2-layerRect.left+(Math.random()-.5)*70,rect.top+20-layerRect.top,false,false,.9)}$('device').style.setProperty('--scale','0.92');setTimeout(()=>$('device').style.setProperty('--scale','1'),90);updateUI();save()}
+let gain=perClick();const crit=Math.random()<critChance();if(crit)gain=Math.floor(gain*critMult());const jp=jackpotHit();if(jp)gain*=10;earn(gain);state.total_clicks++;state.sold++;state.total_sold++;checkDesignMilestones();const rect=$('device').getBoundingClientRect();popup((jp?'JACKPOT! +$':crit?'CRIT! +$':'+$')+fmt(gain),rect.left+rect.width/2,rect.top+30,(crit||jp)?'crit':'');if(prefs.smoke){const layerRect=$('smokeLayer').getBoundingClientRect();for(let i=0;i<2;i++)puff(rect.left+rect.width/2-layerRect.left+(Math.random()-.5)*70,rect.top+20-layerRect.top,false,false,.9)}$('device').style.setProperty('--scale','0.92');setTimeout(()=>$('device').style.setProperty('--scale','1'),90);updateUI();save()}
 $('device').addEventListener('click',clickYart);document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['BUTTON','INPUT'].includes(document.activeElement.tagName)){e.preventDefault();clickYart()}});
 function buyRepeat(id){let price;if(id==='stronger_yart')price=Math.floor(priceClick()*discount());else{const x=passiveSpecs.find(p=>p[0]===id);price=Math.floor(pricePassive(x)*discount())}if(state.money<price)return;state.money-=price;state.levels[id]++;state.total_upgrades_bought++;if(id!=='stronger_yart')state.total_passive_levels_bought++;checkAchievements();save();render();updateUI()}
 function buyMilestone(id,req,cost){const key=id+'_'+req;if(state.multipliers[key])return;const price=Math.max(1,Math.floor(cost*discount()));if(state.money<price)return;state.money-=price;state.multipliers[key]=1;state.total_upgrades_bought++;state.levels[id]=state.levels[id]; // multiplier count is calculated below
 state.multipliers[id]=(state.multipliers[id]||0)+1;checkAchievements();save();render();updateUI()}
 function buyIncome(i){const milestone=Math.pow(10,6+i*2),cost=milestone*100,price=Math.max(1,Math.floor(cost*discount()));if(state.run_earned<milestone||state.money<price||state.purchased_income.includes(i))return;state.money-=price;state.purchased_income.push(i);state.total_upgrades_bought++;checkAchievements();save();render();updateUI()}
-function doPrestige(){const reward=prestigeReward();if(reward<1||!confirm(`Rebirth now for ${reward} Prestige Points? Your current cash and normal upgrade levels will reset.`))return;state.prestige_points+=reward;state.total_prestiges++;state.total_prestige_points_earned+=reward;const milestones=Math.floor(state.total_prestige_points_earned/10);state.style_credits+=Math.max(0,milestones-state.style_credit_milestones)+2;state.style_credit_milestones=milestones;state.money=(state.prestige_nodes.headstart||0)*10000;state.run_earned=0;state.sold=0;state.levels.stronger_yart=0;passiveSpecs.forEach(x=>state.levels[x[0]]=0);state.multipliers={};state.purchased_income=[];state.perks=[];state.charge=0;state.active=0;state.smokeLevel=0;state.streak=0;checkAchievements();save();render();updateUI();toast(`Rebirth complete! +${reward} Prestige Points`)}
+function doPrestige(){const reward=prestigeReward();if(reward<1||!confirm(`Rebirth now for ${reward} Prestige Points? Your current cash and normal upgrade levels will reset.`))return;state.prestige_points+=reward;state.total_prestiges++;state.total_prestige_points_earned+=reward;const milestones=Math.floor(state.total_prestige_points_earned/10);state.style_credits+=Math.max(0,milestones-state.style_credit_milestones)+2+rbLv('style');state.style_credit_milestones=milestones;state.money=seedMoney();state.run_earned=0;state.sold=0;state.levels.stronger_yart=0;passiveSpecs.forEach(x=>state.levels[x[0]]=0);state.multipliers={};state.purchased_income=[];state.perks=keptPerks();state.charge=startCharge();state.active=0;state.smokeLevel=0;state.streak=0;rebirthStart();checkAchievements();save();render();updateUI();toast(`Rebirth complete! +${reward} Prestige Points`)}
 function buyNode(k){const n=nodes[k],lv=state.prestige_nodes[k]||0;if(lv>=n[2]||state.prestige_points<n[1])return;state.prestige_points-=n[1];state.prestige_nodes[k]=lv+1;save();render();updateUI()}
 function toggleIcon(id){const icon=icons.find(x=>x[0]===id);if(!state.unlocked_icons.includes(id)){if(state.style_credits<icon[3])return;state.style_credits-=icon[3];state.unlocked_icons.push(id);if(state.equipped_icons.length<3)state.equipped_icons.push(id)}else if(state.equipped_icons.includes(id)){if(state.equipped_icons.length>1)state.equipped_icons=state.equipped_icons.filter(x=>x!==id)}else if(state.equipped_icons.length<3)state.equipped_icons.push(id);else toast('You can equip up to 3 icons.');save();render();updateUI()}
-function setTab(tab){state.tab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('panelTitle').textContent=({upgrades:'Business Upgrades',prestige:'Prestige Tree',icons:'Yart Icons · Your Squad',designs:'Yart Designs',achievements:'Achievements',options:'Options'})[tab];render()}
+function setTab(tab){state.tab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('panelTitle').textContent=({upgrades:'Business Upgrades',prestige:'Multiverse Tree',icons:'Yart Icons · Your Squad',designs:'Yart Designs',achievements:'Achievements',options:'Options'})[tab];render()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function card(title,desc,button,disabled=false,cls='',price=null,lock=false){return `<article class="card"><div class="meta"><h3>${title}</h3><p>${desc}</p></div><button class="buy ${cls}" ${disabled?'disabled':''}${price!=null?` data-price="${price}"`:''}${lock?' data-lock="1"':''}>${button}</button></article>`}
 function renderUpgrades(){
@@ -893,7 +992,7 @@ function renderAchievements(){let html=`<div class="notice">Achievements grant p
 function renderDesigns(){let html=`<div class="notice"><b>Lifetime Yarts sold:</b> ${fmt(state.total_sold)} · <b>Draws earned:</b> ${state.style_draws}/${saleMilestones.length}<br>Earn one gacha draw at each milestone: ${saleMilestones.map(fmt).join(' · ')}. Every draw has a 1% chance to unlock a legendary full-screen theme. There is also a separate 1% chance to unlock a standard design whenever you enter the game.</div><div class="section-title">Next draw</div><div class="notice">${state.style_draws<saleMilestones.length?`${fmt(Math.max(0,saleMilestones[state.style_draws]-state.total_sold))} more lifetime sales until your next draw.`:'All currently listed sale milestones completed!'}</div><div class="section-title">Your collection · ${state.unlocked_designs.length}/${designDefs.length}</div><div class="design-grid">`;
 for(const d of [...designDefs].sort((a,b)=>Number(state.favorite_designs.includes(b[0]))-Number(state.favorite_designs.includes(a[0])))){const owned=state.unlocked_designs.includes(d[0]),fav=state.favorite_designs.includes(d[0]),active=state.active_design===d[0];let swatch=d[0].startsWith('legend_')?d[0].replace('legend_',''):d[0];html+=`<article class="design-card ${owned?'':'locked'}"><div class="design-swatch" style="background:${owned?`var(--swatch-${swatch},linear-gradient(120deg,#34415c,#111827))`:'linear-gradient(120deg,#30394d,#151b2a)'};${owned?`background:${designSwatch(d[0])}`:''}"></div><h3>${d[1]}</h3><p>${owned?d[2]:d[3]==='legend'?'??? · Legendary full-screen theme':'Locked · Gacha reward'}</p>${owned?`<button data-equip-design="${d[0]}">${active?'EQUIPPED':'EQUIP'}</button><button class="${fav?'fav':''}" data-fav-design="${d[0]}">${fav?'★ FAVORITED':'☆ FAVORITE'}</button>`:`<button disabled>LOCKED</button>`}</article>`}html+='</div>';$('content').innerHTML=html;document.querySelectorAll('[data-equip-design]').forEach(b=>b.onclick=()=>{state.active_design=b.dataset.equipDesign;applyDesign(state.active_design);save();renderDesigns()});document.querySelectorAll('[data-fav-design]').forEach(b=>b.onclick=()=>{const id=b.dataset.favDesign;if(state.favorite_designs.includes(id))state.favorite_designs=state.favorite_designs.filter(x=>x!==id);else state.favorite_designs.push(id);save();renderDesigns()});}
 function designSwatch(id){const d=id.replace('legend_','');const colors={aurora:'linear-gradient(120deg,#79ffe1,#3273d9,#783cc4,#ff9be8)',inferno:'repeating-linear-gradient(155deg,#ffdf79 0 9px,#f04a32 10px 20px,#7b163c 21px 31px)',glacier:'linear-gradient(135deg,#fff,#9ceaff,#397bb8)',matrix:'repeating-linear-gradient(90deg,#041b13 0 12px,#087b45 13px 15px)',royal:'linear-gradient(135deg,#fff0a8,#bd8a24,#6d35a8)',void:'radial-gradient(circle,#49277b,#080515)',prism:'conic-gradient(#ff4f83,#ffdb62,#53f0b0,#4ccaff,#a77bff,#ff4f83)',ocean:'linear-gradient(120deg,#9cecff,#167fc2,#07345f)',crimson:'linear-gradient(110deg,#ffb0b0,#b8173c,#510d2d)',nebula:'linear-gradient(125deg,#e9c0ff,#873bd4,#26105b)',toxic:'linear-gradient(115deg,#e1ff9c,#55b82d,#104b32)',sunset:'linear-gradient(120deg,#ffe99a,#ff8439,#a62970)',chrome:'linear-gradient(120deg,#eee,#69758c,#fff)',arcade:'linear-gradient(120deg,#ff4fe1,#39e7ff,#6b4dff)'};return colors[d]||'linear-gradient(120deg,#34415c,#111827)'}
-function renderOptions(){const remain=Math.max(0,state.overdriveReadyAt-Date.now());const cd=remain?`${Math.floor(remain/3600000)}h ${Math.floor((remain%3600000)/60000)}m ${Math.floor((remain%60000)/1000)}s`:'READY';$('content').innerHTML=`<div class="notice">Customize visual effects, learn the game, and manage your save data.</div><article class="card"><div class="meta"><h3>Smoke effects</h3><p>Show or hide the background and machine smoke animations.</p></div><button id="toggleSmoke">${prefs.smoke?'ON':'OFF'}</button></article><article class="card"><div class="meta"><h3>Overdrive red edge</h3><p>Toggle the pulsing red screen border during Overdrive.</p></div><button id="toggleDistortion">${prefs.distortion?'ON':'OFF'}</button></article><article class="card"><div class="meta"><h3>Overdrive cooldown</h3><p>One activation every hour. Current status: <b>${cd}</b></p></div></article><div class="section-title">How to play · Tutorial</div><div class="tutorial"><details open><summary>1. Click for cash</summary><p>Click the machine in the left panel (or press Space) to earn money. Stronger Yart upgrades increase the amount earned per click.</p></details><details><summary>2. Build passive income</summary><p>Buy the production upgrades in the Upgrades tab. Each level adds money per second. The percentage shown on each upgrade tells you how much of your total passive income that line currently produces.</p></details><details><summary>3. Single-purchase boosts</summary><p>Production milestones appear after you reach their level requirements and permanently double that production line. The +1% MPS purchases unlock as your run earnings approach their requirement; each adds 1% of your current passive income to every click. Business perks are single purchases too: they unlock as your run earnings grow and give percentage bonuses until you Rebirth.</p></details><details><summary>4. Overdrive</summary><p>Maintain at least 8 clicks per second to fill the charge meter. At full charge, Overdrive activates for a short income boost. It then has a one-hour cooldown. Smoke and the red edge effect can be toggled separately above.</p></details><details><summary>5. Prestige</summary><p>When you have enough run earnings, use Rebirth in the Prestige tab to reset normal cash and upgrades for Prestige Points. Spend those points in the permanent skill tree.</p></details><details><summary>6. Yart Icons and achievements</summary><p>Recruit crew members by hitting their goals (clicks, sales, Rebirths, Overdrives and more). Equip up to 3 at a time; slots 4 and 5 unlock at 3 and 10 Rebirths. Every crew member gives bonuses, and equipping 2 or more from the same crew triggers a bigger set bonus. Spend Style Credits ✦ to level them up to Lv.5. You earn credits from Rebirths, lifetime Prestige Points and every new recruit. Achievements also grant permanent bonuses when their goals are reached.</p></details><details><summary>7. Saving and wiping progress</summary><p>Your progress saves automatically in this browser. Use Import desktop save to load a save file. Wipe Save permanently resets this browser's game progress and visual preferences.</p></details></div>${state.factory_name==='YART'?'<div class="section-title">Secret factory controls</div><article class="card"><div class="meta"><h3>YART Admin Console</h3><p>Secret owner controls for your save.</p></div><button id="adminConsole" class="buy purple">OPEN CONSOLE</button></article>':''}<div class="section-title">Save management</div><article class="card"><div class="meta"><h3>Wipe all progress</h3><p>Permanently resets cash, upgrades, achievements, icons, prestige, cooldown, and saved preferences in this browser.</p></div><button class="danger" id="wipeProgress">WIPE SAVE</button></article>`;$('toggleSmoke').onclick=()=>{prefs.smoke=!prefs.smoke;localStorage.setItem('yart_tycoon_options',JSON.stringify(prefs));applyPrefs();renderOptions()};$('toggleDistortion').onclick=()=>{prefs.distortion=!prefs.distortion;localStorage.setItem('yart_tycoon_options',JSON.stringify(prefs));applyPrefs();renderOptions()};$('wipeProgress').onclick=()=>{const b=$('wipeProgress');if(b.dataset.armed!=='yes'){b.dataset.armed='yes';b.textContent='CONFIRM WIPE';toast('Click CONFIRM WIPE to reset all progress');return}isWiping=true;const fresh={money:0,total_earned:0,run_earned:0,prestige_points:0,total_clicks:0,total_upgrades_bought:0,total_passive_levels_bought:0,total_prestiges:0,total_prestige_points_earned:0,style_credits:0,style_credit_milestones:0,completed_achievements:[],unlocked_icons:['og'],equipped_icons:['og'],prestige_nodes:{legacy:0,click:0,passive:0,discount:0,headstart:0},levels:Object.fromEntries([['stronger_yart',0],...passiveSpecs.map(x=>[x[0],0])]),multipliers:{},purchased_income:[],tab:'upgrades',charge:0,active:0,lockout:0,overdriveReadyAt:0,lastClick:0,streak:0,passiveFrac:0,passiveSoldFrac:0,smokeTimer:0,smokeLevel:0,blink:0,sold:0,total_sold:0,style_draws:0,unlocked_designs:[],favorite_designs:[],active_design:'',iconRollTimer:0,iconBoostUntil:0,iconBoostMult:1,factory_name:'YART TYCOON',perks:[],icon_levels:{},overdrive_count:0,icon_system:2};Object.assign(state,fresh);prefs.smoke=true;prefs.distortion=true;try{localStorage.removeItem('yart_tycoon_browser_save');localStorage.removeItem('yart_tycoon_options')}catch(e){toast('Browser storage is blocked here; reset applies until the page closes.')}isWiping=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='upgrades'));$('panelTitle').textContent='Business Upgrades';render();applyPrefs();updateUI();save();toast('Save wiped. Fresh start!')};if($('adminConsole'))$('adminConsole').onclick=adminCheat}
+function renderOptions(){const remain=Math.max(0,state.overdriveReadyAt-Date.now());const cd=remain?`${Math.floor(remain/3600000)}h ${Math.floor((remain%3600000)/60000)}m ${Math.floor((remain%60000)/1000)}s`:'READY';$('content').innerHTML=`<div class="notice">Customize visual effects, learn the game, and manage your save data.</div><article class="card"><div class="meta"><h3>Smoke effects</h3><p>Show or hide the background and machine smoke animations.</p></div><button id="toggleSmoke">${prefs.smoke?'ON':'OFF'}</button></article><article class="card"><div class="meta"><h3>Overdrive red edge</h3><p>Toggle the pulsing red screen border during Overdrive.</p></div><button id="toggleDistortion">${prefs.distortion?'ON':'OFF'}</button></article><article class="card"><div class="meta"><h3>Overdrive cooldown</h3><p>One activation every hour. Current status: <b>${cd}</b></p></div></article><div class="section-title">How to play · Tutorial</div><div class="tutorial"><details open><summary>1. Click for cash</summary><p>Click the machine in the left panel (or press Space) to earn money. Stronger Yart upgrades increase the amount earned per click.</p></details><details><summary>2. Build passive income</summary><p>Buy the production upgrades in the Upgrades tab. Each level adds money per second. The percentage shown on each upgrade tells you how much of your total passive income that line currently produces.</p></details><details><summary>3. Single-purchase boosts</summary><p>Production milestones appear after you reach their level requirements and permanently double that production line. The +1% MPS purchases unlock as your run earnings approach their requirement; each adds 1% of your current passive income to every click. Business perks are single purchases too: they unlock as your run earnings grow and give percentage bonuses until you Rebirth.</p></details><details><summary>4. Overdrive</summary><p>Maintain at least 8 clicks per second to fill the charge meter. At full charge, Overdrive activates for a short income boost. It then has a one-hour cooldown. Smoke and the red edge effect can be toggled separately above.</p></details><details><summary>5. Prestige</summary><p>When you have enough run earnings, use Rebirth in the Prestige tab to reset normal cash and upgrades for Prestige Points. Spend those points in the permanent skill tree.</p></details><details><summary>6. Yart Icons and achievements</summary><p>Recruit crew members by hitting their goals (clicks, sales, Rebirths, Overdrives and more). Equip up to 3 at a time; slots 4 and 5 unlock at 3 and 10 Rebirths. Every crew member gives bonuses, and equipping 2 or more from the same crew triggers a bigger set bonus. Spend Style Credits ✦ to level them up to Lv.5. You earn credits from Rebirths, lifetime Prestige Points and every new recruit. Achievements also grant permanent bonuses when their goals are reached.</p></details><details><summary>7. Saving and wiping progress</summary><p>Your progress saves automatically in this browser. Use Import desktop save to load a save file. Wipe Save permanently resets this browser's game progress and visual preferences.</p></details></div>${state.factory_name==='YART'?'<div class="section-title">Secret factory controls</div><article class="card"><div class="meta"><h3>YART Admin Console</h3><p>Secret owner controls for your save.</p></div><button id="adminConsole" class="buy purple">OPEN CONSOLE</button></article>':''}<div class="section-title">Save management</div><article class="card"><div class="meta"><h3>Wipe all progress</h3><p>Permanently resets cash, upgrades, achievements, icons, prestige, cooldown, and saved preferences in this browser.</p></div><button class="danger" id="wipeProgress">WIPE SAVE</button></article>`;$('toggleSmoke').onclick=()=>{prefs.smoke=!prefs.smoke;localStorage.setItem('yart_tycoon_options',JSON.stringify(prefs));applyPrefs();renderOptions()};$('toggleDistortion').onclick=()=>{prefs.distortion=!prefs.distortion;localStorage.setItem('yart_tycoon_options',JSON.stringify(prefs));applyPrefs();renderOptions()};$('wipeProgress').onclick=()=>{const b=$('wipeProgress');if(b.dataset.armed!=='yes'){b.dataset.armed='yes';b.textContent='CONFIRM WIPE';toast('Click CONFIRM WIPE to reset all progress');return}isWiping=true;const fresh={money:0,total_earned:0,run_earned:0,prestige_points:0,total_clicks:0,total_upgrades_bought:0,total_passive_levels_bought:0,total_prestiges:0,total_prestige_points_earned:0,style_credits:0,style_credit_milestones:0,completed_achievements:[],unlocked_icons:['og'],equipped_icons:['og'],prestige_nodes:{legacy:0,click:0,passive:0,discount:0,headstart:0},levels:Object.fromEntries([['stronger_yart',0],...passiveSpecs.map(x=>[x[0],0])]),multipliers:{},purchased_income:[],tab:'upgrades',charge:0,active:0,lockout:0,overdriveReadyAt:0,lastClick:0,streak:0,passiveFrac:0,passiveSoldFrac:0,smokeTimer:0,smokeLevel:0,blink:0,sold:0,total_sold:0,style_draws:0,unlocked_designs:[],favorite_designs:[],active_design:'',iconRollTimer:0,iconBoostUntil:0,iconBoostMult:1,factory_name:'YART TYCOON',perks:[],icon_levels:{},overdrive_count:0,icon_system:2,rtree:{},rtree_v:1};Object.assign(state,fresh);prefs.smoke=true;prefs.distortion=true;try{localStorage.removeItem('yart_tycoon_browser_save');localStorage.removeItem('yart_tycoon_options')}catch(e){toast('Browser storage is blocked here; reset applies until the page closes.')}isWiping=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='upgrades'));$('panelTitle').textContent='Business Upgrades';render();applyPrefs();updateUI();save();toast('Save wiped. Fresh start!')};if($('adminConsole'))$('adminConsole').onclick=adminCheat}
 function applyPrefs(){document.body.classList.toggle('no-smoke',!prefs.smoke);document.body.classList.toggle('no-distortion',!prefs.distortion)}
 function render(){if(state.tab==='upgrades')renderUpgrades();if(state.tab==='prestige')renderPrestige();if(state.tab==='icons')renderIcons();if(state.tab==='designs')renderDesigns();if(state.tab==='achievements')renderAchievements();if(state.tab==='options')renderOptions()}
 function updateUI(){ $('money').textContent='$'+fmt(state.money);$('perClick').textContent='$'+fmt(perClick());$('perSecond').textContent='$'+fmt(perSecond())+'/s';$('sold').textContent=fmt(state.sold);$('pp').textContent=fmt(state.prestige_points);$('credits').textContent='✦ '+fmt(state.style_credits)+' Style Credits';$('runEarned').textContent='This run: $'+fmt(state.run_earned);$('lifetime').textContent='Lifetime: $'+fmt(state.total_earned);$('heatText').textContent=state.active>0?'ACTIVE':(Date.now()<state.overdriveReadyAt?'COOLDOWN':'READY');$('heatBar').style.width=(state.active>0?100:state.charge)+'%';$('smokeFill').style.height=(state.active>0?100:(state.smokeLevel||0))+'%';$('smokeText').textContent=Math.floor(state.active>0?100:(state.smokeLevel||0))+'%';const pct=state.active>0?100:(state.smokeLevel||0);const stage=state.active>0?'zooted':pct>=80?'zooted':pct>=60?'fried':pct>=40?'burnt':pct>=20?'baked':'toasted';$('smokeStage').textContent=stage;$('smokeMeter').classList.toggle('maxed',pct>=100);$('smokeMeter').classList.toggle('overdrive',state.active>0);document.body.classList.toggle('overdrive',state.active>0);applyPrefs();}
@@ -1154,12 +1253,15 @@ function avatarSVG(c){
   const brow=(x,inner)=>{let d;const o=inner;switch(K.brow){case'angry':d=`M${x-5*o} ${by-2} L${x+5*o} ${by+1.6}`;break;case'worried':d=`M${x-5*o} ${by+1.2} L${x+5*o} ${by-2}`;break;case'arch':d=`M${x-5} ${by+1.2} Q${x} ${by-3.5} ${x+5} ${by+.8}`;break;case'raised':d=`M${x-5} ${by-1} Q${x} ${by-4.5} ${x+5} ${by-1}`;break;default:d=`M${x-5} ${by+.4} Q${x} ${by-1.2} ${x+5} ${by+.4}`}return `<path d="${d}" fill="none" stroke="${BC}" stroke-width="${bt}" stroke-linecap="round"/>`};
   face+=brow(41.5,1)+brow(58.5,-1);
   /* eyes */
-  const eye=x=>{const y=42;switch(K.eyes){
-    case'happy':return `<path d="M${x-4.4} ${y+1.4} Q${x} ${y-4.2} ${x+4.4} ${y+1.4}" fill="none" ${ST}/>`;
-    case'tired':return `<path d="M${x-4.8} ${y-.6} Q${x} ${y-3.4} ${x+4.8} ${y-.6} Q${x} ${y+5} ${x-4.8} ${y-.6}Z" fill="#fff" ${TH}/><circle cx="${x+.4}" cy="${y+.9}" r="2" fill="${K.iris}"/><path d="M${x-5} ${y-.6} Q${x} ${y-3.6} ${x+5} ${y-.6}" fill="none" ${ST}/>`;
-    case'smug':return `<path d="M${x-4.8} ${y-.2} Q${x} ${y-2.6} ${x+4.8} ${y-.2} Q${x} ${y+5.2} ${x-4.8} ${y-.2}Z" fill="#fff" ${TH}/><circle cx="${x+.9}" cy="${y+1}" r="2.1" fill="${K.iris}"/><path d="M${x-5} ${y-.2} Q${x} ${y-3} ${x+5} ${y-.2}" fill="none" ${ST}/>`;
-    case'wide':return `<ellipse cx="${x}" cy="${y}" rx="5.3" ry="6" fill="#fff" ${TH}/><circle cx="${x+.6}" cy="${y+.6}" r="2.5" fill="${K.iris}"/><circle cx="${x+1.5}" cy="${y-.6}" r=".9" fill="#fff"/>`;
-    default:return `<ellipse cx="${x}" cy="${y}" rx="4.6" ry="5" fill="#fff" ${TH}/><circle cx="${x+.6}" cy="${y+.5}" r="2.2" fill="${K.iris}"/><circle cx="${x+1.4}" cy="${y-.5}" r=".8" fill="#fff"/>`}};
+  const eye=x=>{const y=42.4,id=`${u}e${Math.round(x)}`;
+    const vein=`<path d="M${x-6.4} ${y+.6} q2.4 -.8 4 .5 M${x+6.4} ${y+.6} q-2.4 -.8 -4 .5 M${x-5.5} ${y+4.2} q2 -1.2 3.4 -2.2 M${x+5.5} ${y+4.2} q-2 -1.2 -3.4 -2.2 M${x-1} ${y+6.3} q.6 -1.6 .2 -3" fill="none" stroke="#e0243c" stroke-width=".75" stroke-linecap="round"/>`;
+    return `<clipPath id="${id}"><ellipse cx="${x}" cy="${y}" rx="6.3" ry="6.2"/></clipPath>`
+     +`<ellipse cx="${x}" cy="${y}" rx="6.3" ry="6.2" fill="#fff3f1" ${TH}/>`
+     +`<g clip-path="url(#${id})"><ellipse cx="${x}" cy="${y}" rx="6.3" ry="6.2" fill="#ff3b4f" opacity=".32"/>${vein}`
+     +`<circle cx="${x+.5}" cy="${y+2.4}" r="3" fill="${K.iris}"/><circle cx="${x+.5}" cy="${y+2.6}" r="1.25" fill="#0d0d12"/><circle cx="${x+1.5}" cy="${y+1.5}" r=".95" fill="#fff"/>`
+     +`<path d="M${x-7.2} ${y-8} H${x+7.2} V${y+.5} Q${x} ${y+2.4} ${x-7.2} ${y+.5}Z" fill="${SK}"/></g>`
+     +`<path d="M${x-6.4} ${y+.5} Q${x} ${y+2.3} ${x+6.4} ${y+.5}" fill="none" ${ST}/>`
+     +`<path d="M${x-4.2} ${y+7.2} Q${x} ${y+8.6} ${x+4.2} ${y+7.2}" fill="none" stroke="${SKd}" stroke-width=".9" stroke-linecap="round" opacity=".7"/>`}; /* every squad member is, ahem, relaxed */
   face+=eye(41.5)+eye(58.5);
   if(K.lash)face+=`<path d="M36.8 40.5 L34.6 38.6 M37 43 L34.4 43 M63.2 40.5 L65.4 38.6 M63 43 L65.6 43" ${TH} fill="none"/>`;
   /* nose */
@@ -1182,10 +1284,10 @@ function avatarSVG(c){
   switch(K.glasses){
    case'round':face+=`<circle cx="41.5" cy="42" r="7" fill="#fff" opacity=".28"/><circle cx="58.5" cy="42" r="7" fill="#fff" opacity=".28"/><circle cx="41.5" cy="42" r="7" fill="none" stroke="${G}" stroke-width="2.2"/><circle cx="58.5" cy="42" r="7" fill="none" stroke="${G}" stroke-width="2.2"/><path d="M48.5 41 Q50 39.6 51.5 41 M34.5 41 L31 40 M65.5 41 L69 40" fill="none" stroke="${G}" stroke-width="2"/>`;break;
    case'square':face+=`<rect x="34" y="36.5" width="15" height="11" rx="3" fill="#fff" opacity=".28"/><rect x="51" y="36.5" width="15" height="11" rx="3" fill="#fff" opacity=".28"/><rect x="34" y="36.5" width="15" height="11" rx="3" fill="none" stroke="${G}" stroke-width="2.2"/><rect x="51" y="36.5" width="15" height="11" rx="3" fill="none" stroke="${G}" stroke-width="2.2"/><path d="M49 40 H51 M34 39 L31 38 M66 39 L69 38" fill="none" stroke="${G}" stroke-width="2"/>`;break;
-   case'shades':face+=`<path d="M32.5 37 H48.6 Q49.4 47 43 48 H38 Q32 46 32.5 37Z M51.4 37 H67.5 Q68 46 62 48 H57 Q50.6 47 51.4 37Z" fill="${G}" ${ST}/><path d="M48.6 39 H51.4" ${ST} fill="none"/><path d="M36 39.5 L40 39.5 M55 39.5 L59 39.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>`;break;
-   case'aviator':face+=`<path d="M32 37 H48.6 Q49 45 45 48.5 Q39 50 35 46 Q31.5 42 32 37Z M51.4 37 H68 Q68.5 42 65 46 Q61 50 55 48.5 Q51 45 51.4 37Z" fill="${G}" opacity=".88" ${ST}/><path d="M48.6 38.5 Q50 37 51.4 38.5" ${ST} fill="none"/><path d="M36 40 L40 40 M56 40 L60 40" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;break;
-   case'cateye':face+=`<path d="M32 40 L31 34.5 L36 36.6 H48.6 Q49.2 46 43 48 H38 Q32.4 46 32 40Z M68 40 L69 34.5 L64 36.6 H51.4 Q50.8 46 57 48 H62 Q67.6 46 68 40Z" fill="${G}" opacity=".92" ${ST}/><path d="M48.6 38 H51.4" ${ST} fill="none"/><path d="M37 40.5 L41 40.5 M59 40.5 L63 40.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;break;
-   case'visor':face+=`<path d="M29 37 Q50 32 71 37 L70 48 Q50 52 30 48Z" fill="${G}" opacity=".9" ${ST}/><path d="M36 41 Q50 38.5 64 41" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/>`;break;
+   case'shades':face+=`<path d="M32.5 37 H48.6 Q49.4 47 43 48 H38 Q32 46 32.5 37Z M51.4 37 H67.5 Q68 46 62 48 H57 Q50.6 47 51.4 37Z" fill="${G}" fill-opacity=".28" ${ST}/><path d="M48.6 39 H51.4" ${ST} fill="none"/><path d="M36 39.5 L40 39.5 M55 39.5 L59 39.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>`;break;
+   case'aviator':face+=`<path d="M32 37 H48.6 Q49 45 45 48.5 Q39 50 35 46 Q31.5 42 32 37Z M51.4 37 H68 Q68.5 42 65 46 Q61 50 55 48.5 Q51 45 51.4 37Z" fill="${G}" fill-opacity=".28" ${ST}/><path d="M48.6 38.5 Q50 37 51.4 38.5" ${ST} fill="none"/><path d="M36 40 L40 40 M56 40 L60 40" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;break;
+   case'cateye':face+=`<path d="M32 40 L31 34.5 L36 36.6 H48.6 Q49.2 46 43 48 H38 Q32.4 46 32 40Z M68 40 L69 34.5 L64 36.6 H51.4 Q50.8 46 57 48 H62 Q67.6 46 68 40Z" fill="${G}" fill-opacity=".28" ${ST}/><path d="M48.6 38 H51.4" ${ST} fill="none"/><path d="M37 40.5 L41 40.5 M59 40.5 L63 40.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;break;
+   case'visor':face+=`<path d="M29 37 Q50 32 71 37 L70 48 Q50 52 30 48Z" fill="${G}" fill-opacity=".28" ${ST}/><path d="M36 41 Q50 38.5 64 41" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/>`;break;
    case'monocle':face+=`<circle cx="58.5" cy="42" r="7.4" fill="#fff" opacity=".25"/><circle cx="58.5" cy="42" r="7.4" fill="none" stroke="#d6a93a" stroke-width="2"/><path d="M65 47 Q70 56 66 70" fill="none" stroke="#d6a93a" stroke-width="1.2"/>`;break;
   }
   /* hats / headwear */
@@ -1319,6 +1421,10 @@ const SETS={
  brand:{2:[['all',.05]],3:[['all',.12]],4:[['all',.20]],5:[['all',.30]]},
  board:{2:[['prestige',.08]],3:[['prestige',.15],['discount',.02]],4:[['prestige',.25],['discount',.04]],5:[['prestige',.40],['discount',.06],['all',.05]]}
 };
+
+/* squad buff: all member and crew-set bonuses are 1.5x */
+(function(){const B=1.5,sc=b=>{if(b[0]==='proc')return;b[1]=b[0]==='odtime'?Math.round(b[1]*B):+(b[1]*B).toFixed(3)};
+ROSTER.forEach(c=>c.bonuses.forEach(sc));Object.values(SETS).forEach(t=>Object.values(t).forEach(a=>a.forEach(sc)));})();
 const OLDCOST={runner:1,seller:1,broker:2,scholar:2,engineer:3,phantom:4,architect:4,royal:6,mogul:8,titan:9,ascendant:14,taxgoblin:2,intern:2,yapceo:3,microwave:4,possum:5,raccoon:7,lucky:3,yartzilla:10,cheese:8,auntie:12,yartzilla2:18};
 const KIND_ORDER=['click','passive','all','discount','crit','charge','odpower','odtime','odcd','prestige'];
 const KIND_COLOR={click:'#ffe45c',passive:'#c8ff8a',all:'#ffc4e3',discount:'#b9ecff',crit:'#ff9f9f',charge:'#ffb36b',odpower:'#ffb36b',odtime:'#d3a8ff',odcd:'#8ddcff',prestige:'#a6f0d8'};
@@ -1513,4 +1619,566 @@ function fit(){const z=document.querySelector('.device-zone');if(!z)return;
  const h=z.clientHeight;const k=Math.max(.4,Math.min(1,(h-14)/290));z.style.setProperty('--fit',k.toFixed(3))}
 addEventListener('resize',fit);try{new ResizeObserver(fit).observe(document.querySelector('.panel.left'))}catch(e){}
 fit();setTimeout(fit,300);})();
+/* ===== Design Studio: cosmetics are earned through commissions, not luck ===== */
+(function(){
+const _sum=()=>passiveSpecs.reduce((a,x)=>a+(state.levels[x[0]]||0),0);
+const _maxIconLv=()=>Math.max(1,...state.unlocked_icons.map(id=>Math.max(1,Math.floor((state.icon_levels&&state.icon_levels[id])||1))));
+const _bestSet=()=>{const c={};for(const id of state.equipped_icons){const r=ROSTER.find(x=>x.id===id);if(r)c[r.crew]=(c[r.crew]||0)+1}return Math.max(0,...Object.values(c))};
+const _crewDone=k=>ROSTER.filter(c=>c.crew===k).every(c=>state.unlocked_icons.includes(c.id))?1:0;
+const _rec=()=>state.unlocked_icons.length;
+const _lines=()=>passiveSpecs.filter(x=>(state.levels[x[0]]||0)>=1).length;
+const S=(t,v,n)=>({t,v,n});
+const Q={
+ /* ---- standard finishes: one goal each, each tests a different part of the game ---- */
+ ocean:{tag:'Warm-up',story:'The first finish every seller earns.',steps:[S('Click the yart',()=>state.total_clicks,1000)]},
+ sunset:{tag:'Builder',story:'A real operation has real staff.',steps:[S('Own production levels',_sum,25)]},
+ toxic:{tag:'Recruiter',story:'Every business starts with a crew.',steps:[S('Recruit squad members',_rec,3)]},
+ chrome:{tag:'Shopper',story:'Spend smart, shine harder.',steps:[S('Own Business Perks in one run',()=>(state.perks||[]).length,3)]},
+ arcade:{tag:'Thrill',story:'Feel the rush at least once.',steps:[S('Trigger Overdrive',()=>state.overdrive_count||0,1)]},
+ crimson:{tag:'Build',story:'Pile on the crits. Make every tap count.',steps:[S('Reach crit chance %',()=>Math.floor(critChance()*100),15)]},
+ nebula:{tag:'Volume',story:'A galaxy of satisfied customers.',steps:[S('Yarts sold',()=>state.total_sold,100000)]},
+ matrix:{tag:'Mentor',story:'Train one star until they glow.',steps:[S('Raise any squad member to Level',_maxIconLv,3)]},
+ glacier:{tag:'Collector',story:'Cool under pressure, decorated for it.',steps:[S('Complete achievements',()=>state.completed_achievements.length,10)]},
+ inferno:{tag:'Adrenaline',story:'Burn bright. Burn often.',steps:[S('Trigger Overdrive',()=>state.overdrive_count||0,5)]},
+ aurora:{tag:'Rebirth',story:'Step through the portal for the first time.',steps:[S('Rebirth',()=>state.total_prestiges,1)]},
+ royal:{tag:'Teamwork',story:'A crew that works as one.',steps:[S('Equip squad members from the same crew',_bestSet,3)]},
+ prism:{tag:'Full house',story:'Every color of the spectrum on your payroll.',steps:[S('Recruit squad members',_rec,12)]},
+ void:{tag:'Veteran',story:'You have seen the other side. Repeatedly.',steps:[S('Rebirth',()=>state.total_prestiges,3)]},
+ /* ---- legendary trials: three goals each ---- */
+ legend_aurora:{tag:'Trial',story:'Command the night shift through the portal.',steps:[S('Rebirth',()=>state.total_prestiges,10),S('Recruit the full Night Shift',()=>_crewDone('night'),1),S('Trigger Overdrive',()=>state.overdrive_count||0,25)]},
+ legend_inferno:{tag:'Trial',story:'Click like the world is ending.',steps:[S('Reach crit chance %',()=>Math.floor(critChance()*100),30),S('Yarts sold',()=>state.total_sold,1000000),S('Trigger Overdrive',()=>state.overdrive_count||0,50)]},
+ legend_glacier:{tag:'Trial',story:'Total control of your operation.',steps:[S('Business Perks in one run',()=>(state.perks||[]).length,20),S('Rebirth',()=>state.total_prestiges,5),S('Complete achievements',()=>state.completed_achievements.length,20)]},
+ legend_matrix:{tag:'Trial',story:'Master every line of the business.',steps:[S('Own production lines',_lines,20),S('Recruit squad members',_rec,20),S('Raise a squad member to Level',_maxIconLv,5)]},
+ legend_royal:{tag:'Trial',story:'The boardroom takes the throne.',steps:[S('Recruit the full Boardroom',()=>_crewDone('board'),1),S('Equip 5 from one crew',_bestSet,5),S('Lifetime earnings',()=>state.total_earned,1e12)]},
+ legend_void:{tag:'Trial',story:'Finish everything. Then do it again.',steps:[S('Rebirth',()=>state.total_prestiges,25),S('Recruit the whole squad',_rec,25),S('Own The Yart Singularity',()=>(state.levels.passive_21||0)>=1?1:0,1)]}
+};
+const prog=d=>{const q=Q[d[0]];if(!q)return 0;return q.steps.reduce((a,s)=>a+Math.min(1,Math.max(0,s.v()/s.n)),0)/q.steps.length};
+const isReady=d=>{const q=Q[d[0]];return !!q&&q.steps.every(s=>s.v()>=s.n)};
+const owned=d=>state.unlocked_designs.includes(d[0]);
+const f=n=>n>=1e4?fmt(n):Math.floor(n).toLocaleString('en-US');
+
+function claim(id){
+ const d=designById(id);if(!d||owned(d)||!isReady(d))return;
+ state.unlocked_designs.push(id);save();reveal(d);
+ if(!state.active_design)applyDesign(id);
+ renderDesigns();tabDot();
+}
+function reveal(d){
+ const old=document.querySelector('.dz-reveal');if(old)old.remove();
+ const el=document.createElement('div');el.className='dz-reveal'+(d[3]==='legend'?' legend':'');
+ el.innerHTML=`<div class="dz-card"><div class="dz-k">${d[3]==='legend'?'LEGENDARY FINISH':'NEW FINISH'} CLAIMED!</div><div class="dz-sw" style="background:${designSwatch(d[0])}"></div><div class="dz-n">${d[1].replace('LEGENDARY · ','')}</div><div class="dz-d">${d[2]}</div><div class="dz-b"><button data-a="eq">EQUIP NOW</button><button data-a="ok" class="ghost">LATER</button></div></div>`;
+ el.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='eq'){state.active_design=d[0];applyDesign(d[0]);save();if(state.tab==='designs')renderDesigns()}if(a==='eq'||a==='ok'||e.target===el)el.remove()});
+ document.body.appendChild(el);
+}
+function stepHTML(s){const v=Math.min(s.v(),s.n),p=Math.min(100,v/s.n*100);return `<div class="dq-step${v>=s.n?' done':''}"><div class="dq-t"><span>${v>=s.n?'✔ ':''}${s.t}</span><b>${f(v)} / ${f(s.n)}</b></div><div class="dq-bar"><i style="width:${p}%"></i></div></div>`}
+function cardHTML(d){
+ const q=Q[d[0]],own=owned(d),rdy=!own&&isReady(d),leg=d[3]==='legend';
+ const name=d[1].replace('LEGENDARY · ','');
+ const active=state.active_design===d[0],fav=state.favorite_designs.includes(d[0]);
+ let body,btn;
+ if(own){body=`<p>${d[2]}</p>`;btn=`<button data-equip-design="${d[0]}">${active?'EQUIPPED':'EQUIP'}</button><button class="${fav?'fav':''}" data-fav-design="${d[0]}">${fav?'★ FAVORITED':'☆ FAVORITE'}</button>`}
+ else{body=`<p class="dq-story">${q.story}</p>${q.steps.map(stepHTML).join('')}`;btn=rdy?`<button class="claim" data-claim="${d[0]}">★ CLAIM FINISH ★</button>`:`<button disabled>${Math.floor(prog(d)*100)}% COMPLETE</button>`}
+ return `<article class="design-card dq ${own?'':'locked'} ${rdy?'ready':''} ${leg?'leg':''}"><div class="design-swatch${own?'':' preview'}" style="background:${designSwatch(d[0])}">${own?'':`<span class="dq-tag">${leg?'★ LEGENDARY TRIAL':q.tag.toUpperCase()}</span>`}</div><h3>${name}</h3>${body}<div class="dq-btns">${btn}</div></article>`;
+}
+renderDesigns=function(){
+ const all=designDefs;
+ const std=all.filter(d=>d[3]!=='legend'),leg=all.filter(d=>d[3]==='legend');
+ const rdy=all.filter(d=>!owned(d)&&isReady(d));
+ const next=all.filter(d=>!owned(d)&&!isReady(d)).sort((a,b)=>prog(b)-prog(a))[0];
+ let h=`<div class="notice dq-head"><b>THE DESIGN STUDIO</b> · ${state.unlocked_designs.length}/${all.length} finishes<br>Every finish is a commission: complete its goal to claim it. No luck, no grind-for-currency. Goals are shown on each card, so pick one and go get it.</div>`;
+ if(rdy.length)h+=`<div class="section-title">Ready to claim · ${rdy.length}</div><div class="design-grid">${rdy.map(cardHTML).join('')}</div>`;
+ if(next){const q=Q[next[0]];h+=`<div class="section-title">Closest commission</div><div class="notice dq-next"><div class="design-swatch preview" style="background:${designSwatch(next[0])}"></div><div><b>${next[1].replace('LEGENDARY · ','')}</b><br><span>${q.steps.map(s=>`${s.t}: ${f(Math.min(s.v(),s.n))}/${f(s.n)}`).join(' · ')}</span></div></div>`}
+ h+=`<div class="section-title">Standard finishes · ${std.filter(owned).length}/${std.length}</div><div class="design-grid">${std.filter(d=>!rdy.includes(d)).sort((a,b)=>Number(owned(a))-Number(owned(b))||prog(b)-prog(a)).map(cardHTML).join('')}</div>`;
+ h+=`<div class="section-title">Legendary trials · ${leg.filter(owned).length}/${leg.length}</div><div class="notice">Legendary finishes redecorate the whole game. Each trial has three goals you must finish.</div><div class="design-grid">${leg.filter(d=>!rdy.includes(d)).sort((a,b)=>Number(owned(a))-Number(owned(b))||prog(b)-prog(a)).map(cardHTML).join('')}</div>`;
+ h+=`<div style="margin-top:12px"><button class="buy" id="dzDefault">USE DEFAULT LOOK</button></div>`;
+ $('content').innerHTML=h;
+ document.querySelectorAll('[data-equip-design]').forEach(b=>b.onclick=()=>{state.active_design=b.dataset.equipDesign;applyDesign(state.active_design);save();renderDesigns()});
+ document.querySelectorAll('[data-fav-design]').forEach(b=>b.onclick=()=>{const id=b.dataset.favDesign;if(state.favorite_designs.includes(id))state.favorite_designs=state.favorite_designs.filter(x=>x!==id);else state.favorite_designs.push(id);save();renderDesigns()});
+ document.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>claim(b.dataset.claim));
+ const dd=$('dzDefault');if(dd)dd.onclick=()=>{state.active_design='';applyDesign('');save();renderDesigns()};
+};
+/* the old luck-based system is retired */
+checkDesignMilestones=function(){};
+/* notifications */
+const told=new Set();let firstScan=true;
+function tabDot(){const n=designDefs.filter(d=>!owned(d)&&isReady(d)).length;const t=document.querySelector('.tab[data-tab="designs"]');if(t)t.classList.toggle('has-dot',n>0)}
+function scan(){
+ const nowReady=designDefs.filter(d=>!owned(d)&&isReady(d));
+ for(const d of nowReady){if(!told.has(d[0])){told.add(d[0]);if(!firstScan)toast('🎨 Design ready to claim: '+d[1].replace('LEGENDARY · ','')+'! Check the Designs tab.')}}
+ if(firstScan&&nowReady.length)toast('🎨 You have '+nowReady.length+' finish'+(nowReady.length>1?'es':'')+' ready to claim in the Designs tab!');
+ firstScan=false;tabDot();
+ if(state.tab==='designs'&&!document.querySelector('.dz-reveal')&&!document.querySelector('#content [data-claim]:active')){
+  const key=designDefs.map(d=>owned(d)?'o':isReady(d)?'r':'l').join('');
+  if(key!==scan.key){scan.key=key;renderDesigns()}
+  else document.querySelectorAll('.dq-step').length&&0;
+ }
+}
+setInterval(scan,1000);setTimeout(scan,400);
+window.__DESIGNS={Q,isReady,prog,claim};
+})();
+/* ===== Sound: everything is synthesized live with WebAudio (no files, no copyright) ===== */
+(function(){
+const KEY='yart_audio_v2';
+let P={sfx:true,music:true,sv:.7,mv:.5,track:'greenhouse'};
+try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let ctx=null,master,sfxBus,musBus,analyser,dryBus,verb,verbSend,delay,delaySend,padDuck,crackle;
+function reverbIR(sec){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}return b}
+function init(){
+ if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ ctx=new AC();master=ctx.createGain();master.gain.value=.9;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3.5;comp.attack.value=.01;comp.release.value=.25;
+ analyser=ctx.createAnalyser();analyser.fftSize=512;
+ master.connect(comp);comp.connect(analyser);analyser.connect(ctx.destination);
+ sfxBus=ctx.createGain();musBus=ctx.createGain();sfxBus.connect(master);musBus.connect(master);
+ /* music sends: warm reverb + dotted-eighth echo */
+ dryBus=ctx.createGain();dryBus.connect(musBus);
+ verb=ctx.createConvolver();verb.buffer=reverbIR(2.4);const vl=ctx.createBiquadFilter();vl.type='lowpass';vl.frequency.value=3800;verbSend=ctx.createGain();verbSend.gain.value=1;verbSend.connect(verb);verb.connect(vl);const vg=ctx.createGain();vg.gain.value=.55;vl.connect(vg);vg.connect(musBus);
+ delay=ctx.createDelay(1.5);delay.delayTime.value=.5;const fb=ctx.createGain();fb.gain.value=.36;const dl=ctx.createBiquadFilter();dl.type='lowpass';dl.frequency.value=2200;delaySend=ctx.createGain();delaySend.gain.value=1;delaySend.connect(delay);delay.connect(dl);dl.connect(fb);fb.connect(delay);dl.connect(musBus);dl.connect(verbSend);
+ padDuck=ctx.createGain();padDuck.connect(dryBus);padDuck.connect(verbSend);
+ /* vinyl crackle */
+ const n=ctx.sampleRate*3,cb=ctx.createBuffer(1,n,ctx.sampleRate),cd=cb.getChannelData(0);for(let i=0;i<n;i++){cd[i]=Math.random()<.0009?(Math.random()*2-1)*(.5+Math.random()):(Math.random()*2-1)*.012}
+ crackle=ctx.createBufferSource();crackle.buffer=cb;crackle.loop=true;const ch=ctx.createBiquadFilter();ch.type='highpass';ch.frequency.value=1500;const cg=ctx.createGain();cg.gain.value=.5;crackle.connect(ch);ch.connect(cg);cg.connect(musBus);crackle.start();
+ applyVol();
+ if(P.music)startMusic();
+}
+function applyVol(){if(!ctx)return;sfxBus.gain.value=P.sfx?P.sv*.8:0;musBus.gain.value=P.music?P.mv*.5:0}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function env(g,t,a,d,peak,end=.0001){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end,t+a+d)}
+function tone(o){
+ const t=o.t??ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();
+ osc.type=o.type||'sine';osc.frequency.setValueAtTime(o.f,t);if(o.f2)osc.frequency.exponentialRampToValueAtTime(o.f2,t+(o.a||.005)+(o.d||.1));
+ if(o.detune)osc.detune.value=o.detune;
+ env(g,t,o.a||.005,o.d||.1,o.v||.3);osc.connect(g);g.connect(o.dest||sfxBus);osc.start(t);osc.stop(t+(o.a||.005)+(o.d||.1)+.05);return g}
+function noise(t,d,v,f,dest,q,type){
+ const n=Math.floor(ctx.sampleRate*d),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+ const s=ctx.createBufferSource(),g=ctx.createGain(),fl=ctx.createBiquadFilter();s.buffer=b;fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q||1;
+ env(g,t,.002,d,v);s.connect(fl);fl.connect(g);g.connect(dest||sfxBus);s.start(t);s.stop(t+d+.02)}
+
+/* ---------- sound effects ---------- */
+let lastClick=0,combo=0;
+const SFX={
+ click(){const t=ctx.currentTime;combo=t-lastClick<.45?Math.min(combo+1,8):0;lastClick=t;
+  const f=520*Math.pow(2,[0,2,4,7,9,12,14,16,19][combo]/12);
+  tone({f,f2:f*.7,type:'triangle',a:.004,d:.09,v:.35,t});noise(t,.03,.18,3000)},
+ crit(){const t=ctx.currentTime;[0,4,7,12,16].forEach((n,i)=>tone({f:hz(76+n),type:'square',a:.003,d:.12,v:.13,t:t+i*.045}));
+  tone({f:1900,f2:5200,type:'sine',a:.01,d:.35,v:.12,t:t+.05});noise(t,.06,.3,5000)},
+ buy(){const t=ctx.currentTime;tone({f:660,type:'square',a:.003,d:.08,v:.16,t});tone({f:990,type:'square',a:.003,d:.16,v:.16,t:t+.07});noise(t+.07,.05,.12,6000)},
+ tab(){tone({f:900,f2:700,type:'triangle',a:.002,d:.04,v:.15})},
+ toast(){const t=ctx.currentTime;tone({f:784,type:'sine',a:.004,d:.12,v:.18,t});tone({f:1175,type:'sine',a:.004,d:.18,v:.14,t:t+.06})},
+ recruit(){const t=ctx.currentTime;[0,4,7,12].forEach((n,i)=>{tone({f:hz(67+n),type:'triangle',a:.005,d:.22,v:.22,t:t+i*.09});tone({f:hz(79+n),type:'sine',a:.005,d:.3,v:.08,t:t+i*.09})});
+  tone({f:hz(84),type:'sine',a:.01,d:.7,v:.14,t:t+.4})},
+ claim(){const t=ctx.currentTime;[[0,0],[7,.12],[12,.24],[16,.36],[19,.5],[24,.66]].forEach(([n,d])=>{tone({f:hz(67+n),type:'sawtooth',a:.006,d:.4,v:.1,t:t+d,detune:7});tone({f:hz(67+n),type:'square',a:.006,d:.3,v:.07,t:t+d,detune:-7})});
+  noise(t+.66,.5,.22,7000)},
+ overdrive(){const t=ctx.currentTime;tone({f:70,f2:35,type:'sine',a:.005,d:.5,v:.6,t});
+  const o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();o.type='sawtooth';fl.type='lowpass';fl.frequency.setValueAtTime(300,t);fl.frequency.exponentialRampToValueAtTime(6000,t+.9);
+  o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(880,t+.9);env(g,t,.05,.95,.22);o.connect(fl);fl.connect(g);g.connect(sfxBus);o.start(t);o.stop(t+1.1);
+  noise(t,.9,.25,2500,sfxBus,.6)},
+ portal(){const t=ctx.currentTime;
+  const o=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(1500,t+1.5);
+  lfo.frequency.value=14;lg.gain.value=60;lfo.connect(lg);lg.connect(o.frequency);env(g,t,.3,1.6,.34);o.connect(g);g.connect(sfxBus);o.start(t);lfo.start(t);o.stop(t+2);lfo.stop(t+2);
+  tone({f:2400,f2:200,type:'triangle',a:.02,d:1.2,v:.12,t:t+.9});noise(t+1,.9,.2,1200,sfxBus,.5);tone({f:50,f2:28,type:'sine',a:.01,d:1.2,v:.55,t:t+1.1})},
+ wipe(){const t=ctx.currentTime;tone({f:400,f2:60,type:'sawtooth',a:.005,d:.5,v:.2,t})},
+ thunder(){const t=ctx.currentTime;noise(t,2.6,.5,180,sfxBus,.4,'lowpass');noise(t+.05,1.2,.35,500,sfxBus,.5,'lowpass');tone({f:52,f2:30,type:'sine',a:.05,d:1.6,v:.35,t})}
+};
+function play(n){if(!ctx||!P.sfx||ctx.state!=='running')return;try{SFX[n]()}catch(e){}}
+
+/* ---------- music instruments ---------- */
+const trem=()=>null;
+function rhodes(n,t,dur,vel,dest){
+ const f=hz(n),c=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain(),g=ctx.createGain(),bell=ctx.createOscillator(),bg=ctx.createGain();
+ c.type='sine';m.type='sine';c.frequency.value=f;m.frequency.value=f;
+ mg.gain.setValueAtTime(f*1.9*vel,t);mg.gain.exponentialRampToValueAtTime(f*.12,t+.45);m.connect(mg);mg.connect(c.frequency);
+ bell.type='sine';bell.frequency.value=f*7;bg.gain.setValueAtTime(.05*vel,t);bg.gain.exponentialRampToValueAtTime(.0001,t+.12);bell.connect(bg);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2*vel+.02,t+.006);g.gain.exponentialRampToValueAtTime(.06*vel+.004,t+Math.min(.5,dur));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.35);
+ c.connect(g);bg.connect(g);g.connect(dest);c.start(t);m.start(t);bell.start(t);c.stop(t+dur+.4);m.stop(t+dur+.4);bell.stop(t+.2)}
+function pad(notes,t,dur,v){
+ notes.forEach((n,i)=>{[-7,0,7].forEach(dt=>{const o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz(n);o.detune.value=dt+(i-1.5)*2;
+  fl.type='lowpass';fl.frequency.setValueAtTime(380,t);fl.frequency.linearRampToValueAtTime(1100,t+dur*.5);fl.frequency.linearRampToValueAtTime(420,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.35);g.gain.linearRampToValueAtTime(.0001,t+dur);o.connect(fl);fl.connect(g);g.connect(padDuck);o.start(t);o.stop(t+dur+.1)})})}
+function bass(n,t,dur,v){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();o.type='sine';o2.type='triangle';o.frequency.value=hz(n);o2.frequency.value=hz(n);fl.type='lowpass';fl.frequency.value=420;
+ const g2=ctx.createGain();g2.gain.value=.35;o2.connect(g2);g2.connect(fl);o.connect(fl);fl.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(v*.55,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(dryBus);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+function kick(t,v){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(135,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);env(g,t,.003,.22,v);o.connect(g);g.connect(dryBus);o.start(t);o.stop(t+.3);
+ padDuck.gain.cancelScheduledValues(t);padDuck.gain.setValueAtTime(.3,t);padDuck.gain.linearRampToValueAtTime(1,t+.28)}
+function snare(t,v){noise(t,.16,v,2100,dryBus,.8);tone({f:200,f2:150,type:'triangle',a:.002,d:.1,v:v*.6,t,dest:dryBus});noise(t,.2,v*.25,900,verbSend,1)}
+function hat(t,v,open){noise(t,open?.2:.04,v,9000,dryBus,1.2,'highpass')}
+function lead(n,t,dur,v){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lf=ctx.createOscillator(),lg=ctx.createGain();o.type='triangle';o2.type='sine';o.frequency.value=hz(n);o2.frequency.value=hz(n+12);
+ lf.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(9,t+Math.min(.5,dur));lf.connect(lg);lg.connect(o.detune);lg.connect(o2.detune);
+ const g2=ctx.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);o.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v*.8,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.18);
+ g.connect(dryBus);g.connect(delaySend);g.connect(verbSend);o.start(t);o2.start(t);lf.start(t);o.stop(t+dur+.25);o2.stop(t+dur+.25);lf.stop(t+dur+.25)}
+
+/* ---------- music: composition ---------- */
+const C={
+ Am9:{b:45,k:[60,64,67,71]},Fmaj9:{b:41,k:[57,60,64,67]},Cmaj9:{b:48,k:[59,62,64,67]},G69:{b:43,k:[59,62,64,69]},
+ Dm9:{b:38,k:[60,64,65,69]},Em7:{b:40,k:[55,59,62,67]},E7:{b:40,k:[56,59,62,64]}};
+const FORM=[
+ ['Am9','Fmaj9','Cmaj9','G69','Am9','Fmaj9','Dm9','E7'],
+ ['Am9','Fmaj9','Cmaj9','G69','Am9','Fmaj9','Dm9','E7'],
+ ['Dm9','Em7','Fmaj9','Cmaj9','Dm9','Em7','Fmaj9','E7'],
+ ['Am9','Fmaj9','Cmaj9','G69','Am9','Fmaj9','Dm9','E7']];
+const SCALE=[0,2,4,5,7,9,11],EDOM=[0,4,8,11,2,9];/* C major tones; E7 uses E G# B D A */
+let seed=7;const rngS=s=>{seed=s;return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}};
+const RHY=[[0,3,6,10,12],[0,4,8,11],[2,6,8,14],[0,6,10],[0,2,6,8,12,14],[3,6,11]];
+function melodyBar(sec,bar,chord){
+ const r=rngS(1000+(sec===2?500:0)+bar*37);const out=[];const tmpl=RHY[Math.floor(r()*RHY.length)];
+ let deg=[4,5,3,2,4,5,6,3][bar]+(sec===2?1:0);
+ const pool=chord==='E7'?[64,68,71,74,76,80]:[60,62,64,67,69,71,72,74,76,79].filter(x=>SCALE.includes(x%12));
+ tmpl.forEach((st,i)=>{const mv=[-2,-1,-1,0,1,1,2][Math.floor(r()*7)];deg=Math.max(1,Math.min(pool.length-2,deg+mv));let n=pool[deg]+ (pool[deg]<66?12:0);
+  const last=i===tmpl.length-1;if(last&&chord!=='E7'){n=C[chord].k.find(k=>k%12===(pool[deg]%12))||n}
+  const next=tmpl[i+1]??16;out.push([st,Math.min(n,84),Math.max(2,next-st-(last?1:0))])});return out}
+let step=0,nextT=0,timer=null,barCount=0;
+const intensity=()=>{if(typeof state==='undefined')return 0;const rb=state.total_prestiges||0,s=state.total_sold||0;return rb>=5||s>2e6?3:rb>=2||s>2e5?2:rb>=1||s>2e4?1:0};
+const odOn=()=>typeof state!=='undefined'&&state.active>0;
+function schedGreenhouse(){
+ const od=odOn(),inten=Math.max(od?2:0,intensity());const bpm=od?92:76,sd=60/bpm/4;
+ while(nextT<ctx.currentTime+.4){
+  const s=step%16,bi=Math.floor(step/16),bar=bi%8,sec=Math.floor(bi/8)%4,name=FORM[sec][bar],ch=C[name];
+  const sw=(s%2===1)?sd*.22:0,t=nextT+sw;
+  if(s===0){ /* bar start */
+   if(inten>=1||sec>0)pad(ch.k.map(k=>k-12),nextT,sd*16,.016+inten*.004);
+   if(sec===3&&bar===0)verbSend.gain.value=1.2}
+  /* kick, snare, hats */
+  const kp=(bar%2?[0,7,10,14]:[0,7,10]);if(kp.includes(s))kick(t,s===0?.55:.38);
+  if(s===4||s===12)snare(t,.2);
+  if(od&&(s===14||s===15))snare(t,.08);
+  if(s%2===0)hat(t,(s%4===0?.05:.08)*(.7+Math.random()*.5),s===14&&bar%4===3);
+  if(od&&s%2===1)hat(t,.035,false);
+  /* bass follows the kick */
+  if(s===0)bass(ch.b,t,sd*6.5,.5);else if(s===7)bass(ch.b+(bar%2?7:12),t,sd*2.4,.36);else if(s===10)bass(ch.b,t,sd*3.4,.4);
+  /* rhodes comping */
+  const comp=sec===2?[0,3,8,11]:[0,6,10];
+  if(comp.includes(s)){const vel=(s===0?1:.78)*(.85+Math.random()*.3);ch.k.forEach((k,i)=>rhodes(k,t+i*.012,sd*(s===0?5:3),vel*.9,dryBus));ch.k.forEach((k,i)=>{if(i<2)rhodes(k,t+i*.012,sd*3,vel*.2,verbSend)})}
+  /* lead, introduced as you progress, always during Overdrive */
+  if((inten>=1&&(sec===1||sec===3))||inten>=3||od){const mel=melodyBar(sec,bar,name);mel.forEach(([st,n,len])=>{if(st===s)lead(n,t,len*sd,.075+(od?.02:0))})}
+  /* high bell sparkle */
+  if(inten>=3&&s===12&&bar%2===1)rhodes(ch.k[3]+24,t,.6,.3,delaySend);
+  nextT+=sd;step++}
+}
+function schedCosmic(){
+ const sd=60/60/4;const prog=['Am9','Fmaj9','Cmaj9','Em7'];
+ while(nextT<ctx.currentTime+.5){
+  const s=step%32,bar=Math.floor(step/32)%4,ch=C[prog[bar]],t=nextT;
+  if(s===0){pad(ch.k.map(k=>k-12),t,sd*32,.03);pad([ch.b+12,ch.b+19],t,sd*32,.02);bass(ch.b,t,sd*30,.42)}
+  if(s%4===0&&((step/4)|0)%3!==2){const r=rngS(bar*91+s);const k=ch.k[Math.floor(r()*4)]+12*(r()<.5?1:2);const g=ctx.createGain();g.gain.value=1;rhodes(k,t,sd*3,.55,verbSend);rhodes(k,t,sd*3,.3,delaySend)}
+  if(s===16&&bar%2===0)rhodes(ch.k[3]+24,t,2,.35,verbSend);
+  nextT+=sd;step++}
+}
+function sched(){if(!ctx||ctx.state!=='running')return;try{P.track==='cosmic'?schedCosmic():schedGreenhouse()}catch(e){console.warn(e)}}
+function startMusic(){if(!ctx||timer)return;step=0;nextT=ctx.currentTime+.15;timer=setInterval(sched,100)}
+function stopMusic(){clearInterval(timer);timer=null}
+
+/* ---------- wiring ---------- */
+function unlock(){init();if(ctx&&ctx.state==='suspended')ctx.resume()}
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,unlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else ctx.resume()});
+
+const _click=clickYart;clickYart=function(){const r=_click.apply(this,arguments);play('click');return r};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;
+ if(b.closest('.dz-reveal')||b.closest('.pfx-modal'))return;
+ if(b.classList.contains('tab')){play('tab');return}
+ if(b.classList.contains('buy')&&!b.disabled&&!b.hasAttribute('data-lock')){setTimeout(()=>play('buy'),0)}
+},true);
+const _toast=toast;toast=function(t){_toast.apply(this,arguments);if(/OVERDRIVE ACTIVATED/.test(t))play('overdrive');else if(/wiped/i.test(t))play('wipe');else if(!/RECRUIT|GACHA/i.test(t))play('toast')};
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;const c=n.className&&n.className.toString()||'';
+ if(c.includes('popup')&&c.includes('crit'))play('crit');
+ else if(c.includes('recruit-pop'))play('recruit');
+ else if(c.includes('dz-reveal'))play('claim');
+ else if(c.includes('pfx-portal')||c.includes('pfx-cover'))play('portal')}}).observe(document.body,{childList:true,subtree:true});
+
+/* ---------- controls ---------- */
+const btn=document.createElement('button');btn.id='sndBtn';btn.setAttribute('aria-label','Toggle sound');
+const paint=()=>{btn.textContent=(P.sfx||P.music)?'🔊':'🔇'};paint();
+btn.onclick=e=>{e.stopPropagation();const on=!(P.sfx||P.music);P.sfx=on;P.music=on;savePrefs();unlock();applyVol();if(on)startMusic();else stopMusic();paint();if(state.tab==='options')renderOptions()};
+document.querySelector('.panel.left').appendChild(btn);
+const _ro=renderOptions;renderOptions=function(){_ro.apply(this,arguments);const c=$('content');if(!c)return;
+ const d=document.createElement('article');d.className='card snd-card';
+ d.innerHTML=`<div><h3>Sound</h3><p>All sounds and music are generated live in your browser. Nothing to download.</p>
+ <label class="snd-row"><input type="checkbox" id="sndSfx" ${P.sfx?'checked':''}> Sound effects <input type="range" id="sndSv" min="0" max="1" step=".05" value="${P.sv}"></label>
+ <label class="snd-row"><input type="checkbox" id="sndMus" ${P.music?'checked':''}> Background music <input type="range" id="sndMv" min="0" max="1" step=".05" value="${P.mv}"></label>
+ <label class="snd-row">Track <select id="sndTrack"><option value="greenhouse" ${P.track==='greenhouse'?'selected':''}>Greenhouse Lo-Fi</option><option value="cosmic" ${P.track==='cosmic'?'selected':''}>Cosmic Drift (ambient)</option></select></label></div>`;
+ c.prepend(d);
+ $('sndSfx').onchange=e=>{P.sfx=e.target.checked;savePrefs();unlock();applyVol();paint()};
+ $('sndMus').onchange=e=>{P.music=e.target.checked;savePrefs();unlock();applyVol();if(P.music)startMusic();else stopMusic();paint()};
+ $('sndSv').oninput=e=>{P.sv=+e.target.value;savePrefs();applyVol()};
+ $('sndMv').oninput=e=>{P.mv=+e.target.value;savePrefs();applyVol()};
+ $('sndTrack').onchange=e=>{P.track=e.target.value;savePrefs();if(ctx&&P.music){stopMusic();startMusic()}};
+};
+window.__AUDIO={play,peak:()=>{if(!analyser)return 0;const a=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));return m},ctx:()=>ctx,P,melody:melodyBar};
+})();
+/* ===== Living shop: swaying vines, flickering lights, a skylight with weather and visitors, and a shop that grows with you ===== */
+(function(){
+const left=document.querySelector('.panel.left');if(!left)return;
+const W0=639,H0=941,NS='http://www.w3.org/2000/svg';
+let ON=true;try{const v=localStorage.getItem('yart_scene');if(v==='0')ON=false}catch(e){}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sc=document.createElement('div');sc.id='scene';
+sc.innerHTML=`<div class="sc-wrap" id="scWrap"><div id="scStrands"></div><canvas id="scSky"></canvas><svg id="scSvg" viewBox="0 0 ${W0} ${H0}" preserveAspectRatio="none"></svg><div class="sc-dim" id="scDim"></div></div>`;
+left.insertBefore(sc,left.firstChild);
+const wrap=sc.querySelector('#scWrap'),strands=sc.querySelector('#scStrands'),cv=sc.querySelector('#scSky'),svg=sc.querySelector('#scSvg'),dim=sc.querySelector('#scDim');
+const ctx=cv.getContext('2d');
+let K=1,DPR=Math.min(2,window.devicePixelRatio||1);
+const SKY_H=172;
+
+/* ---- swaying vines: clones of the shop picture, clipped to each vine and rocked from the top ---- */
+const VINES=[['A',106,332,46,100,.9,5.6],['B',338,238,58,185,.8,6.8],['C',402,332,92,140,1.0,5.1],['D',240,428,56,130,1.1,6.2],['E',207,330,86,82,1.2,4.8]];
+let shopUrl='';
+function grabUrl(){const bg=getComputedStyle(left).backgroundImage;const m=[...bg.matchAll(/url\((?:"|')?([^"')]+)(?:"|')?\)/g)];shopUrl=m.length?m[m.length-1][1]:''}
+function buildVines(){
+ strands.innerHTML='';if(!shopUrl)return;sc.style.setProperty('--shop',`url("${shopUrl}")`);
+ VINES.forEach(([id,x,y,w,h,a,dur],i)=>{const d=document.createElement('div');d.className='sc-vine';
+  d.style.cssText=`left:${x/W0*100}%;top:${y/H0*100}%;width:${w/W0*100}%;height:${h/H0*100}%;background-size:${W0/w*100}% ${H0/h*100}%;background-position:${x/(W0-w)*100}% ${y/(H0-h)*100}%;--a:${a}deg;animation-duration:${dur}s;animation-delay:${-i*1.7}s`;
+  d.dataset.cy=(y+h/2)/H0;strands.appendChild(d)});
+ tint()}
+function tint(){const ph=left.clientHeight,wt=parseFloat(wrap.style.top)||0,wh=parseFloat(wrap.style.height)||ph;
+ strands.querySelectorAll('.sc-vine').forEach(d=>{const f=Math.min(1,Math.max(0,(wt+(+d.dataset.cy)*wh)/ph));const a=f<.46?.20-.10*(f/.46):.10+.18*((f-.46)/.54);d.style.filter=`brightness(${(1-a*.93).toFixed(3)}) saturate(1.02)`})}
+
+function layout(){
+ const w=left.clientWidth,h=left.clientHeight;if(!w||!h)return;
+ K=Math.max(w/W0,h/H0);wrap.style.width=W0*K+'px';wrap.style.height=H0*K+'px';wrap.style.left=(w-W0*K)/2+'px';wrap.style.top=(h-H0*K)/2+'px';
+ cv.width=Math.round(W0*K*DPR);cv.height=Math.round(SKY_H*K*DPR);cv.style.height=(SKY_H/H0*100)+'%';
+ tint();drawSky(performance.now()/1000,true)}
+
+/* ---- svg furniture: fairy lights, neon sign, crates, glows, fireflies ---- */
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const defs=el('defs',{});
+defs.innerHTML=`<radialGradient id="scGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="scBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>`;
+const gGlow=el('g',{id:'scGlows','style':'mix-blend-mode:screen'}),gLights=el('g',{}),gNeon=el('g',{id:'scNeon',opacity:0}),gCrates=el('g',{}),gFlies=el('g',{style:'mix-blend-mode:screen'});
+/* plant glows */
+const GLOWS=[[50,300,'#7dffb0'],[150,285,'#7dffd8'],[250,300,'#ff9ee6'],[430,300,'#b7ff7d'],[540,300,'#7dffd8'],[610,300,'#ffe08a'],[60,470,'#b7ff7d'],[220,470,'#ff9ee6'],[370,465,'#7dffd8'],[540,470,'#b7ff7d']].map(([x,y,c],i)=>{const g=el('ellipse',{cx:x,cy:y,rx:46,ry:34,fill:c,opacity:0,class:'sc-glow',style:`animation-delay:${-i*1.3}s`},gGlow);return g});
+/* fairy lights: three swags under the skylight frame */
+const SW=[[0,196,220,196,14],[220,196,430,196,16],[430,196,639,196,14]];
+const bulbs=[];const COLS=['#ffe27a','#ff9ee6','#8ef7c4','#ffb36b','#a6e8ff'];
+SW.forEach(([x1,y1,x2,y2,sag])=>{el('path',{d:`M${x1} ${y1-2} Q${(x1+x2)/2} ${y1+sag*2-2} ${x2} ${y2-2}`,fill:'none',stroke:'#0d1f1a','stroke-width':1.6},gLights)});
+const NB=24;
+const order=(()=>{const o=[];for(let i=0;i<NB;i++){let r=0,v=i;for(let b=0;b<5;b++){r=(r<<1)|(v&1);v>>=1}o.push(r)}return [...Array(NB).keys()].sort((a,b)=>o[a]-o[b])})();
+for(let i=0;i<NB;i++){const seg=Math.floor(i/8),k=(i%8+.5)/8,[x1,y1,x2,y2,sag]=SW[seg],t=k;const x=x1+(x2-x1)*t,y=(1-t)*(1-t)*(y1-2)+2*t*(1-t)*(y1+sag*2-2)+t*t*(y2-2);
+ const g=el('g',{class:'sc-bulb',style:`--d:${3+Math.random()*4}s;animation-delay:${-Math.random()*5}s`,opacity:0},gLights);
+ const c=COLS[i%COLS.length];el('circle',{cx:x,cy:y+5,r:9,fill:c,opacity:.45,filter:'url(#scBlur)'},g);el('ellipse',{cx:x,cy:y+4,rx:2.8,ry:3.8,fill:c,stroke:'#0d1f1a','stroke-width':1.2},g);el('rect',{x:x-1.4,y:y-.5,width:2.8,height:2.4,fill:'#0d1f1a'},g);bulbs.push(g)}
+/* neon sign */
+el('path',{d:'M494 168 L502 180 M570 168 L562 180',stroke:'#0d1f1a','stroke-width':2.2,fill:'none'},gNeon);
+el('rect',{x:478,y:178,width:108,height:38,rx:8,fill:'#13222a',stroke:'#0d1f1a','stroke-width':3},gNeon);
+el('rect',{x:483,y:183,width:98,height:28,rx:5,fill:'none',stroke:'#ff5fc4','stroke-width':1.6,opacity:.8,class:'sc-neon-t'},gNeon);
+const nt=el('text',{x:532,y:209,'text-anchor':'middle','font-size':27,'letter-spacing':3,fill:'#ffd9f4',stroke:'#ff3fb4','stroke-width':.8,class:'sc-neon-t','style':'font-family:var(--display),Bangers,Impact,sans-serif'},gNeon);nt.textContent='YART';
+const ng=el('text',{x:532,y:209,'text-anchor':'middle','font-size':27,'letter-spacing':3,fill:'#ff3fb4',opacity:.5,filter:'url(#scBlur)','style':'font-family:var(--display),Bangers,Impact,sans-serif'},gNeon);ng.textContent='YART';
+const star=el('text',{x:574,y:195,'font-size':13,fill:'#ffe45c',opacity:0,'text-anchor':'middle'},gNeon);star.textContent='★';
+/* crates on the counter */
+const CR=[[505,0],[537,0],[569,0],[521,1],[553,1],[537,2]];
+const crates=CR.map(([x,l])=>{const y=616-(l+1)*23,g=el('g',{opacity:0,class:'sc-crate'},gCrates);
+ el('rect',{x,y,width:30,height:22,rx:2,fill:'#e8c98a',stroke:'#0d1f1a','stroke-width':2.2},g);el('rect',{x:x+11,y,width:8,height:22,fill:'#3fbf5a',stroke:'#0d1f1a','stroke-width':1.6},g);el('path',{d:`M${x+3} ${y+6} H${x+9}`,stroke:'#0d1f1a','stroke-width':1.4},g);return g});
+/* fireflies */
+const flies=[];for(let i=0;i<14;i++){const f=el('circle',{cx:60+Math.random()*520,cy:250+Math.random()*500,r:2.2,fill:'#e8ff8a',opacity:0,class:'sc-fly',style:`--dx:${(Math.random()*60-30).toFixed(0)}px;--dy:${(Math.random()*50-35).toFixed(0)}px;animation-duration:${6+Math.random()*7}s,${2+Math.random()*3}s;animation-delay:${-Math.random()*8}s,${-Math.random()*4}s`},gFlies);flies.push(f)}
+
+/* ---- progress: the shop changes with the player ---- */
+let lastSig='';
+function progress(){
+ if(typeof state==='undefined')return;
+ const lines=passiveSpecs.filter(x=>(state.levels[x[0]]||0)>0).length;
+ const sold=state.total_sold||0,rb=state.total_prestiges||0,perks=(state.perks||[]).length;
+ const nB=Math.min(NB,2+Math.round(lines*1.1)),nC=Math.min(CR.length,Math.max(0,Math.floor(Math.log10(Math.max(1,sold/20))*1.1)));
+ const nF=Math.min(14,rb*2+Math.floor(perks/6)),nG=rb>=2?Math.min(GLOWS.length,rb):0;
+ const sig=[nB,nC,nF,nG,rb>=1,rb>=5,rb>=15].join();if(sig===lastSig)return;lastSig=sig;
+ order.forEach((idx,n)=>bulbs[idx].setAttribute('opacity',n<nB?1:0));
+ crates.forEach((c,i)=>c.setAttribute('opacity',i<nC?1:0));
+ flies.forEach((f,i)=>f.setAttribute('opacity',i<nF?.9:0));
+ GLOWS.forEach((g,i)=>g.setAttribute('opacity',i<nG?.2:0));
+ gNeon.setAttribute('opacity',rb>=1?1:0);star.setAttribute('opacity',rb>=5?1:0);gNeon.classList.toggle('rainbow',rb>=15);
+}
+
+/* ---- random flickers: a couple of bulbs, and now and then the whole room ---- */
+function flickerLoop(){
+ if(!ON||RM)return setTimeout(flickerLoop,4000);
+ const vis=bulbs.filter(b=>b.getAttribute('opacity')==='1');
+ if(vis.length&&Math.random()<.8){const b=vis[Math.floor(Math.random()*vis.length)];b.classList.add('buzz');setTimeout(()=>b.classList.remove('buzz'),600)}
+ if(Math.random()<.16){let n=0;const seq=[.16,.02,.2,.04,0];(function s(){dim.style.opacity=seq[n++];if(n<seq.length)setTimeout(s,60+Math.random()*60)})()}
+ setTimeout(flickerLoop,4500+Math.random()*9000)}
+
+/* ---- the skylight ---- */
+const PANES=[[[0,0],[101,0],[150,156],[12,150],[0,134]],[[131,0],[519,0],[473,158],[168,158]],[[549,0],[639,0],[639,158],[494,158]]];
+const STARS=Array.from({length:70},()=>({x:Math.random()*W0,y:Math.random()*150,s:.6+Math.random()*1.5,sp:.8+Math.random()*2.6,ph:Math.random()*6.3,big:Math.random()<.12}));
+let shoot=null,nextShoot=performance.now()/1000+6,ufo=null,nextUfo=performance.now()/1000+22,rainUntil=0,nextRain=performance.now()/1000+90,flash=0,nextBolt=0,drops=[];
+function drawSky(t,still){
+ if(!cv.width)return;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ const s=K*DPR;ctx.setTransform(s,0,0,s,0,0);ctx.save();
+ ctx.beginPath();PANES.forEach(p=>{ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath()});ctx.clip();
+ const od=typeof state!=='undefined'&&state.active>0;
+ /* aurora ribbons */
+ ctx.globalCompositeOperation='lighter';
+ for(let b=0;b<3;b++){const hue=od?(8+b*22+Math.sin(t*.8)*10):(150+b*60+Math.sin(t*.12+b)*30);const base=od?.13:.07;
+  [[34,.45],[18,.7],[7,1]].forEach(([lw,al])=>{ctx.beginPath();for(let x=-10;x<=W0+10;x+=12){const y=58+b*24+Math.sin(x*.011+t*(.35+b*.1)+b*2)*24+Math.sin(x*.029-t*.22)*8;x<=-10?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+   ctx.strokeStyle=`hsla(${hue},95%,62%,${base*al*(.7+.3*Math.sin(t*.5+b))})`;ctx.lineWidth=lw;ctx.lineCap='round';ctx.stroke()})}
+ /* stars */
+ for(const st of STARS){const a=.25+.6*(.5+.5*Math.sin(t*st.sp*(od?2.2:1)+st.ph));ctx.fillStyle=`rgba(255,250,225,${a})`;
+  if(st.big){ctx.fillRect(st.x-st.s*2.2,st.y-.5,st.s*4.4,1);ctx.fillRect(st.x-.5,st.y-st.s*2.2,1,st.s*4.4)}ctx.beginPath();ctx.arc(st.x,st.y,st.s*.8,0,6.3);ctx.fill()}
+ ctx.globalCompositeOperation='source-over';
+ if(!still){
+  /* shooting star */
+  if(!shoot&&t>nextShoot){const x=60+Math.random()*480;shoot={x,y:6+Math.random()*40,t0:t};nextShoot=t+9+Math.random()*16}
+  if(shoot){const p=(t-shoot.t0)/.8;if(p>=1)shoot=null;else{const x=shoot.x+p*150,y=shoot.y+p*90,g=ctx.createLinearGradient(x,y,x-60,y-36);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.strokeStyle=g;ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-60,y-36);ctx.stroke()}}
+  /* UFO flyby */
+  if(!ufo&&t>nextUfo){ufo={t0:t,dir:Math.random()<.5?1:-1,y:36+Math.random()*30};nextUfo=t+50+Math.random()*60}
+  if(ufo){const p=(t-ufo.t0)/12;if(p>=1)ufo=null;else{const x=ufo.dir>0?-40+p*720:680-p*720,y=ufo.y+Math.sin(t*2.1)*5,sw=1.15;
+   ctx.save();ctx.translate(x,y);ctx.scale(sw,sw);
+   const beam=.5+.5*Math.sin(t*9);const bg=ctx.createLinearGradient(0,6,0,100);bg.addColorStop(0,`rgba(160,255,150,${.32*(.7+.3*beam)})`);bg.addColorStop(1,'rgba(160,255,150,0)');ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(-8,6);ctx.lineTo(8,6);ctx.lineTo(26,100);ctx.lineTo(-26,100);ctx.closePath();ctx.fill();
+   ctx.lineWidth=1.8;ctx.strokeStyle='#0d1f1a';ctx.fillStyle='rgba(190,255,225,.9)';ctx.beginPath();ctx.ellipse(0,-4,8,7,0,Math.PI,0);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#b9c4d6';ctx.beginPath();ctx.ellipse(0,2,20,7,0,0,6.3);ctx.fill();ctx.stroke();
+   [-11,0,11].forEach((lx,i)=>{ctx.fillStyle=Math.sin(t*6+i*2)>0?'#ffe45c':'#ff7fbf';ctx.beginPath();ctx.arc(lx,3,1.9,0,6.3);ctx.fill()});
+   ctx.restore()}}
+  /* weather: an occasional rainy spell with lightning */
+  if(t>nextRain&&t>rainUntil){rainUntil=t+18+Math.random()*16;nextRain=rainUntil+120+Math.random()*180;nextBolt=t+4+Math.random()*5;drops=[]}
+  const raining=t<rainUntil;
+  if(raining){ctx.strokeStyle='rgba(190,215,255,.38)';ctx.lineWidth=1.1;for(let i=0;i<26;i++){const x=((i*53+t*210)%(W0+80))-40,y=((i*37+t*380)%190)-10;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y+13);ctx.stroke()}
+   if(Math.random()<.22)drops.push({x:Math.random()*W0,y:Math.random()*60,v:.15+Math.random()*.5,r:1.2+Math.random()*1.6,life:1});
+   drops=drops.filter(d=>d.life>0);for(const d of drops){d.y+=d.v;d.life-=.004;ctx.fillStyle=`rgba(210,230,255,${.55*d.life})`;ctx.beginPath();ctx.ellipse(d.x,d.y,d.r*.8,d.r*1.2,0,0,6.3);ctx.fill();ctx.strokeStyle=`rgba(210,230,255,${.2*d.life})`;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(d.x,d.y-d.r);ctx.lineTo(d.x,d.y-d.r-9);ctx.stroke()}
+   if(t>nextBolt){flash=1;nextBolt=t+7+Math.random()*9;setTimeout(()=>{try{__AUDIO.play('thunder')}catch(e){}},500)}}
+  else drops=[];
+  if(flash>0){ctx.fillStyle=`rgba(225,235,255,${Math.min(.5,flash*.5)*(Math.sin(flash*30)>-.2?1:.3)})`;ctx.fillRect(0,0,W0,SKY_H);flash-=.045}
+ }
+ ctx.restore()}
+let last=0;
+function frame(now){requestAnimationFrame(frame);if(!ON||document.hidden)return;if(now-last<33)return;last=now;drawSky(now/1000)}
+
+function setOn(v){ON=v;try{localStorage.setItem('yart_scene',v?'1':'0')}catch(e){}sc.classList.toggle('off',!v);if(!v)ctx.clearRect(0,0,cv.width,cv.height);else drawSky(performance.now()/1000,true)}
+setOn(ON);
+if(typeof renderOptions==='function'){const _ro=renderOptions;renderOptions=function(){_ro.apply(this,arguments);const c=$('content');if(!c)return;const d=document.createElement('article');d.className='card';
+ d.innerHTML=`<div><h3>Animated shop</h3><p>Swaying vines, flickering lights, and a living skylight.</p></div><button id="scToggle">${ON?'ON':'OFF'}</button>`;
+ const first=c.querySelector('.snd-card');first?first.after(d):c.prepend(d);$('scToggle').onclick=()=>{setOn(!ON);renderOptions()}}}
+grabUrl();buildVines();layout();progress();
+try{new ResizeObserver(layout).observe(left)}catch(e){addEventListener('resize',layout)}
+setInterval(progress,1500);setTimeout(flickerLoop,5000);
+if(!RM)requestAnimationFrame(frame);
+window.__SCENE={progress,setOn,layout};
+})();
+/* ===== Rebirth 2.0: the Multiverse Tree (22 unique upgrades, each with its own art and its own kind of buff) ===== */
+const RB_RANKS=[[1,'Portal Rookie',.02],[3,'Dimension Hopper',.03],[6,'Multiverse Mogul',.05],[10,'Reality Rancher',.07],[20,'Cosmic CEO',.10],[40,'Council Elder',.15],[75,'Yart Deity',.25]];
+const RB_TIER_REQ=[0,4,12,26,50],RB_TIER_BASE=[1,2,4,7,12];
+function rbLv(id){return Math.max(0,Math.floor((state.rtree&&state.rtree[id])||0))}
+function rbRank(){const n=state.total_prestiges||0;let r=-1;RB_RANKS.forEach((x,i)=>{if(n>=x[0])r=i});return r}
+function rbRankBonus(){const r=rbRank();let t=0;for(let i=0;i<=r;i++)t+=RB_RANKS[i][2];return t}
+function critMult(){return 4+.5*rbLv('lucky')}
+function jackpotN(){const l=rbLv('jackpot');return l?70-l*10:0}
+function jackpotHit(){const n=jackpotN();return n>0&&(state.total_clicks+1)%n===0}
+function seedMoney(){return rbLv('seed')*25000}
+function startCharge(){return Math.min(100,rbLv('battery')*20)}
+function keptPerks(){const n=rbLv('heirloom')*2;if(!n||typeof PERKS==='undefined')return [];const own=state.perks||[];return PERKS.map(p=>p.id).filter(id=>own.includes(id)).slice(0,n)}
+function priceGrowth(){return 1.16-.004*rbLv('scale')}
+function rebirthStart(){
+ const h=rbLv('hired');if(h){const L=state.levels;L.passive_0=(L.passive_0||0)+8*h;L.passive_1=(L.passive_1||0)+4*h;L.passive_2=(L.passive_2||0)+2*h}
+ if(rbLv('battery')>=5)state.overdriveReadyAt=0;
+ const r=rbRank();if(r>=0&&state.total_prestiges===RB_RANKS[r][0])setTimeout(()=>toast('NEW RANK: '+RB_RANKS[r][1]+' · +'+Math.round(RB_RANKS[r][2]*100)+'% all income'),900)}
+
+(function(){
+const I='#0d1f1a',ST=`stroke="${I}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`,TH=`stroke="${I}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
+const gear=(cx,cy,ro,ri,n,rot,fill)=>{let p=[];const st=Math.PI*2/n,w=st*.28;for(let i=0;i<n;i++){const a=i*st+rot;[[ri,a-w*1.5],[ro,a-w],[ro,a+w],[ri,a+w*1.5]].forEach(([r,t])=>p.push((cx+Math.cos(t)*r).toFixed(1)+','+(cy+Math.sin(t)*r).toFixed(1)))}return `<polygon points="${p.join(' ')}" fill="${fill}" ${ST}/><circle cx="${cx}" cy="${cy}" r="${ri*.38}" fill="${I}"/>`};
+const spark=(x,y,s,c='#fff')=>`<path d="M${x} ${y-s} L${x+s*.3} ${y-s*.3} L${x+s} ${y} L${x+s*.3} ${y+s*.3} L${x} ${y+s} L${x-s*.3} ${y+s*.3} L${x-s} ${y} L${x-s*.3} ${y-s*.3}Z" fill="${c}" ${TH}/>`;
+const ART={
+seed:['#c8ff8a',`<path d="M13 30 H35 L32 43 H16Z" fill="#e08a4b" ${ST}/><ellipse cx="24" cy="30" rx="11" ry="3.2" fill="#8a5a3a" ${ST}/><path d="M24 29 V17" fill="none" ${ST}/><path d="M24 21 Q14 21 13 11 Q23 11 24 21Z" fill="#58d36b" ${ST}/><path d="M24 18 Q34 18 35 8 Q25 8 24 18Z" fill="#8be07a" ${ST}/><circle cx="24" cy="37" r="3.4" fill="#ffd93b" ${TH}/>`],
+haggler:['#fff3a0',`<path d="M6 24 L22 8 H38 Q41 8 41 11 V27 L25 43 Q23.5 44.5 22 43 L6 27 Q4.5 25.5 6 24Z" fill="#ffd0e8" ${ST}/><circle cx="34" cy="15" r="2.8" fill="${I}"/><circle cx="20" cy="22" r="3" fill="none" ${ST}/><circle cx="29" cy="32" r="3" fill="none" ${ST}/><path d="M30 20 L19 34" fill="none" ${ST}/>`],
+echo:['#b9ecff',`<path d="M12 14 Q7 24 12 34 M7 9 Q0 24 7 39" fill="none" ${ST}/><path d="M36 14 Q41 24 36 34 M41 9 Q48 24 41 39" fill="none" ${ST}/><circle cx="24" cy="24" r="10" fill="#ffd93b" ${ST}/><path d="M24 18 V30 M20.5 20.5 Q24 18 27.5 20.5 M20.5 27.5 Q24 30 27.5 27.5" fill="none" ${TH}/>`],
+compound:['#c8ff8a',`<circle cx="9" cy="37" r="5.5" fill="#ffd93b" ${ST}/><circle cx="21" cy="29" r="8" fill="#ffd93b" ${ST}/><circle cx="35" cy="17" r="10.5" fill="#ffd93b" ${ST}/><path d="M35 11 V23 M30.5 14 Q35 11 39.5 14 M30.5 20 Q35 23 39.5 20" fill="none" ${TH}/><path d="M6 24 Q10 14 20 14" fill="none" ${TH}/><path d="M20 10 L25 14 L20 18Z" fill="${I}"/>`],
+scale:['#ffe8a8',`<path d="M24 9 V39 M13 40 H35" fill="none" ${ST}/><path d="M8 15 H40" fill="none" ${ST}/><path d="M8 15 L3 28 H13Z" fill="#a6e8ff" ${ST}/><path d="M40 15 L35 28 H45Z" fill="#ffd93b" ${ST}/><circle cx="24" cy="9" r="3.4" fill="#ff7fbf" ${ST}/>`],
+muscle:['#ffd9a8',`<path d="M5 26 H17 V43 H5Z" fill="#3a7ca5" ${ST}/><path d="M17 27 L26 9 Q31 6 32 12 L30 21 H39 Q44 21 43 27 L42 36 Q41 43 35 43 H17Z" fill="#ffc9a0" ${ST}/><path d="M25 29 H38 M25 35 H37" fill="none" ${TH} opacity=".55"/>${spark(40,9,5,'#ffe45c')}`],
+lucky:['#c8ff8a',`<g fill="#58d36b" ${ST}><circle cx="17.5" cy="17.5" r="8"/><circle cx="30.5" cy="17.5" r="8"/><circle cx="17.5" cy="30.5" r="8"/><circle cx="30.5" cy="30.5" r="8"/></g><circle cx="24" cy="24" r="4" fill="#3bb55a" ${TH}/><path d="M29 31 L37 44" fill="none" ${ST}/>${spark(40,8,6,'#ffe45c')}`],
+jackpot:['#ffe45c',`<rect x="10" y="15" width="28" height="29" rx="7" fill="#d8f4ff" ${ST}/><rect x="13" y="8" width="22" height="8" rx="2.5" fill="#ff9f43" ${ST}/><circle cx="18" cy="37" r="5" fill="#ffd93b" ${TH}/><circle cx="30" cy="37" r="5" fill="#ffd93b" ${TH}/><circle cx="24" cy="30" r="5" fill="#ffd93b" ${TH}/><path d="M34 5 L36 10 L41 8 L38 13 L43 16 L37 17 L36 22 L33 17 L28 19 L31 14 L28 9 L33 11Z" fill="#ff5d50" ${TH}/>`],
+static:['#fff3a0',`<path d="M3 28 H17 Q21 28 21 24 V23 Q21 19 17 19 H3Z" fill="#ffc9a0" ${ST}/><path d="M34 5 L22 25 H30 L25 43 L42 19 H33Z" fill="#ffe45c" ${ST}/><path d="M21 14 L26 17 M20 34 L25 33" fill="none" ${TH}/>`],
+ghost:['#d3a8ff',`<path d="M9 42 V21 Q9 6 24 6 Q39 6 39 21 V42 L33.5 37 L28.5 42 L24 37 L19.5 42 L14.5 37Z" fill="#f6fbff" ${ST}/><ellipse cx="18" cy="20" rx="2.6" ry="3.4" fill="${I}"/><ellipse cx="30" cy="20" rx="2.6" ry="3.4" fill="${I}"/><path d="M20 28 Q24 32 28 28" fill="none" ${ST}/><path d="M39 28 H45 Q47 28 47 30 Q47 32 45 32 H39" fill="#f6fbff" ${TH}/>`],
+hired:['#a6f0d8',`<circle cx="24" cy="25" r="10" fill="#ffc9a0" ${ST}/><path d="M13 23 Q13 9 24 9 Q35 9 35 23Z" fill="#ffd93b" ${ST}/><rect x="10" y="22" width="28" height="4.5" rx="2.2" fill="#ffb300" ${ST}/><path d="M7 46 Q7 35 24 35 Q41 35 41 46Z" fill="#ff7a3d" ${ST}/><circle cx="20" cy="29" r="1.4" fill="${I}"/><circle cx="28" cy="29" r="1.4" fill="${I}"/><path d="M20.5 32 Q24 34.5 27.5 32" fill="none" ${TH}/>`],
+synergy:['#a6f0d8',gear(16,18,13,9.5,8,.2,'#6fd1c1')+gear(32,31,12,8.5,8,.55,'#ffd93b')],
+overtime:['#ffd9a8',`<path d="M10 14 Q14 5 21 8 M38 14 Q34 5 27 8" fill="#ff9f43" ${ST}/><circle cx="24" cy="26" r="15.5" fill="#fff8e0" ${ST}/><path d="M24 26 V16 M24 26 L31 30" fill="none" ${ST}/><circle cx="24" cy="26" r="2" fill="${I}"/><path d="M10 41 L7 45 M38 41 L41 45" fill="none" ${ST}/><circle cx="38" cy="12" r="6" fill="#58d36b" ${ST}/><path d="M38 8.5 V15.5" fill="none" ${TH}/>`],
+crew:['#a6f0d8',`<circle cx="11" cy="24" r="5" fill="#c68a5a" ${ST}/><path d="M2 42 Q2 31 11 31 Q17 31 18 36" fill="#ff7fbf" ${ST}/><circle cx="37" cy="24" r="5" fill="#ffd9a8" ${ST}/><path d="M46 42 Q46 31 37 31 Q31 31 30 36" fill="#8ddcff" ${ST}/><circle cx="24" cy="21" r="7" fill="#8a5a3a" ${ST}/><path d="M12 45 Q12 31 24 31 Q36 31 36 45Z" fill="#97ce4c" ${ST}/>${spark(24,6,5,'#ffe45c')}`],
+capacitor:['#e5d0ff',`<path d="M19 5 H29" fill="none" ${ST}/><path d="M24 5 V9" fill="none" ${ST}/><circle cx="24" cy="27" r="16.5" fill="#f4eaff" ${ST}/><path d="M26 15 L17 29 H24 L21 40 L32 24 H25Z" fill="#ffe45c" ${ST}/><path d="M38 11 L41 8" fill="none" ${ST}/>`],
+reactor:['#d4ff7a',`<ellipse cx="24" cy="24" rx="19" ry="7.5" fill="none" ${ST}/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)" fill="none" ${ST}/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(-60 24 24)" fill="none" ${ST}/><circle cx="24" cy="24" r="7" fill="#b6ff6a" ${ST}/><circle cx="24" cy="24" r="2.6" fill="#fff"/><circle cx="43" cy="24" r="2.8" fill="#ff7fbf" ${TH}/><circle cx="14.5" cy="7.5" r="2.8" fill="#8ddcff" ${TH}/><circle cx="14.5" cy="40.5" r="2.8" fill="#ffd93b" ${TH}/>`],
+afterburn:['#ffc4a8',`<path d="M24 3 Q35 14 33 30 H15 Q13 14 24 3Z" fill="#eaf2ff" ${ST}/><circle cx="24" cy="18" r="4.4" fill="#8ddcff" ${ST}/><path d="M15 25 L8 37 L16 34Z M33 25 L40 37 L32 34Z" fill="#ff5d50" ${ST}/><path d="M17 31 Q24 47 31 31Z" fill="#ffb347" ${ST}/><path d="M21 31 Q24 41 27 31Z" fill="#fff3a0"/>`],
+coolant:['#b9ecff',`<g stroke="${I}" stroke-width="6" stroke-linecap="round"><path d="M24 5 V43 M7.5 14.5 L40.5 33.5 M7.5 33.5 L40.5 14.5"/></g><g stroke="#e8fbff" stroke-width="2.6" stroke-linecap="round"><path d="M24 5 V43 M7.5 14.5 L40.5 33.5 M7.5 33.5 L40.5 14.5"/></g><g fill="none" stroke="${I}" stroke-width="2.2" stroke-linecap="round"><path d="M19 9 L24 13 L29 9 M19 39 L24 35 L29 39"/></g><circle cx="24" cy="24" r="4" fill="#8ddcff" ${TH}/>`],
+battery:['#c8ff8a',`<rect x="9" y="13" width="28" height="29" rx="5" fill="#8cf5a0" ${ST}/><rect x="16" y="7" width="14" height="7" rx="2" fill="#cfd8e3" ${ST}/><path d="M25 18 L16 30 H22 L20 38 L30 25 H24Z" fill="#ffe45c" ${ST}/><path d="M41 18 Q46 24 41 30" fill="none" ${ST}/>`],
+pp:['#d4ff7a',`<circle cx="24" cy="25" r="18" fill="#97ce4c" ${ST}/><circle cx="24" cy="25" r="12.5" fill="#2c8f2e" ${ST}/><circle cx="24" cy="25" r="7.5" fill="#d4ff7a" ${ST}/><circle cx="24" cy="25" r="3" fill="${I}"/><path d="M39 7 V17 M34 12 H44" fill="none" ${ST}/>`],
+style:['#ffc4e3',`<path d="M24 6 C10 6 4 16 6 27 C8 38 19 43 27 40 C33 38 28 32 33 30 C39 28 45 30 43 22 C41 11 34 6 24 6Z" fill="#ffe6b8" ${ST}/><circle cx="15" cy="19" r="3.6" fill="#ff5d50" ${TH}/><circle cx="25" cy="14" r="3.6" fill="#58d36b" ${TH}/><circle cx="35" cy="19" r="3.6" fill="#4dbeeb" ${TH}/><circle cx="14" cy="31" r="3.6" fill="#ffd93b" ${TH}/><path d="M24 40 L44 8" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M24 40 L44 8" fill="none" stroke="#b87333" stroke-width="2.6" stroke-linecap="round"/>`],
+heirloom:['#ffe8a8',`<path d="M6 24 Q6 9 24 9 Q42 9 42 24Z" fill="#cf8a45" ${ST}/><rect x="6" y="24" width="36" height="18" rx="3" fill="#b9733a" ${ST}/><path d="M6 24 H42 M16 12 V42 M32 12 V42" fill="none" ${TH}/><rect x="20" y="22" width="8" height="9" rx="2" fill="#ffd93b" ${ST}/><circle cx="24" cy="26" r="1.4" fill="${I}"/>${spark(40,6,5,'#fff3a0')}${spark(8,8,3.6,'#fff3a0')}`]
+};
+const BR=[['wealth','Wealth','#58d36b','💰'],['hustle','Hustle','#ff9f43','👆'],['industry','Industry','#2ec4b6','🏭'],['drive','Overdrive','#8a6bff','⚡'],['rebirth','Rebirth','#4dbeeb','🌀']];
+const pc=v=>(Math.round(v*10)/10)+'%';
+const NODES=[
+ ['seed','wealth',0,'Seed Money',5,'Start every Rebirth with $25,000 per level.',l=>'$'+fmt(l*25000)+' starting cash'],
+ ['haggler','wealth',1,'Dimensional Haggler',5,'All upgrades cost 2% less per level.',l=>'-'+l*2+'% prices'],
+ ['echo','wealth',2,'Echo Chamber',5,'+0.5% all income per Rebirth you have done, per level.',l=>'+'+pc(Math.min(1,l*.005*(state.total_prestiges||0))*100)+' income now'],
+ ['compound','wealth',3,'Compound Interest',5,'Your cash earns interest every second (capped at 20% of your passive income).',l=>'+'+(l*.03).toFixed(2)+'%/s of cash'],
+ ['scale','wealth',4,'Economies of Scale',5,'Production line prices grow slower with every level you buy.',l=>'growth ×'+(1.16-.004*l).toFixed(3)+' (was 1.160)'],
+ ['muscle','hustle',0,'Thumb Callus',5,'+8% click income per level.',l=>'+'+l*8+'% click'],
+ ['lucky','hustle',1,'Four-Leaf Yart',5,'+4% crit chance and +0.5× crit damage per level.',l=>'+'+l*4+'% crit · crits ×'+(4+.5*l)],
+ ['jackpot','hustle',2,'Jackpot Jar',5,'Every Nth click pays ×10. N drops by 10 per level.',l=>l?'every '+(70-l*10)+'th click pays ×10':'not owned'],
+ ['static','hustle',3,'Static Fingers',5,'+0.2% click income per 1% of Overdrive charge, per level.',l=>'up to +'+l*20+'% click at full charge'],
+ ['ghost','hustle',4,'Ghost Hand',5,'A spectral hand taps for you: 0.6 taps per second per level at half click value.',l=>(l*.6).toFixed(1)+' taps/s'],
+ ['hired','industry',0,'Hired Help',5,'Start every Rebirth with free Intern Sellers, Pop-Up Sellers and Veterans.',l=>'+'+8*l+' / '+4*l+' / '+2*l+' levels'],
+ ['synergy','industry',1,'Assembly Synergy',5,'+1% passive income per production line you own, per level.',l=>'+'+l+'% per line owned'],
+ ['overtime','industry',2,'Overtime Pay',5,'+12% passive income per level, but only while Overdrive is on.',l=>'+'+l*12+'% passive in Overdrive'],
+ ['crew','industry',3,'Crew Synergy',5,'Your squad and business perk bonuses are 8% stronger per level.',l=>'×'+(1+l*.08).toFixed(2)+' squad & perks'],
+ ['capacitor','drive',0,'Rapid Charge',5,'Overdrive charges 15% faster per level.',l=>'+'+l*15+'% charge speed'],
+ ['reactor','drive',1,'Overdrive Reactor',5,'+0.2× Overdrive income multiplier per level.',l=>'+'+(l*.2).toFixed(1)+'× multiplier'],
+ ['afterburn','drive',2,'Afterburner',5,'+3 seconds of Overdrive per level.',l=>'+'+l*3+'s duration'],
+ ['coolant','drive',3,'Coolant Loop',5,'Overdrive cooldown is 10% shorter per level.',l=>'-'+l*10+'% cooldown'],
+ ['battery','drive',4,'Portal Battery',5,'Start each Rebirth with 20% Overdrive charge per level. Level 5 also resets the cooldown.',l=>l*20+'% charge'+(l>=5?' + cooldown reset':'')],
+ ['pp','rebirth',0,'Portal Resonance',5,'+10% Prestige Points from every Rebirth per level.',l=>'+'+l*10+'% PP'],
+ ['style','rebirth',1,'Style Mentor',5,'+1 Style Credit from every Rebirth per level.',l=>'+'+l+' ✦ per Rebirth'],
+ ['heirloom','rebirth',2,'Heirloom Perks',5,'Keep your cheapest 2 Business Perks per level through a Rebirth.',l=>'keep '+l*2+' perks']
+].map(([id,br,tier,name,max,desc,now])=>({id,br,tier,name,max,desc,now,art:ART[id]}));
+const NMAP=Object.fromEntries(NODES.map(n=>[n.id,n]));
+const cost=(n,l)=>Math.max(1,Math.ceil(RB_TIER_BASE[Math.min(4,n.tier)]*Math.pow(1.55,l)));
+const spentIn=br=>NODES.filter(n=>n.br===br).reduce((a,n)=>{let t=0;for(let i=0;i<rbLv(n.id);i++)t+=cost(n,i);return a+t},0);
+const spentAll=()=>BR.reduce((a,b)=>a+spentIn(b[0]),0);
+
+/* ---- init + migration from the old 5-node tree ---- */
+state.rtree=state.rtree&&typeof state.rtree==='object'&&!Array.isArray(state.rtree)?state.rtree:{};
+for(const k of Object.keys(state.rtree)){if(!NMAP[k])delete state.rtree[k];else state.rtree[k]=Math.min(NMAP[k].max,Math.max(0,Math.floor(+state.rtree[k]||0)))}
+if(!state.rtree_v){const old={legacy:1,click:2,passive:2,discount:3,headstart:4};let ref=0;for(const k in old){ref+=(state.prestige_nodes[k]||0)*old[k];state.prestige_nodes[k]=0}state.prestige_points+=ref;state.rtree_v=1;if(ref)setTimeout(()=>toast('Rebirth tree rebuilt! Your '+ref+' spent PP were refunded.'),1500);save()}
+
+/* ---- bonuses ---- */
+const _ib=iconBonus;
+function rbBonus(k){
+ const rb=state.total_prestiges||0;let v=0;
+ switch(k){
+  case'all':v+=Math.min(1,rbLv('echo')*.005*rb)+rbRankBonus();break;
+  case'click':v+=rbLv('muscle')*.08+rbLv('static')*.002*(state.charge||0);break;
+  case'passive':v+=rbLv('synergy')*.01*passiveSpecs.filter(x=>(state.levels[x[0]]||0)>0).length+(state.active>0?rbLv('overtime')*.12:0);break;
+  case'discount':v+=rbLv('haggler')*.02;break;
+  case'crit':v+=rbLv('lucky')*.04;break;
+  case'charge':v+=rbLv('capacitor')*.15;break;
+  case'odpower':v+=rbLv('reactor')*.2;break;
+  case'odtime':v+=rbLv('afterburn')*3;break;
+  case'odcd':v+=rbLv('coolant')*.1;break;
+  case'prestige':v+=rbLv('pp')*.1;break;
+ }return v}
+iconBonus=function(k){return _ib(k)*(1+rbLv('crew')*.08)+rbBonus(k)};
+
+/* ---- active effects: interest and the ghost hand ---- */
+let gAcc=0;
+setInterval(()=>{if(document.hidden)return;const dt=.25;
+ const c=rbLv('compound');if(c&&state.money>0){const inc=Math.min(state.money*.0003*c,perSecond()*.2)*dt;if(inc>0)earn(inc)}
+ const g=rbLv('ghost');if(g){const taps=g*.6*dt;earn(perClick()*.5*taps);gAcc+=taps;const n=Math.floor(gAcc);if(n>0){gAcc-=n;state.sold+=n;state.total_sold+=n}}
+},250);
+
+/* ---- UI ---- */
+const gate=n=>Math.max(0,RB_TIER_REQ[Math.min(4,n.tier)]-spentIn(n.br));
+function buy(id){const n=NMAP[id],l=rbLv(id);if(!n||l>=n.max||gate(n)>0)return;const c=cost(n,l);if(state.prestige_points<c)return;state.prestige_points-=c;state.rtree[id]=l+1;iconBonusDirty();save();render();updateUI();try{toast(n.name+' → Lv.'+(l+1))}catch(e){}}
+function iconBonusDirty(){try{window.__SQUAD&&render}catch(e){}}
+function respec(){const t=spentAll();if(!t)return toast('Nothing to refund yet.');if(!confirm('Refund all '+t+' PP and clear the tree? This is free and does not touch anything else.'))return;state.prestige_points+=t;state.rtree={};save();render();updateUI();toast('Tree reset · +'+t+' PP refunded')}
+const needNext=()=>{const m=1+iconBonus('prestige'),R=prestigeReward();return Math.max(0,Math.pow((R+1)/m,1/.35)*1e6-state.run_earned)};
+function nodeHTML(n){
+ const l=rbLv(n.id),mx=l>=n.max,g=gate(n),c=cost(n,l),can=!mx&&!g&&state.prestige_points>=c;
+ const br=BR.find(b=>b[0]===n.br);
+ const pips=Array.from({length:n.max},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('');
+ const cur=l?`<p class="rb-now">Now: <b>${n.now(l)}</b>${!mx?` → next: ${n.now(l+1)}`:''}</p>`:`<p class="rb-now">First level: ${n.now(1)}</p>`;
+ return `<article class="card rb-node ${g?'locked':''} ${mx?'maxed':''}" style="--bc:${br[2]}"><div class="rb-ic" style="background:${n.art[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${n.art[1]}</svg></div><div class="rb-body"><h3>${n.name}<span class="rb-pips">${pips}</span></h3><p>${n.desc}</p>${g?`<p class="rb-lock">🔒 Spend ${g} more PP in ${br[1]} to unlock</p>`:cur}</div><button class="buy purple" data-rbbuy="${n.id}" ${can?'':'disabled'}>${mx?'MAXED':g?'LOCKED':c+' PP'}</button></article>`}
+renderPrestige=function(){
+ const sc=$('content').scrollTop,reward=prestigeReward(),r=rbRank(),n=state.total_prestiges||0,nx=RB_RANKS[r+1];
+ let h=`<div class="prestige-hero"><div>Available Prestige Points</div><strong>${fmt(state.prestige_points)} PP</strong><p>Rebirth now for <b id="rbReward">${reward} PP</b><br><span id="rbNeed">${reward<1?'Earn $'+fmt(Math.max(0,1e6-state.run_earned))+' more this run to unlock your first PP':'Next +1 PP at $'+fmt(needNext())+' more this run'}</span></p><button class="buy purple" id="rebirth" ${reward<1?'disabled':''}>REBIRTH · +${reward} PP</button></div>`;
+ h+=`<div class="rb-rank"><div class="rb-rank-t"><b>${r>=0?RB_RANKS[r][1]:'Unranked'}</b><span>${n} Rebirth${n===1?'':'s'} · +${Math.round(rbRankBonus()*100)}% all income from rank</span></div>${nx?`<div class="progress"><span style="width:${Math.min(100,n/nx[0]*100).toFixed(1)}%"></span></div><small>Next rank: <b>${nx[1]}</b> at ${nx[0]} Rebirths (+${Math.round(nx[2]*100)}% all income)</small>`:'<small>Top rank reached.</small>'}</div>`;
+ h+=`<div class="section-title">Multiverse tree · ${spentAll()} PP invested</div><div class="notice">22 upgrades in 5 branches, each with its own effect. Spending PP inside a branch unlocks its stronger upgrades. You can respec for free at any time.</div>`;
+ for(const b of BR){h+=`<div class="rb-branch" style="--bc:${b[2]}"><span>${b[3]} ${b[1]}</span><em>${spentIn(b[0])} PP invested</em></div>`+NODES.filter(n=>n.br===b[0]).map(nodeHTML).join('')}
+ h+=`<div class="notice">Style Credits: ${state.style_credits} ✦ · Earn 1 per 10 total PP, 2 per Rebirth (plus Style Mentor) and 1 per new recruit. Spend them to level up your Yart Icons.</div><button class="buy" id="rbRespec">RESPEC TREE (FREE REFUND)</button>`;
+ $('content').innerHTML=h;$('rebirth').onclick=doPrestige;$('rbRespec').onclick=respec;
+ document.querySelectorAll('[data-rbbuy]').forEach(b=>b.onclick=()=>buy(b.dataset.rbbuy));$('content').scrollTop=sc};
+setInterval(()=>{if(state.tab!=='prestige')return;const rw=$('rbReward');if(!rw)return;const reward=prestigeReward();rw.textContent=reward+' PP';const nd=$('rbNeed');if(nd)nd.textContent=reward<1?'Earn $'+fmt(Math.max(0,1e6-state.run_earned))+' more this run to unlock your first PP':'Next +1 PP at $'+fmt(needNext())+' more this run';const b=$('rebirth');if(b){b.disabled=reward<1;b.textContent='REBIRTH · +'+reward+' PP'}},700);
+window.__RB={NODES,buy,cost,spentAll,rbBonus};
+render();
+})();
 </script></body></html>
