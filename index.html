@@ -142,8 +142,7 @@ body.legend-void{--bg:#05030c;--panel:#100b20;--panel2:#1c1232;--line:#a98aff;--
   background-color:#39251e;
   background-image:
     linear-gradient(180deg,rgba(24,20,17,.38) 0%,rgba(22,20,17,.48) 38%,rgba(13,17,17,.78) 100%),
-    linear-gradient(90deg,rgba(93,48,31,.18),transparent 24%,transparent 76%,rgba(93,48,31,.18)),
-    url("https://cdn.budgetpixel.com/image-library/plant-shop-interior-with-houseplants-972f3a00-1280.webp");
+    linear-gradient(90deg,rgba(93,48,31,.18),transparent 24%,transparent 76%,rgba(93,48,31,.18));
   background-size:cover;
   background-position:center center;
   background-repeat:no-repeat;
@@ -584,7 +583,7 @@ body .right .card:hover .up-ico{transform:rotate(5deg) scale(1.08)}
 .pfx-b1{font-family:var(--display);font-size:clamp(70px,13vw,150px);line-height:.95;letter-spacing:.06em;color:#fff35e;text-shadow:var(--outline),-4px -4px 0 var(--ink),6px 7px 0 var(--ink),0 0 40px #97ce4c}
 .pfx-b2{display:inline-block;margin-top:14px;font-family:var(--marker);font-size:clamp(16px,2.4vw,26px);letter-spacing:.08em;color:var(--ink);background:var(--portal2);border:4px solid var(--ink);border-radius:14px;padding:6px 20px;box-shadow:5px 5px 0 var(--ink);transform:rotate(2deg)}
 
-/* ===================== OVERDRIVE ===================== */
+/* ===================== HOTBOX_SECTION */
 .od-aura,.od-lines,.od-badge{display:none;pointer-events:none}
 .od-aura,.od-lines{position:absolute;left:50%;top:50%;border-radius:50%}
 .od-aura{width:340px;height:340px;margin:-170px 0 0 -170px;z-index:-1;
@@ -819,6 +818,133 @@ body .right .topline h2{font-size:24px}
 .rb-pips i.on{background:var(--bc)}
 .rb-now{font-size:12.5px!important;color:#14503a}
 .rb-lock{color:#8a3b00;font-weight:700;font-size:12.5px!important}
+
+/* surge effects switch: when off, no Hotbox visuals at all */
+body.no-distortion .od-aura,body.no-distortion .od-lines,body.no-distortion .od-badge,body.no-distortion .od-burst,body.no-distortion .od-flash,body.no-distortion .od-spark{display:none!important}
+body.no-distortion.overdrive .yart-art,body.no-distortion.overdrive .left.panel,body.no-distortion.overdrive .left .money,body.no-distortion .smoke-meter.overdrive,body.no-distortion .smoke-meter.maxed{animation:none!important;filter:none}
+body.no-distortion.overdrive .left .money{color:inherit}
+body.no-distortion.overdrive .popup{font-size:inherit;color:inherit}
+body.no-distortion.overdrive:after{display:none!important}
+
+/* ---- layout polish: stat text never overflows, meter on the far right, yart dead centre ---- */
+body .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body .stat{min-width:0;overflow:hidden}
+body .stat strong,body .money{display:block;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.15;font-variant-numeric:tabular-nums}
+body .money{overflow-wrap:normal;word-break:normal}
+body .stat strong{min-height:1.15em}
+@media(min-width:901px) and (max-height:760px){body .stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body .device-zone{justify-content:center}
+body .device-zone .smoke-meter{position:absolute;right:6px;top:0;bottom:0;margin:auto 0;height:max-content}
+.owned-strip{margin:0 0 14px;background:var(--lab);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:6px 12px}
+.owned-strip summary{cursor:pointer;font-family:var(--marker);font-size:13px;letter-spacing:.04em;list-style:none}
+.owned-strip summary::-webkit-details-marker{display:none}
+.owned-strip summary:after{content:' ▾'}
+.owned-strip[open] summary:after{content:' ▴'}
+.owned-strip .oc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.owned-strip .oc span{background:#dff7c0;border:2px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+
+/* ===== legendary UI themes ===== */
+@keyframes legflow{to{background-position:300% 0}}@keyframes legstripe{to{background-position:34px 0}}
+@keyframes legdrift{0%{background-position:0 0,0 0,0 0}100%{background-position:60px 30px,-50px 20px,30px -30px}}
+@keyframes legember{0%{background-position:0 0,0 0,0 0;filter:brightness(.9)}100%{background-position:0 -40px,10px -30px,-10px -50px;filter:brightness(1.2)}}
+@keyframes legfrost{0%{filter:brightness(.95)}100%{filter:brightness(1.15)}}
+@keyframes legrain{0%{background-position:0 0,0 -100%}100%{background-position:0 0,0 100%}}
+@keyframes legsheen{0%,100%{background-position:0 0,-100% 0}50%{background-position:0 0,200% 0}}
+@keyframes legtwinkle{0%{filter:brightness(.8)}100%{filter:brightness(1.3)}}
+@keyframes legglow{0%,100%{filter:drop-shadow(0 0 3px var(--glow))}50%{filter:drop-shadow(0 0 10px var(--glow))}}
+body.legend-aurora{--ink:#04202a;--portal:#4de5d1;--portal2:#c4fff4;--hazard:#b79cff;--lab:#e4fbf6;--lab2:#c6efe8;--teal:#0b3445;--teal2:#14595f;--ptext:#2d5d63;--btext:#0f7a6a;--glow:#4de5d1}
+body.legend-aurora .right.panel{background:radial-gradient(ellipse at 20% 0%,#4de5d155,transparent 50%),radial-gradient(ellipse at 85% 30%,#a07cff55,transparent 50%),radial-gradient(ellipse at 40% 100%,#3da9ff44,transparent 55%),linear-gradient(165deg,#14595f,#0b3445 60%,#04202a);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:legdrift 14s ease-in-out infinite alternate;box-shadow:8px 8px 0 var(--ink),0 0 0 3px #4de5d188,0 0 34px #4de5d166,inset 0 0 40px #4de5d133}
+body.legend-aurora .right.panel:before{background:linear-gradient(90deg,#4de5d1,#7a8cff,#c58bff,#4de5d1,#7a8cff,#c58bff);background-size:300% 100%;animation:legflow 8s linear infinite}
+body.legend-aurora .right.panel:after{background:conic-gradient(from 0deg,#4de5d1,#7a8cff,#c58bff,#ff9be8,#4de5d1);opacity:.5;-webkit-mask:radial-gradient(circle,transparent 30%,#000 31%);mask:radial-gradient(circle,transparent 30%,#000 31%);}
+body.legend-aurora .left.panel{box-shadow:8px 8px 0 var(--ink),0 0 0 3px #4de5d188,0 0 30px #4de5d155}
+body.legend-aurora .card p,body.legend-aurora .design-card p{color:var(--ptext)}body.legend-aurora .card b{color:var(--btext)}
+body.legend-aurora .right .card,body.legend-aurora .design-card{box-shadow:5px 5px 0 var(--ink),0 0 16px #4de5d144}
+body.legend-aurora .topline h2{animation:legglow 3s ease-in-out infinite}body.legend-aurora .right .tabs .tab.active{box-shadow:0 5px 0 var(--ink),0 0 0 3px var(--portal2),0 0 18px #4de5d1}
+body.legend-aurora .right .buy:not(:disabled){box-shadow:0 4px 0 var(--ink),0 0 12px #4de5d177}
+body.legend-aurora .tab[data-tab="upgrades"]:before{content:"🌌"}
+body.legend-aurora .tab[data-tab="prestige"]:before{content:"🌠"}
+body.legend-aurora .tab[data-tab="icons"]:before{content:"🦋"}
+body.legend-aurora .tab[data-tab="designs"]:before{content:"🎐"}
+body.legend-aurora .tab[data-tab="achievements"]:before{content:"✨"}
+body.legend-aurora .tab[data-tab="options"]:before{content:"🪄"}
+body.legend-inferno{--ink:#2b0907;--portal:#ff8a3d;--portal2:#ffd98a;--hazard:#ff5a2e;--lab:#ffeedb;--lab2:#ffd9b8;--teal:#4a1410;--teal2:#7c2615;--ptext:#7a3b2a;--btext:#c2410c;--glow:#ff7a30}
+body.legend-inferno .right.panel{background:radial-gradient(ellipse at 50% 120%,#ff6a1faa,transparent 55%),radial-gradient(circle at 20% 90%,#ffb34766,transparent 35%),radial-gradient(circle at 80% 95%,#ff4b2b66,transparent 35%),linear-gradient(165deg,#7c2615,#4a1410 60%,#2b0907);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:legember 3.5s ease-in-out infinite alternate;box-shadow:8px 8px 0 var(--ink),0 0 0 3px #ff7a3088,0 0 34px #ff7a3066,inset 0 0 40px #ff7a3033}
+body.legend-inferno .right.panel:before{background:repeating-linear-gradient(-45deg,#ff5a2e 0 12px,#2b0907 12px 24px);background-size:auto;animation:legstripe 1.2s linear infinite}
+body.legend-inferno .right.panel:after{background:radial-gradient(circle,#fff6c2 0,#ffd23f 25%,#ff7a1f 55%,#c2200e 75%,transparent 76%);opacity:.5;}
+body.legend-inferno .left.panel{box-shadow:8px 8px 0 var(--ink),0 0 0 3px #ff7a3088,0 0 30px #ff7a3055}
+body.legend-inferno .card p,body.legend-inferno .design-card p{color:var(--ptext)}body.legend-inferno .card b{color:var(--btext)}
+body.legend-inferno .right .card,body.legend-inferno .design-card{box-shadow:5px 5px 0 var(--ink),0 0 16px #ff7a3044}
+body.legend-inferno .topline h2{animation:legglow 3s ease-in-out infinite}body.legend-inferno .right .tabs .tab.active{box-shadow:0 5px 0 var(--ink),0 0 0 3px var(--portal2),0 0 18px #ff7a30}
+body.legend-inferno .right .buy:not(:disabled){box-shadow:0 4px 0 var(--ink),0 0 12px #ff7a3077}
+body.legend-inferno .tab[data-tab="upgrades"]:before{content:"🔥"}
+body.legend-inferno .tab[data-tab="prestige"]:before{content:"☄️"}
+body.legend-inferno .tab[data-tab="icons"]:before{content:"🌋"}
+body.legend-inferno .tab[data-tab="designs"]:before{content:"🧨"}
+body.legend-inferno .tab[data-tab="achievements"]:before{content:"🏆"}
+body.legend-inferno .tab[data-tab="options"]:before{content:"⚙️"}
+body.legend-glacier{--ink:#0a2238;--portal:#8fe0ff;--portal2:#f0fbff;--hazard:#c4edff;--lab:#eaf8ff;--lab2:#cfeaf8;--teal:#12476b;--teal2:#2a7aa6;--ptext:#38627f;--btext:#0e6aa0;--glow:#a6eaff}
+body.legend-glacier .right.panel{background:radial-gradient(circle at 12% 18%,#ffffff55 0 2px,transparent 3px),radial-gradient(circle at 70% 40%,#ffffff44 0 2px,transparent 3px),radial-gradient(ellipse at 50% -10%,#d8f6ff66,transparent 55%),radial-gradient(ellipse at 100% 100%,#7fd0f566,transparent 50%),linear-gradient(165deg,#2a7aa6,#12476b 60%,#0a2238);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:legfrost 6s ease-in-out infinite alternate;box-shadow:8px 8px 0 var(--ink),0 0 0 3px #a6eaff88,0 0 34px #a6eaff66,inset 0 0 40px #a6eaff33}
+body.legend-glacier .right.panel:before{background:repeating-linear-gradient(-45deg,#e9fbff 0 10px,#7fd0f5 10px 20px);background-size:auto;animation:none}
+body.legend-glacier .right.panel:after{background:repeating-conic-gradient(from 0deg,#ffffff 0 6deg,#8fe0ff 6deg 15deg,#3a9ad0 15deg 30deg);opacity:.5;-webkit-mask:radial-gradient(circle,transparent 20%,#000 21%);mask:radial-gradient(circle,transparent 20%,#000 21%);}
+body.legend-glacier .left.panel{box-shadow:8px 8px 0 var(--ink),0 0 0 3px #a6eaff88,0 0 30px #a6eaff55}
+body.legend-glacier .card p,body.legend-glacier .design-card p{color:var(--ptext)}body.legend-glacier .card b{color:var(--btext)}
+body.legend-glacier .right .card,body.legend-glacier .design-card{box-shadow:5px 5px 0 var(--ink),0 0 16px #a6eaff44}
+body.legend-glacier .topline h2{animation:legglow 3s ease-in-out infinite}body.legend-glacier .right .tabs .tab.active{box-shadow:0 5px 0 var(--ink),0 0 0 3px var(--portal2),0 0 18px #a6eaff}
+body.legend-glacier .right .buy:not(:disabled){box-shadow:0 4px 0 var(--ink),0 0 12px #a6eaff77}
+body.legend-glacier .tab[data-tab="upgrades"]:before{content:"❄️"}
+body.legend-glacier .tab[data-tab="prestige"]:before{content:"🧊"}
+body.legend-glacier .tab[data-tab="icons"]:before{content:"🐧"}
+body.legend-glacier .tab[data-tab="designs"]:before{content:"🏔️"}
+body.legend-glacier .tab[data-tab="achievements"]:before{content:"💎"}
+body.legend-glacier .tab[data-tab="options"]:before{content:"🔧"}
+body.legend-matrix{--ink:#01140a;--portal:#3dff8a;--portal2:#c8ffd9;--hazard:#a6ff4d;--lab:#dff9e8;--lab2:#bfeccf;--teal:#031c10;--teal2:#08331d;--ptext:#1d5a37;--btext:#047a3a;--glow:#3dff8a}
+body.legend-matrix .right.panel{background:repeating-linear-gradient(90deg,#3dff8a14 0 1px,transparent 1px 22px),linear-gradient(180deg,transparent 0,#3dff8a22 50%,transparent 100%),linear-gradient(165deg,#08331d,#031c10 60%,#01140a);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:legrain 5s linear infinite;box-shadow:8px 8px 0 var(--ink),0 0 0 3px #3dff8a88,0 0 34px #3dff8a66,inset 0 0 40px #3dff8a33}
+body.legend-matrix .right.panel:before{background:repeating-linear-gradient(90deg,#3dff8a 0 6px,#01140a 6px 12px);background-size:auto;animation:legstripe 1s linear infinite}
+body.legend-matrix .right.panel:after{background:repeating-linear-gradient(0deg,#3dff8a 0 3px,transparent 3px 9px),repeating-linear-gradient(90deg,#3dff8a 0 3px,transparent 3px 9px);opacity:.5;}
+body.legend-matrix .left.panel{box-shadow:8px 8px 0 var(--ink),0 0 0 3px #3dff8a88,0 0 30px #3dff8a55}
+body.legend-matrix .card p,body.legend-matrix .design-card p{color:var(--ptext)}body.legend-matrix .card b{color:var(--btext)}
+body.legend-matrix .right .card,body.legend-matrix .design-card{box-shadow:5px 5px 0 var(--ink),0 0 16px #3dff8a44}
+body.legend-matrix .topline h2{animation:legglow 3s ease-in-out infinite}body.legend-matrix .right .tabs .tab.active{box-shadow:0 5px 0 var(--ink),0 0 0 3px var(--portal2),0 0 18px #3dff8a}
+body.legend-matrix .right .buy:not(:disabled){box-shadow:0 4px 0 var(--ink),0 0 12px #3dff8a77}
+body.legend-matrix .tab[data-tab="upgrades"]:before{content:"💾"}
+body.legend-matrix .tab[data-tab="prestige"]:before{content:"🧮"}
+body.legend-matrix .tab[data-tab="icons"]:before{content:"🕶️"}
+body.legend-matrix .tab[data-tab="designs"]:before{content:"🔌"}
+body.legend-matrix .tab[data-tab="achievements"]:before{content:"🏆"}
+body.legend-matrix .tab[data-tab="options"]:before{content:"🛠️"}
+body.legend-matrix{--marker:'Courier New',monospace;--body:'Courier New',monospace}body.legend-matrix .card h3,body.legend-matrix .card p{font-family:'Courier New',monospace}
+body.legend-royal{--ink:#1d0d2f;--portal:#f0c75e;--portal2:#fff1b8;--hazard:#e7c46e;--lab:#fcf2d9;--lab2:#f1dfb0;--teal:#2c1552;--teal2:#4b2784;--ptext:#6a4a2c;--btext:#9a6a0c;--glow:#ffd86b}
+body.legend-royal .right.panel{background:radial-gradient(ellipse at 50% 0%,#ffd86b33,transparent 50%),linear-gradient(115deg,transparent 40%,#ffe9a033 50%,transparent 60%),linear-gradient(165deg,#4b2784,#2c1552 60%,#1d0d2f);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:legsheen 7s ease-in-out infinite;box-shadow:8px 8px 0 var(--ink),0 0 0 3px #ffd86b88,0 0 34px #ffd86b66,inset 0 0 40px #ffd86b33}
+body.legend-royal .right.panel:before{background:repeating-linear-gradient(90deg,#e7c46e 0 14px,#7a3fbf 14px 20px,#e7c46e 20px 34px);background-size:auto;animation:none}
+body.legend-royal .right.panel:after{background:radial-gradient(circle,#fff1b8 0 8%,#f0c75e 9% 18%,transparent 19% 28%,#f0c75e 29% 33%,transparent 34% 44%,#e7c46e 45% 50%,transparent 51%);opacity:.5;}
+body.legend-royal .left.panel{box-shadow:8px 8px 0 var(--ink),0 0 0 3px #ffd86b88,0 0 30px #ffd86b55}
+body.legend-royal .card p,body.legend-royal .design-card p{color:var(--ptext)}body.legend-royal .card b{color:var(--btext)}
+body.legend-royal .right .card,body.legend-royal .design-card{box-shadow:5px 5px 0 var(--ink),0 0 16px #ffd86b44}
+body.legend-royal .topline h2{animation:legglow 3s ease-in-out infinite}body.legend-royal .right .tabs .tab.active{box-shadow:0 5px 0 var(--ink),0 0 0 3px var(--portal2),0 0 18px #ffd86b}
+body.legend-royal .right .buy:not(:disabled){box-shadow:0 4px 0 var(--ink),0 0 12px #ffd86b77}
+body.legend-royal .tab[data-tab="upgrades"]:before{content:"👑"}
+body.legend-royal .tab[data-tab="prestige"]:before{content:"⚜️"}
+body.legend-royal .tab[data-tab="icons"]:before{content:"🏰"}
+body.legend-royal .tab[data-tab="designs"]:before{content:"💍"}
+body.legend-royal .tab[data-tab="achievements"]:before{content:"🏆"}
+body.legend-royal .tab[data-tab="options"]:before{content:"🗝️"}
+body.legend-void{--ink:#06030e;--portal:#a98aff;--portal2:#eadfff;--hazard:#b9a3ff;--lab:#ece6ff;--lab2:#d6cbf7;--teal:#0f0724;--teal2:#22123f;--ptext:#51417f;--btext:#6a3fd0;--glow:#a98aff}
+body.legend-void .right.panel{background:radial-gradient(circle at 15% 25%,#fff 0 1px,transparent 2px),radial-gradient(circle at 60% 12%,#cdbbff 0 1px,transparent 2px),radial-gradient(circle at 85% 55%,#fff 0 1px,transparent 2px),radial-gradient(circle at 35% 80%,#cdbbff 0 1px,transparent 2px),radial-gradient(ellipse at 50% 50%,#5a2da855,transparent 60%),linear-gradient(165deg,#22123f,#0f0724 60%,#06030e);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:legtwinkle 4s ease-in-out infinite alternate;box-shadow:8px 8px 0 var(--ink),0 0 0 3px #a98aff88,0 0 34px #a98aff66,inset 0 0 40px #a98aff33}
+body.legend-void .right.panel:before{background:repeating-linear-gradient(-45deg,#b9a3ff 0 10px,#06030e 10px 20px);background-size:auto;animation:none}
+body.legend-void .right.panel:after{background:radial-gradient(circle,#000 0 28%,#06030e 29%,#a98aff 34%,#5a2da8 48%,transparent 62%);opacity:.5;}
+body.legend-void .left.panel{box-shadow:8px 8px 0 var(--ink),0 0 0 3px #a98aff88,0 0 30px #a98aff55}
+body.legend-void .card p,body.legend-void .design-card p{color:var(--ptext)}body.legend-void .card b{color:var(--btext)}
+body.legend-void .right .card,body.legend-void .design-card{box-shadow:5px 5px 0 var(--ink),0 0 16px #a98aff44}
+body.legend-void .topline h2{animation:legglow 3s ease-in-out infinite}body.legend-void .right .tabs .tab.active{box-shadow:0 5px 0 var(--ink),0 0 0 3px var(--portal2),0 0 18px #a98aff}
+body.legend-void .right .buy:not(:disabled){box-shadow:0 4px 0 var(--ink),0 0 12px #a98aff77}
+body.legend-void .tab[data-tab="upgrades"]:before{content:"🕳️"}
+body.legend-void .tab[data-tab="prestige"]:before{content:"🌑"}
+body.legend-void .tab[data-tab="icons"]:before{content:"👁️"}
+body.legend-void .tab[data-tab="designs"]:before{content:"🔮"}
+body.legend-void .tab[data-tab="achievements"]:before{content:"🏆"}
+body.legend-void .tab[data-tab="options"]:before{content:"⚙️"}
+@media(prefers-reduced-motion:reduce){body[class*=legend-] .right.panel,body[class*=legend-] .right.panel:before,body[class*=legend-] .topline h2{animation:none!important}}
+body .bar{transition:width .25s linear}
 </style></head>
 <body><div class="smoke-layer" id="smokeLayer" aria-hidden="true"></div>
 <main class="app">
@@ -879,12 +1005,12 @@ body .right .topline h2{font-size:24px}
 </svg>
 </div><div class="smoke-meter" id="smokeMeter"><div class="smoke-meter-label">ENERGY</div><div class="smoke-track"><div class="smoke-fill" id="smokeFill"></div></div><strong id="smokeText" style="font-size:10px;color:#b9c9e8;writing-mode:vertical-rl;transform:rotate(180deg)">0%</strong><small id="smokeStage" style="font-size:13px;color:#e2e8f0;font-weight:1000;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em;min-height:100px;text-align:center">TOASTED</small></div></div>
 <div class="clickhint">CLICK THE YART TO SELL • SPACEBAR ALSO WORKS</div>
-<div class="heatlabel"><span>OVERDRIVE CHARGE</span><b id="heatText">0%</b></div><div class="bar-wrap"><div class="bar" id="heatBar"></div></div>
+<div class="heatlabel"><span>HOTBOX CHARGE</span><b id="heatText">0%</b></div><div class="bar-wrap"><div class="bar" id="heatBar"></div></div>
 <div class="bottom-stats"><span id="runEarned">This run: $0</span><span id="lifetime">Lifetime: $0</span></div>
 </section>
 <section class="panel right"><div class="topline"><h2 id="panelTitle">Business Upgrades</h2><div class="credits" id="credits">✦ 0 Style Credits</div></div>
 <nav class="tabs"><button class="tab active" data-tab="upgrades">Upgrades</button><button class="tab" data-tab="prestige">Prestige</button><button class="tab" data-tab="icons">Yart Icons</button><button class="tab" data-tab="designs">Designs</button><button class="tab" data-tab="achievements">Achievements</button><button class="tab" data-tab="options">Options</button></nav>
-<div class="content" id="content"></div><div class="footer-note">Your progress saves automatically in this browser. <button id="importSave" style="padding:4px 8px;font-size:10px;margin-left:6px">Import desktop save</button><input id="saveFile" type="file" accept="application/json,.json" hidden><span style="display:block;margin-top:5px;font-size:9px;opacity:.62">Store photo: <a href="https://budgetpixel.com/images/plant-shop-interior-with-houseplants-972f3a00" target="_blank" rel="noopener">BudgetPixel AI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></div></section>
+<div class="content" id="content"></div><div class="footer-note">Your progress saves automatically in this browser. <button id="importSave" style="padding:4px 8px;font-size:10px;margin-left:6px">Import desktop save</button><input id="saveFile" type="file" accept="application/json,.json" hidden></div></section>
 </main><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);const baseSkins=['blue','red','purple','green','orange'];const designDefs=[['aurora','Aurora Bloom','A shimmering aurora casing','special'],['inferno','Inferno Core','A blazing layered finish','special'],['glacier','Glacier Glass','A frosted ice finish','special'],['matrix','Matrix Circuit','Animated-looking digital circuitry','special'],['royal','Royal Relic','Gold and violet royal plating','special'],['void','Void Star','A deep-space finish','special'],['prism','Prismatic','A brilliant spectrum casing','special'],['ocean','Ocean Blue','Wave-pattern blue casing','special'],['crimson','Crimson Crossfire','Crossed crimson stripes','special'],['nebula','Nebula','Starfield purple casing','special'],['toxic','Toxic Rings','Radiating green rings','special'],['sunset','Sunset Layers','Warm layered stripes','special'],['chrome','Chrome Arcade','Polished metallic finish','special'],['arcade','Arcade Neon','Neon arcade pattern','special'],['legend_aurora','LEGENDARY · Celestial Aurora','Transforms the entire game into an aurora realm','legend'],['legend_inferno','LEGENDARY · Eternal Inferno','Transforms the entire game into an inferno realm','legend'],['legend_glacier','LEGENDARY · Frozen Cosmos','Transforms the entire game into an icy realm','legend'],['legend_matrix','LEGENDARY · Digital Overlord','Transforms the entire game into a digital realm','legend'],['legend_royal','LEGENDARY · Astral Monarch','Transforms the entire game into a royal realm','legend'],['legend_void','LEGENDARY · Event Horizon','Transforms the entire game into a cosmic void','legend']];const designById=id=>designDefs.find(d=>d[0]===id);$('device').dataset.skin=baseSkins[Math.floor(Math.random()*baseSkins.length)];const fmt=n=>{if(!Number.isFinite(n))return 'MAX';if(Math.abs(n)>=1e36)return n.toExponential(2).replace('e+','e');if(Math.abs(n)>=1e15){const S=['Qa','Qi','Sx','Sp','Oc','No','Dc'];let i=0,v=n/1e15;while(Math.abs(v)>=1000&&i<S.length-1){v/=1000;i++}return v.toFixed(2)+S[i]}if(Math.abs(n)>=1e12)return (n/1e12).toFixed(2)+'T';if(Math.abs(n)>=1e9)return (n/1e9).toFixed(2)+'B';if(Math.abs(n)>=1e6)return (n/1e6).toFixed(2)+'M';if(Math.abs(n)>=1e4)return (n/1e3).toFixed(1)+'k';return Math.floor(n).toLocaleString('en-US')};
@@ -944,7 +1070,7 @@ function renameFactory(){const next=prompt('Name your factory:',state.factory_na
 function adminCheat(){if(state.factory_name!=='YART')return;const raw=prompt('YART ADMIN CONSOLE\nCommands: cash 1000000 | pp 100 | draws 5 | sold 1000000 | unlock all | icons all | upgrades max | all');if(!raw)return;const a=raw.trim().toLowerCase().split(/\s+/),n=Math.max(0,Number(a[1])||0);switch(a[0]){case'cash':state.money+=n;state.total_earned+=n;state.run_earned+=n;break;case'pp':state.prestige_points+=n;state.total_prestige_points_earned+=n;break;case'draws':state.style_draws=Math.min(saleMilestones.length,state.style_draws+Math.floor(n));break;case'sold':state.total_sold+=n;state.sold+=n;checkDesignMilestones();break;case'unlock':if(a[1]!=='all')return toast('Use: unlock all');state.unlocked_designs=designDefs.map(d=>d[0]);state.favorite_designs=[...state.unlocked_designs];break;case'icons':if(a[1]!=='all')return toast('Use: icons all');state.unlocked_icons=icons.map(i=>i[0]);state.equipped_icons=state.unlocked_icons.slice(0,3);break;case'upgrades':if(a[1]!=='max')return toast('Use: upgrades max');passiveSpecs.forEach(x=>state.levels[x[0]]=Math.max(state.levels[x[0]]||0,100));state.levels.stronger_yart=1000;break;case'all':state.money+=1e12;state.total_earned+=1e12;state.run_earned+=1e12;state.prestige_points+=100000;state.total_prestige_points_earned+=100000;state.style_draws=saleMilestones.length;state.unlocked_designs=designDefs.map(d=>d[0]);state.favorite_designs=[...state.unlocked_designs];state.unlocked_icons=icons.map(i=>i[0]);state.equipped_icons=state.unlocked_icons.slice(0,3);passiveSpecs.forEach(x=>state.levels[x[0]]=100);state.levels.stronger_yart=1000;break;default:return toast('Unknown command. See the command list.')}save();render();updateUI();toast('Admin command applied!');}
 $('factoryName').addEventListener('click',renameFactory);$('factoryName').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();renameFactory()}});
 function iconBonus(kind){return icons.filter(i=>state.equipped_icons.includes(i[0])&&i[4]===kind).reduce((s,i)=>s+i[5],0)}function iconProcMultiplier(){return Date.now()<state.iconBoostUntil?(state.iconBoostMult||1):1}function rollIconAbilities(dt){state.iconRollTimer=(state.iconRollTimer||0)+dt;if(state.iconRollTimer<5)return;state.iconRollTimer-=5;const procs=icons.filter(i=>state.equipped_icons.includes(i[0])&&i[4]==='proc');for(const i of procs){if(Math.random()<i[8]){state.iconBoostMult=i[9];state.iconBoostUntil=Date.now()+i[10]*1000;toast(`${i[1]} activated! ${i[9]}× production for ${i[10]}s`);break}}}function achBonus(kind){return achievements.filter(a=>state.completed_achievements.includes(a[0])&&a[6]===kind).reduce((s,a)=>s+a[7],0)}
-function multiplier(id){return Math.pow(2,Math.min(128,Math.max(0,Number(state.multipliers[id])||0)))}function clickBase(){return 1+state.levels.stronger_yart+(state.purchased_income.length?perSecond()*.01*state.purchased_income.length:0)}
+const MS_FACT={25:2,50:3,100:5};function multiplier(id){let m=1;for(const r in MS_FACT)if(state.multipliers[id+'_'+r])m*=MS_FACT[r];return m}function clickBase(){return 1+state.levels.stronger_yart+(state.purchased_income.length?perSecond()*.01*state.purchased_income.length:0)}
 function perClick(){return Math.max(1,Math.floor(clickBase()*(1+(state.prestige_nodes.legacy||0)*.05)*(1+(state.prestige_nodes.click||0)*.10)*(1+iconBonus('click')+iconBonus('all'))*(1+achBonus('click')+achBonus('all'))*(state.active>0?odMult():1)*iconProcMultiplier()))}
 function passiveBaseTotal(){return passiveSpecs.reduce((s,x)=>s+x[2]*state.levels[x[0]]*multiplier(x[0]),0)}
 function passiveShare(id){const total=passiveBaseTotal();if(total<=0)return 0;const x=passiveSpecs.find(p=>p[0]===id);return x?(x[2]*state.levels[id]*multiplier(id)/total)*100:0}
@@ -972,17 +1098,17 @@ function setTab(tab){state.tab=tab;document.querySelectorAll('.tab').forEach(b=>
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function card(title,desc,button,disabled=false,cls='',price=null,lock=false){return `<article class="card"><div class="meta"><h3>${title}</h3><p>${desc}</p></div><button class="buy ${cls}" ${disabled?'disabled':''}${price!=null?` data-price="${price}"`:''}${lock?' data-lock="1"':''}>${button}</button></article>`}
 function renderUpgrades(){
-const milestones=[];for(const [id,name,base,ratio] of [['stronger_yart','Stronger Yart',1,5],...passiveSpecs.map(x=>[x[0],x[1],x[2],7])]){const lv=state.levels[id];for(const [req,cm] of [[25,30],[50,200],[100,1500]])if(lv>=req){const key=id+'_'+req;milestones.push({id,name,req,cost:Math.max(1,Math.round(base*ratio*cm)),owned:!!state.multipliers[key]})}}
+const MS_PUN={"stronger_yart": ["Thumb Wars", "Grip It and Sip It", "Finger Lickin' Yart"], "passive_0": ["Intern-al Combustion", "Unpaid Intern-ship", "Intern-ational Incident"], "passive_1": ["Pop Goes the Yart", "Pop-Up and Vape", "Pop Culture Shock"], "passive_2": ["Veteran's Dab", "Seasoned Greetings", "Old Soldiers Never Fry"], "passive_3": ["Click and Collect Cloud", "Web of Smoke", "Dot-Com Bloom"], "passive_4": ["Sidewalk Chalk Outline", "Curb Your Enthusiasm", "Concrete Jungle Gains"], "passive_5": ["Dispense with Formalities", "Dispensary Dispense-ation", "Pharm-acy of Plenty"], "passive_6": ["Strain on the Brain", "Strain-ge Brew", "Pure Strain-ius"], "passive_7": ["Custom Made Haze", "Bespoke Smoke", "Tailored Tokes"], "passive_14": ["Famous Last Puffs", "Star Struck Smoke", "Hall of Flame"], "passive_8": ["Mutant Ninja Kush", "Photosynthe-sizzle", "Gene-ie in a Bottle"], "passive_9": ["One Small Puff for Man", "Lunar-tic Fringe", "Moon Over My Hammy"], "passive_15": ["Stellar Stoner", "Supernova Smoke", "Star-Spangled Sparkle"], "passive_12": ["Close Encounters of the Third Puff", "Probe Me Bro", "Alien Ant Farm-ing"], "passive_11": ["Galactic Hit-chhiker", "Empire Strikes Puff", "Return of the Hit-i"], "passive_16": ["Multi-Verse Chorus", "Parallel Parking Lot", "Franchise Fiasco 2: Electric Boogaloo"], "passive_17": ["Groundhog Haze", "Time After Time After Time", "Back to the Future Fumes"], "passive_18": ["Event Horizon Hit", "Hole Lotta Smoke", "Spaghetti-fication Station"], "passive_19": ["Council of Elders Fried", "Cosmic Quorum", "Robert's Rules of Ordering"], "passive_20": ["Print Screen Smoke", "Reality Bytes", "Ctrl+P for Puff"], "passive_21": ["Singularity Sesh", "One-Way Ticket to Puff-inity", "Big Bang Bong Theory"]};const milestones=[];for(const [id,name,base,ratio] of [['stronger_yart','Stronger Yart',1,5],...passiveSpecs.map(x=>[x[0],x[1],x[2],7])]){const lv=state.levels[id];for(const [req,ti] of [[25,0],[50,1],[100,2]])if(lv>=req){const key=id+'_'+req;const lvPrice=id==='stronger_yart'?5*Math.pow(1.17,req):base*7*Math.pow(1.16,req);milestones.push({id,name,req,fact:MS_FACT[req],pun:MS_PUN[id][ti],cost:Math.max(1,Math.round(lvPrice*3)),owned:!!state.multipliers[key]})}}
 const incomeNames=['Clickonomics','Yart of the Deal','Profit Propeller','Passive Aggressive','The Revenue Raiser','Cash Crop Circle','The Big Yart-up','Margin of Error','Clickstreet Boys','Yartistry in Motion','The Money Multiplier','Profit? I Hardly Know Her','The Final Ledger'];
-let html='';
-if(milestones.length){html+='<div class="section-title">Single-purchase production boosts</div>'+milestones.map(m=>{const price=Math.max(1,Math.floor(m.cost*discount()));return card(`${m.name==='Celebrity Endorsements'?'Yart-Rate Fame':m.name} · ${m.req} level bonus`,`Permanently doubles this upgrade line's output.`,m.owned?'OWNED':'$'+fmt(price),m.owned||state.money<price,'blue',m.owned?null:price)}).join('')}
+let html='';window.__owned=[...milestones.filter(m=>m.owned).map(m=>m.pun+' ×'+m.fact),...state.purchased_income.map(i=>incomeNames[i]+' +1%')];
+if(milestones.some(m=>!m.owned)){html+='<div class="section-title">Single-purchase production boosts</div>'+milestones.filter(m=>!m.owned).map(m=>{const price=Math.max(1,Math.floor(m.cost*discount()));return card(`${m.pun} · ${m.req} level bonus`,`${m.name==='Celebrity Endorsements'?'Yart-Rate Fame':m.name} · ×${m.fact} output at Lv.${m.req}`,m.owned?'OWNED':'$'+fmt(price),m.owned||state.money<price,'blue',m.owned?null:price)}).join('')}
 const visibleIncome=Array.from({length:13},(_,i)=>({i,amount:Math.pow(10,6+i*2)})).filter(x=>state.run_earned>=x.amount/10);
-if(visibleIncome.length){html+='<div class="section-title">Single-purchase income boosts</div>'+visibleIncome.map(({i,amount})=>{const owned=state.purchased_income.includes(i),price=Math.max(1,Math.floor(amount*100*discount()));return card(`${incomeNames[i]} · +1% MPS`,owned?'+1% of current passive income per click · OWNED':`Adds 1% of current passive income to every click.`,owned?'OWNED':'$'+fmt(price),owned||state.run_earned<amount||state.money<price,'purple',owned?null:price,state.run_earned<amount)}).join('')}
+if(visibleIncome.some(x=>!state.purchased_income.includes(x.i))){html+='<div class="section-title">Single-purchase income boosts</div>'+visibleIncome.filter(x=>!state.purchased_income.includes(x.i)).map(({i,amount})=>{const owned=state.purchased_income.includes(i),price=Math.max(1,Math.floor(amount*100*discount()));return card(`${incomeNames[i]} · +1% MPS`,owned?'+1% of current passive income per click · OWNED':`Adds 1% of current passive income to every click.`,owned?'OWNED':'$'+fmt(price),owned||state.run_earned<amount||state.money<price,'purple',owned?null:price,state.run_earned<amount)}).join('')}
 html+='<div class="section-title">Core production</div>';let cost=Math.floor(priceClick()*discount());html+=card(`Stronger Yart · Lv.${state.levels.stronger_yart}`,`+$1 per click level · Total +$${fmt(state.levels.stronger_yart)} per click`,`$${fmt(cost)}`,state.money<cost,'',cost);html+=passiveSpecs.map(x=>{const c=Math.floor(pricePassive(x)*discount());const lineRate=x[2]*state.levels[x[0]]*multiplier(x[0])*(1+(state.prestige_nodes.legacy||0)*.05)*(1+(state.prestige_nodes.passive||0)*.10)*(1+iconBonus('passive'))*(1+iconBonus('all'))*(1+achBonus('passive')+achBonus('all'))*(state.active>0?odMult():1);const share=passiveShare(x[0]);return card(`${x[1]} · Lv.${state.levels[x[0]]}`,`+$${fmt(x[2]*multiplier(x[0]))}/sec per level · Total +$${fmt(lineRate)}/sec · ${share.toFixed(2)}% of total MPS`,`$${fmt(c)}`,state.money<c,'',c)}).join('');
 $('content').innerHTML=html;
 const repeat=[['stronger_yart',null],...passiveSpecs.map(x=>[x[0],x])];const buttons=[...document.querySelectorAll('#content .card .buy')];let index=0;
-for(const m of milestones){const b=buttons[index++];if(!m.owned)b.onclick=()=>buyMilestone(m.id,m.req,m.cost)}
-for(const {i} of visibleIncome){const b=buttons[index++];if(!state.purchased_income.includes(i))b.onclick=()=>buyIncome(i)}
+for(const m of milestones){if(m.owned)continue;const b=buttons[index++];b.onclick=()=>buyMilestone(m.id,m.req,m.cost)}
+for(const {i} of visibleIncome){if(state.purchased_income.includes(i))continue;const b=buttons[index++];b.onclick=()=>buyIncome(i)}
 repeat.forEach(([id])=>{const b=buttons[index++];b.onclick=()=>buyRepeat(id)});
 }
 function renderPrestige(){const reward=prestigeReward();let html=`<div class="prestige-hero"><div>Available Prestige Points</div><strong>${fmt(state.prestige_points)} PP</strong><p>Current rebirth reward: <b>${reward} PP</b><br>Reward = floor((run earnings / $1M) ^ 0.35)${iconBonus('prestige')>0?` × ${(1+iconBonus('prestige')).toFixed(2)} (squad bonus)`:''}</p><button class="buy purple" id="rebirth" ${reward<1?'disabled':''}>REBIRTH · +${reward} PP</button></div><div class="section-title">Permanent skill tree</div>`;for(const [k,n] of Object.entries(nodes)){const lv=state.prestige_nodes[k]||0;html+=card(`${n[0]} · Lv.${lv}/${n[2]}`,n[3],lv>=n[2]?'MAXED':n[1]+' PP',lv>=n[2]||state.prestige_points<n[1],'purple')}html+=`<div class="notice">Style Credits: ${state.style_credits}. Earn 1 Style Credit for every 10 total Prestige Points earned, plus 2 for every Rebirth and 1 for every new recruit. Spend them to level up your Yart Icons.</div>`;$('content').innerHTML=html;$('rebirth').onclick=doPrestige;document.querySelectorAll('#content .card .buy').forEach((b,i)=>b.onclick=()=>buyNode(Object.keys(nodes)[i]))}
@@ -992,11 +1118,11 @@ function renderAchievements(){let html=`<div class="notice">Achievements grant p
 function renderDesigns(){let html=`<div class="notice"><b>Lifetime Yarts sold:</b> ${fmt(state.total_sold)} · <b>Draws earned:</b> ${state.style_draws}/${saleMilestones.length}<br>Earn one gacha draw at each milestone: ${saleMilestones.map(fmt).join(' · ')}. Every draw has a 1% chance to unlock a legendary full-screen theme. There is also a separate 1% chance to unlock a standard design whenever you enter the game.</div><div class="section-title">Next draw</div><div class="notice">${state.style_draws<saleMilestones.length?`${fmt(Math.max(0,saleMilestones[state.style_draws]-state.total_sold))} more lifetime sales until your next draw.`:'All currently listed sale milestones completed!'}</div><div class="section-title">Your collection · ${state.unlocked_designs.length}/${designDefs.length}</div><div class="design-grid">`;
 for(const d of [...designDefs].sort((a,b)=>Number(state.favorite_designs.includes(b[0]))-Number(state.favorite_designs.includes(a[0])))){const owned=state.unlocked_designs.includes(d[0]),fav=state.favorite_designs.includes(d[0]),active=state.active_design===d[0];let swatch=d[0].startsWith('legend_')?d[0].replace('legend_',''):d[0];html+=`<article class="design-card ${owned?'':'locked'}"><div class="design-swatch" style="background:${owned?`var(--swatch-${swatch},linear-gradient(120deg,#34415c,#111827))`:'linear-gradient(120deg,#30394d,#151b2a)'};${owned?`background:${designSwatch(d[0])}`:''}"></div><h3>${d[1]}</h3><p>${owned?d[2]:d[3]==='legend'?'??? · Legendary full-screen theme':'Locked · Gacha reward'}</p>${owned?`<button data-equip-design="${d[0]}">${active?'EQUIPPED':'EQUIP'}</button><button class="${fav?'fav':''}" data-fav-design="${d[0]}">${fav?'★ FAVORITED':'☆ FAVORITE'}</button>`:`<button disabled>LOCKED</button>`}</article>`}html+='</div>';$('content').innerHTML=html;document.querySelectorAll('[data-equip-design]').forEach(b=>b.onclick=()=>{state.active_design=b.dataset.equipDesign;applyDesign(state.active_design);save();renderDesigns()});document.querySelectorAll('[data-fav-design]').forEach(b=>b.onclick=()=>{const id=b.dataset.favDesign;if(state.favorite_designs.includes(id))state.favorite_designs=state.favorite_designs.filter(x=>x!==id);else state.favorite_designs.push(id);save();renderDesigns()});}
 function designSwatch(id){const d=id.replace('legend_','');const colors={aurora:'linear-gradient(120deg,#79ffe1,#3273d9,#783cc4,#ff9be8)',inferno:'repeating-linear-gradient(155deg,#ffdf79 0 9px,#f04a32 10px 20px,#7b163c 21px 31px)',glacier:'linear-gradient(135deg,#fff,#9ceaff,#397bb8)',matrix:'repeating-linear-gradient(90deg,#041b13 0 12px,#087b45 13px 15px)',royal:'linear-gradient(135deg,#fff0a8,#bd8a24,#6d35a8)',void:'radial-gradient(circle,#49277b,#080515)',prism:'conic-gradient(#ff4f83,#ffdb62,#53f0b0,#4ccaff,#a77bff,#ff4f83)',ocean:'linear-gradient(120deg,#9cecff,#167fc2,#07345f)',crimson:'linear-gradient(110deg,#ffb0b0,#b8173c,#510d2d)',nebula:'linear-gradient(125deg,#e9c0ff,#873bd4,#26105b)',toxic:'linear-gradient(115deg,#e1ff9c,#55b82d,#104b32)',sunset:'linear-gradient(120deg,#ffe99a,#ff8439,#a62970)',chrome:'linear-gradient(120deg,#eee,#69758c,#fff)',arcade:'linear-gradient(120deg,#ff4fe1,#39e7ff,#6b4dff)'};return colors[d]||'linear-gradient(120deg,#34415c,#111827)'}
-function renderOptions(){const remain=Math.max(0,state.overdriveReadyAt-Date.now());const cd=remain?`${Math.floor(remain/3600000)}h ${Math.floor((remain%3600000)/60000)}m ${Math.floor((remain%60000)/1000)}s`:'READY';$('content').innerHTML=`<div class="notice">Customize visual effects, learn the game, and manage your save data.</div><article class="card"><div class="meta"><h3>Smoke effects</h3><p>Show or hide the background and machine smoke animations.</p></div><button id="toggleSmoke">${prefs.smoke?'ON':'OFF'}</button></article><article class="card"><div class="meta"><h3>Overdrive red edge</h3><p>Toggle the pulsing red screen border during Overdrive.</p></div><button id="toggleDistortion">${prefs.distortion?'ON':'OFF'}</button></article><article class="card"><div class="meta"><h3>Overdrive cooldown</h3><p>One activation every hour. Current status: <b>${cd}</b></p></div></article><div class="section-title">How to play · Tutorial</div><div class="tutorial"><details open><summary>1. Click for cash</summary><p>Click the machine in the left panel (or press Space) to earn money. Stronger Yart upgrades increase the amount earned per click.</p></details><details><summary>2. Build passive income</summary><p>Buy the production upgrades in the Upgrades tab. Each level adds money per second. The percentage shown on each upgrade tells you how much of your total passive income that line currently produces.</p></details><details><summary>3. Single-purchase boosts</summary><p>Production milestones appear after you reach their level requirements and permanently double that production line. The +1% MPS purchases unlock as your run earnings approach their requirement; each adds 1% of your current passive income to every click. Business perks are single purchases too: they unlock as your run earnings grow and give percentage bonuses until you Rebirth.</p></details><details><summary>4. Overdrive</summary><p>Maintain at least 8 clicks per second to fill the charge meter. At full charge, Overdrive activates for a short income boost. It then has a one-hour cooldown. Smoke and the red edge effect can be toggled separately above.</p></details><details><summary>5. Prestige</summary><p>When you have enough run earnings, use Rebirth in the Prestige tab to reset normal cash and upgrades for Prestige Points. Spend those points in the permanent skill tree.</p></details><details><summary>6. Yart Icons and achievements</summary><p>Recruit crew members by hitting their goals (clicks, sales, Rebirths, Overdrives and more). Equip up to 3 at a time; slots 4 and 5 unlock at 3 and 10 Rebirths. Every crew member gives bonuses, and equipping 2 or more from the same crew triggers a bigger set bonus. Spend Style Credits ✦ to level them up to Lv.5. You earn credits from Rebirths, lifetime Prestige Points and every new recruit. Achievements also grant permanent bonuses when their goals are reached.</p></details><details><summary>7. Saving and wiping progress</summary><p>Your progress saves automatically in this browser. Use Import desktop save to load a save file. Wipe Save permanently resets this browser's game progress and visual preferences.</p></details></div>${state.factory_name==='YART'?'<div class="section-title">Secret factory controls</div><article class="card"><div class="meta"><h3>YART Admin Console</h3><p>Secret owner controls for your save.</p></div><button id="adminConsole" class="buy purple">OPEN CONSOLE</button></article>':''}<div class="section-title">Save management</div><article class="card"><div class="meta"><h3>Wipe all progress</h3><p>Permanently resets cash, upgrades, achievements, icons, prestige, cooldown, and saved preferences in this browser.</p></div><button class="danger" id="wipeProgress">WIPE SAVE</button></article>`;$('toggleSmoke').onclick=()=>{prefs.smoke=!prefs.smoke;localStorage.setItem('yart_tycoon_options',JSON.stringify(prefs));applyPrefs();renderOptions()};$('toggleDistortion').onclick=()=>{prefs.distortion=!prefs.distortion;localStorage.setItem('yart_tycoon_options',JSON.stringify(prefs));applyPrefs();renderOptions()};$('wipeProgress').onclick=()=>{const b=$('wipeProgress');if(b.dataset.armed!=='yes'){b.dataset.armed='yes';b.textContent='CONFIRM WIPE';toast('Click CONFIRM WIPE to reset all progress');return}isWiping=true;const fresh={money:0,total_earned:0,run_earned:0,prestige_points:0,total_clicks:0,total_upgrades_bought:0,total_passive_levels_bought:0,total_prestiges:0,total_prestige_points_earned:0,style_credits:0,style_credit_milestones:0,completed_achievements:[],unlocked_icons:['og'],equipped_icons:['og'],prestige_nodes:{legacy:0,click:0,passive:0,discount:0,headstart:0},levels:Object.fromEntries([['stronger_yart',0],...passiveSpecs.map(x=>[x[0],0])]),multipliers:{},purchased_income:[],tab:'upgrades',charge:0,active:0,lockout:0,overdriveReadyAt:0,lastClick:0,streak:0,passiveFrac:0,passiveSoldFrac:0,smokeTimer:0,smokeLevel:0,blink:0,sold:0,total_sold:0,style_draws:0,unlocked_designs:[],favorite_designs:[],active_design:'',iconRollTimer:0,iconBoostUntil:0,iconBoostMult:1,factory_name:'YART TYCOON',perks:[],icon_levels:{},overdrive_count:0,icon_system:2,rtree:{},rtree_v:1};Object.assign(state,fresh);prefs.smoke=true;prefs.distortion=true;try{localStorage.removeItem('yart_tycoon_browser_save');localStorage.removeItem('yart_tycoon_options')}catch(e){toast('Browser storage is blocked here; reset applies until the page closes.')}isWiping=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='upgrades'));$('panelTitle').textContent='Business Upgrades';render();applyPrefs();updateUI();save();toast('Save wiped. Fresh start!')};if($('adminConsole'))$('adminConsole').onclick=adminCheat}
+function renderOptions(){const remain=Math.max(0,state.overdriveReadyAt-Date.now());const cd=remain?`${Math.floor(remain/3600000)}h ${Math.floor((remain%3600000)/60000)}m ${Math.floor((remain%60000)/1000)}s`:'READY';$('content').innerHTML=`<div class="notice">Customize visual effects, learn the game, and manage your save data.</div><article class="card"><div class="meta"><h3>Hotbox visual effects</h3><p>Turn all Hotbox visuals on or off: red screen edge, aura, speed lines, bursts, screen shake and the red skylight aurora.</p></div><button id="toggleDistortion">${prefs.distortion?'ON':'OFF'}</button></article><article class="card"><div class="meta"><h3>Hotbox cooldown</h3><p>One activation every hour. Current status: <b>${cd}</b></p></div></article><div class="section-title">How to play · Tutorial</div><div class="tutorial"><details open><summary>1. Click for cash</summary><p>Click the machine in the left panel (or press Space) to earn money. Stronger Yart upgrades increase the amount earned per click.</p></details><details><summary>2. Build passive income</summary><p>Buy the production upgrades in the Upgrades tab. Each level adds money per second. The percentage shown on each upgrade tells you how much of your total passive income that line currently produces.</p></details><details><summary>3. Single-purchase boosts</summary><p>Production milestones appear after you reach their level requirements and permanently multiply that production line's output (×2 at level 25, ×3 at 50, ×5 at 100). Each costs about three levels' worth at that point. The +1% MPS purchases unlock as your run earnings approach their requirement; each adds 1% of your current passive income to every click. Business perks are single purchases too: they unlock as your run earnings grow and give percentage bonuses until you Rebirth.</p></details><details><summary>4. Hotbox</summary><p>Maintain at least 8 clicks per second to fill the charge meter. At full charge, Hotbox activates for a short income boost. It then has a one-hour cooldown. Smoke and the red edge effect can be toggled separately above.</p></details><details><summary>5. Prestige</summary><p>When you have enough run earnings, use Rebirth in the Prestige tab to reset normal cash and upgrades for Prestige Points. Spend those points in the permanent skill tree.</p></details><details><summary>6. Yart Icons and achievements</summary><p>Recruit crew members by hitting their goals (clicks, sales, Rebirths, Hotboxes and more). Equip up to 3 at a time; slots 4 and 5 unlock at 3 and 10 Rebirths. Every crew member gives bonuses, and equipping 2 or more from the same crew triggers a bigger set bonus. Spend Style Credits ✦ to level them up to Lv.5. You earn credits from Rebirths, lifetime Prestige Points and every new recruit. Achievements also grant permanent bonuses when their goals are reached.</p></details><details><summary>7. Saving and wiping progress</summary><p>Your progress saves automatically in this browser. Use Import desktop save to load a save file. Wipe Save permanently resets this browser's game progress and visual preferences.</p></details></div>${state.factory_name==='YART'?'<div class="section-title">Secret factory controls</div><article class="card"><div class="meta"><h3>YART Admin Console</h3><p>Secret owner controls for your save.</p></div><button id="adminConsole" class="buy purple">OPEN CONSOLE</button></article>':''}<div class="section-title">Save management</div><article class="card"><div class="meta"><h3>Wipe all progress</h3><p>Permanently resets cash, upgrades, achievements, icons, prestige, cooldown, and saved preferences in this browser.</p></div><button class="danger" id="wipeProgress">WIPE SAVE</button></article>`;$('toggleDistortion').onclick=()=>{prefs.distortion=!prefs.distortion;localStorage.setItem('yart_tycoon_options',JSON.stringify(prefs));applyPrefs();renderOptions()};$('wipeProgress').onclick=()=>{const b=$('wipeProgress');if(b.dataset.armed!=='yes'){b.dataset.armed='yes';b.textContent='CONFIRM WIPE';toast('Click CONFIRM WIPE to reset all progress');return}isWiping=true;const fresh={money:0,total_earned:0,run_earned:0,prestige_points:0,total_clicks:0,total_upgrades_bought:0,total_passive_levels_bought:0,total_prestiges:0,total_prestige_points_earned:0,style_credits:0,style_credit_milestones:0,completed_achievements:[],unlocked_icons:['og'],equipped_icons:['og'],prestige_nodes:{legacy:0,click:0,passive:0,discount:0,headstart:0},levels:Object.fromEntries([['stronger_yart',0],...passiveSpecs.map(x=>[x[0],0])]),multipliers:{},purchased_income:[],tab:'upgrades',charge:0,active:0,lockout:0,overdriveReadyAt:0,lastClick:0,streak:0,passiveFrac:0,passiveSoldFrac:0,smokeTimer:0,smokeLevel:0,blink:0,sold:0,total_sold:0,style_draws:0,unlocked_designs:[],favorite_designs:[],active_design:'',iconRollTimer:0,iconBoostUntil:0,iconBoostMult:1,factory_name:'YART TYCOON',perks:[],icon_levels:{},overdrive_count:0,icon_system:2,rtree:{},rtree_v:1};Object.assign(state,fresh);prefs.smoke=true;prefs.distortion=true;try{localStorage.removeItem('yart_tycoon_browser_save');localStorage.removeItem('yart_tycoon_options')}catch(e){toast('Browser storage is blocked here; reset applies until the page closes.')}isWiping=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='upgrades'));$('panelTitle').textContent='Business Upgrades';render();applyPrefs();updateUI();save();toast('Save wiped. Fresh start!')};if($('adminConsole'))$('adminConsole').onclick=adminCheat}
 function applyPrefs(){document.body.classList.toggle('no-smoke',!prefs.smoke);document.body.classList.toggle('no-distortion',!prefs.distortion)}
 function render(){if(state.tab==='upgrades')renderUpgrades();if(state.tab==='prestige')renderPrestige();if(state.tab==='icons')renderIcons();if(state.tab==='designs')renderDesigns();if(state.tab==='achievements')renderAchievements();if(state.tab==='options')renderOptions()}
-function updateUI(){ $('money').textContent='$'+fmt(state.money);$('perClick').textContent='$'+fmt(perClick());$('perSecond').textContent='$'+fmt(perSecond())+'/s';$('sold').textContent=fmt(state.sold);$('pp').textContent=fmt(state.prestige_points);$('credits').textContent='✦ '+fmt(state.style_credits)+' Style Credits';$('runEarned').textContent='This run: $'+fmt(state.run_earned);$('lifetime').textContent='Lifetime: $'+fmt(state.total_earned);$('heatText').textContent=state.active>0?'ACTIVE':(Date.now()<state.overdriveReadyAt?'COOLDOWN':'READY');$('heatBar').style.width=(state.active>0?100:state.charge)+'%';$('smokeFill').style.height=(state.active>0?100:(state.smokeLevel||0))+'%';$('smokeText').textContent=Math.floor(state.active>0?100:(state.smokeLevel||0))+'%';const pct=state.active>0?100:(state.smokeLevel||0);const stage=state.active>0?'zooted':pct>=80?'zooted':pct>=60?'fried':pct>=40?'burnt':pct>=20?'baked':'toasted';$('smokeStage').textContent=stage;$('smokeMeter').classList.toggle('maxed',pct>=100);$('smokeMeter').classList.toggle('overdrive',state.active>0);document.body.classList.toggle('overdrive',state.active>0);applyPrefs();}
-let last=performance.now(),saveTimer=0;function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;rollIconAbilities(dt);if(perSecond()>0){state.passiveFrac+=perSecond()*dt;const earnNow=Math.floor(state.passiveFrac);if(earnNow>0){state.passiveFrac-=earnNow;earn(earnNow)}const passiveYarts=passiveSpecs.reduce((sum,x)=>sum+x[2]*state.levels[x[0]]*multiplier(x[0]),0)/5*(1+(state.prestige_nodes.legacy||0)*.05)*(1+(state.prestige_nodes.passive||0)*.10)*(1+iconBonus('passive')+iconBonus('all'));state.passiveSoldFrac+=passiveYarts*dt;const soldNow=Math.floor(state.passiveSoldFrac);if(soldNow>0){state.passiveSoldFrac-=soldNow;state.sold+=soldNow;state.total_sold+=soldNow;checkDesignMilestones()}}if(state.active>0){state.active=Math.max(0,state.active-dt);if(state.active===0){state.smokeLevel=0;toast('Overdrive ended.')}}if(state.blink>0){state.blink-=dt;if(state.blink<=0)$('device').classList.remove('blink')}if(state.active<=0){while(clickTimes.length&&now/1000-clickTimes[0]>1)clickTimes.shift();const cps=clickTimes.length; if(Date.now()>=state.overdriveReadyAt&&cps>=8){state.smokeLevel=Math.min(100,(state.smokeLevel||0)+(100/30)*(cps/8)*dt*(1+iconBonus('charge')));if(state.smokeLevel>=100){state.smokeLevel=100;state.active=18+iconBonus('odtime');state.overdrive_count=(state.overdrive_count||0)+1;state.overdriveReadyAt=Date.now()+3600000*(1-Math.min(.6,iconBonus('odcd')));state.smokeLevel=100;clickTimes.length=0;save();toast(`OVERDRIVE ACTIVATED • ${+odMult().toFixed(2)}× INCOME · ${Math.round(60*(1-Math.min(.6,iconBonus('odcd'))))} MIN COOLDOWN`);}}else{state.smokeLevel=Math.max(0,(state.smokeLevel||0)-1.5*dt);}}state.charge=state.smokeLevel||0;state.smokeTimer+=dt;state.machineSmokeTimer=(state.machineSmokeTimer||0)+dt;const smokeIncome=Math.max(0,perSecond());const smokeScale=Math.min(3.2,1+Math.log10(1+smokeIncome)/3.2);const ambientInterval=state.active>0?.34:.78;if(prefs.smoke&&state.smokeTimer>=ambientInterval){state.smokeTimer=0;const layer=$('smokeLayer');const w=layer.clientWidth,h=layer.clientHeight;const rainbow=state.active>0;puff(20+Math.random()*Math.max(1,w-40),h+25,rainbow,false,1+(smokeScale-1)*.12)}const machineInterval=.95/Math.min(2.7,1+Math.log10(1+smokeIncome)/2.8);if(prefs.smoke&&state.machineSmokeTimer>=machineInterval){state.machineSmokeTimer=0;const machine=$('device').getBoundingClientRect();const layer=$('smokeLayer');const amount=smokeScale>2.3&&Math.random()<.35?2:1;for(let i=0;i<amount;i++)puff(machine.left+machine.width*(.28+Math.random()*.44)-layer.getBoundingClientRect().left,machine.bottom-layer.getBoundingClientRect().top-8,state.active>0,false,.85+smokeScale*.12)}if(state.blink>0&&prefs.smoke&&Math.random()<.25){const r=$('device').getBoundingClientRect();const layerRect=$('smokeLayer').getBoundingClientRect();puff(r.left+r.width/2-layerRect.left+(Math.random()-.5)*35,r.top-15-layerRect.top,state.active>0,false,.9)}updateUI();saveTimer+=dt;if(saveTimer>5){save();saveTimer=0}requestAnimationFrame(loop)}
+function updateUI(){ $('money').textContent='$'+fmt(state.money);$('perClick').textContent='$'+fmt(perClick());$('perSecond').textContent='$'+fmt(perSecond())+'/s';$('sold').textContent=fmt(state.sold);$('pp').textContent=fmt(state.prestige_points);$('credits').textContent='✦ '+fmt(state.style_credits)+' Style Credits';$('runEarned').textContent='This run: $'+fmt(state.run_earned);$('lifetime').textContent='Lifetime: $'+fmt(state.total_earned);$('heatText').textContent=state.active>0?('ACTIVE · '+Math.ceil(state.active)+'s'):(Date.now()<state.overdriveReadyAt?'COOLDOWN':'READY');$('heatBar').style.width=(state.active>0?Math.max(0,Math.min(100,state.active/(18+iconBonus('odtime'))*100)):state.charge)+'%';$('smokeFill').style.height=(state.active>0?Math.max(0,Math.min(100,state.active/(18+iconBonus('odtime'))*100)):(state.smokeLevel||0))+'%';$('smokeText').textContent=Math.ceil(state.active>0?Math.max(0,Math.min(100,state.active/(18+iconBonus('odtime'))*100)):(state.smokeLevel||0))+'%';const pct=state.active>0?Math.max(0,Math.min(100,state.active/(18+iconBonus('odtime'))*100)):(state.smokeLevel||0);const stage=state.active>0?(pct>=80?'zooted':'wearing off'):pct>=80?'zooted':pct>=60?'fried':pct>=40?'burnt':pct>=20?'baked':'toasted';$('smokeStage').textContent=stage;$('smokeMeter').classList.toggle('maxed',pct>=100&&!(state.active>0));$('smokeMeter').classList.toggle('overdrive',state.active>0);document.body.classList.toggle('overdrive',state.active>0);applyPrefs();}
+let last=performance.now(),saveTimer=0;function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;rollIconAbilities(dt);if(perSecond()>0){state.passiveFrac+=perSecond()*dt;const earnNow=Math.floor(state.passiveFrac);if(earnNow>0){state.passiveFrac-=earnNow;earn(earnNow)}const passiveYarts=passiveSpecs.reduce((sum,x)=>sum+x[2]*state.levels[x[0]]*multiplier(x[0]),0)/5*(1+(state.prestige_nodes.legacy||0)*.05)*(1+(state.prestige_nodes.passive||0)*.10)*(1+iconBonus('passive')+iconBonus('all'));state.passiveSoldFrac+=passiveYarts*dt;const soldNow=Math.floor(state.passiveSoldFrac);if(soldNow>0){state.passiveSoldFrac-=soldNow;state.sold+=soldNow;state.total_sold+=soldNow;checkDesignMilestones()}}if(state.active>0){state.active=Math.max(0,state.active-dt);if(state.active===0){state.smokeLevel=0;toast('Hotbox ended.')}}if(state.blink>0){state.blink-=dt;if(state.blink<=0)$('device').classList.remove('blink')}if(state.active<=0){while(clickTimes.length&&now/1000-clickTimes[0]>1)clickTimes.shift();const cps=clickTimes.length; if(Date.now()>=state.overdriveReadyAt&&cps>=8){state.smokeLevel=Math.min(100,(state.smokeLevel||0)+(100/30)*(cps/8)*dt*(1+iconBonus('charge')));if(state.smokeLevel>=100){state.smokeLevel=100;state.active=18+iconBonus('odtime');state.overdrive_count=(state.overdrive_count||0)+1;state.overdriveReadyAt=Date.now()+3600000*(1-Math.min(.6,iconBonus('odcd')));state.smokeLevel=100;clickTimes.length=0;save();toast(`HOTBOX ACTIVATED • ${+odMult().toFixed(2)}× INCOME · ${Math.round(60*(1-Math.min(.6,iconBonus('odcd'))))} MIN COOLDOWN`);}}else{state.smokeLevel=Math.max(0,(state.smokeLevel||0)-1.5*dt);}}state.charge=state.smokeLevel||0;state.smokeTimer+=dt;state.machineSmokeTimer=(state.machineSmokeTimer||0)+dt;const smokeIncome=Math.max(0,perSecond());const smokeScale=Math.min(3.2,1+Math.log10(1+smokeIncome)/3.2);const ambientInterval=state.active>0?.34:.78;if(prefs.smoke&&state.smokeTimer>=ambientInterval){state.smokeTimer=0;const layer=$('smokeLayer');const w=layer.clientWidth,h=layer.clientHeight;const rainbow=state.active>0;puff(20+Math.random()*Math.max(1,w-40),h+25,rainbow,false,1+(smokeScale-1)*.12)}const machineInterval=.95/Math.min(2.7,1+Math.log10(1+smokeIncome)/2.8);if(prefs.smoke&&state.machineSmokeTimer>=machineInterval){state.machineSmokeTimer=0;const machine=$('device').getBoundingClientRect();const layer=$('smokeLayer');const amount=smokeScale>2.3&&Math.random()<.35?2:1;for(let i=0;i<amount;i++)puff(machine.left+machine.width*(.28+Math.random()*.44)-layer.getBoundingClientRect().left,machine.bottom-layer.getBoundingClientRect().top-8,state.active>0,false,.85+smokeScale*.12)}if(state.blink>0&&prefs.smoke&&Math.random()<.25){const r=$('device').getBoundingClientRect();const layerRect=$('smokeLayer').getBoundingClientRect();puff(r.left+r.width/2-layerRect.left+(Math.random()-.5)*35,r.top-15-layerRect.top,state.active>0,false,.9)}updateUI();saveTimer+=dt;if(saveTimer>5){save();saveTimer=0}requestAnimationFrame(loop)}
 $('importSave').onclick=()=>$('saveFile').click();$('saveFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());for(const k of ['style_credits','style_credit_milestones','total_earned','total_clicks','total_upgrades_bought','total_passive_levels_bought','total_prestiges','total_prestige_points_earned'])if(d[k]!==undefined)state[k]=Math.max(0,Number(d[k])||0);if(Array.isArray(d.completed_achievements))state.completed_achievements=[...new Set(d.completed_achievements)].filter(id=>achievements.some(a=>a[0]===id));if(Array.isArray(d.unlocked_icons))state.unlocked_icons=[...new Set(['og',...d.unlocked_icons])].filter(id=>icons.some(i=>i[0]===id));if(Array.isArray(d.equipped_icons))state.equipped_icons=d.equipped_icons.filter(id=>state.unlocked_icons.includes(id)).slice(0,5);if(!state.equipped_icons.length)state.equipped_icons=['og'];if(Array.isArray(d.unlocked_designs))state.unlocked_designs=[...new Set(d.unlocked_designs)].filter(id=>designDefs.some(x=>x[0]===id));if(Array.isArray(d.favorite_designs))state.favorite_designs=[...new Set(d.favorite_designs)].filter(id=>state.unlocked_designs.includes(id));if(d.total_sold!==undefined)state.total_sold=Math.max(0,Number(d.total_sold)||0);if(d.style_draws!==undefined)state.style_draws=Math.max(0,Math.floor(Number(d.style_draws)||0));if(d.active_design&&state.unlocked_designs.includes(d.active_design))state.active_design=d.active_design;save();render();updateUI();toast('Desktop progress imported!')}catch(err){toast('That save file could not be read.')}e.target.value=''});window.addEventListener('beforeunload',save);updateFactoryName();render();if(state.active_design)applyDesign(state.active_design);else applyDesign('');if(state.login_design_prize)toast('LOGIN BONUS DESIGN: '+designById(state.login_design_prize)[1]+'!');updateUI();requestAnimationFrame(loop);
 
 (function(){const dev=document.getElementById('device');if(!dev)return;let zt;
@@ -1036,10 +1162,9 @@ function decorate(){
   document.querySelectorAll('#content .card').forEach(c=>{
     if(c.classList.contains('has-ico')||c.classList.contains('icon-card'))return;
     const h=c.querySelector('h3');if(!h)return;
-    const parts=h.textContent.split(' · ');const name=parts[0],tag=parts[1]||'';
-    let key=nameToId[name],badge='';
-    if(/level bonus/.test(tag))badge='×2';
-    else if(/\+1% MPS/.test(tag)&&!key)key='_income';
+    const parts=h.textContent.split(' · ');let name=parts[0];const tag=parts[1]||'';
+    let key,badge='';
+    if(/level bonus/.test(tag)){const pp=(c.querySelector('p')||{textContent:''}).textContent.split(' · ');key=nameToId[pp[0]];const mm=/×(\d+)/.exec(pp[1]||'');badge='×'+(mm?mm[1]:'2')}else{key=nameToId[name];if(/\+1% MPS/.test(tag)&&!key)key='_income'}
     if(!key||!ICONS[key])return;
     const d=document.createElement('div');d.className='up-ico';d.style.background=ICONS[key][0];d.setAttribute('aria-hidden','true');
     d.innerHTML=`<svg viewBox="0 0 48 48">${ICONS[key][1]}</svg>`+(badge?`<span class="up-badge">${badge}</span>`:'');
@@ -1053,7 +1178,7 @@ render();
 
 /* ===== portal rebirth ===== */
 (function(){
-const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=()=>(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||document.body.classList.contains('no-distortion');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease={in:t=>t*t*t,out:t=>1-Math.pow(1-t,3),io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 const tween=(ms,f,e=ease.io)=>new Promise(res=>{const t0=performance.now();(function step(now){const p=Math.min(1,Math.max(0,(now-t0)/ms));f(e(p),p);p<1?requestAnimationFrame(step):res()})(t0)});
@@ -1140,12 +1265,12 @@ render();
 const dev=document.getElementById('device');if(!dev)return;const zone=dev.parentElement;
 dev.insertAdjacentHTML('afterbegin','<div class="od-lines" aria-hidden="true"></div><div class="od-aura" aria-hidden="true"></div>');
 const badge=document.createElement('div');badge.className='od-badge';badge.setAttribute('aria-hidden','true');zone.appendChild(badge);
-const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=()=>(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||document.body.classList.contains('no-distortion');
 let on=false,tick=0;
 const cols=['#d4ff7a','#97ce4c','#fff','#ffd93b','#ff7fbf','#8ddcff'];
 function burstSVG(){let pts='';for(let i=0;i<44;i++){const a=i*Math.PI/22,rad=i%2?96:140;pts+=(150+Math.cos(a)*rad).toFixed(1)+','+(150+Math.sin(a)*rad).toFixed(1)+' '}
   let in2='';for(let i=0;i<30;i++){const a=i*Math.PI/15,rad=i%2?70:100;in2+=(150+Math.cos(a)*rad).toFixed(1)+','+(150+Math.sin(a)*rad).toFixed(1)+' '}
-  return `<svg viewBox="0 0 300 300"><polygon points="${pts}" fill="#ffd93b" stroke="#0d1f1a" stroke-width="6" stroke-linejoin="round"/><polygon points="${in2}" fill="#fff6a8" stroke="#0d1f1a" stroke-width="3" stroke-linejoin="round"/><text x="150" y="162" text-anchor="middle" font-family="Bangers,Impact,'Arial Black',sans-serif" font-size="46" letter-spacing="2" fill="#97ce4c" stroke="#0d1f1a" stroke-width="9" paint-order="stroke" stroke-linejoin="round">OVERDRIVE!</text></svg>`}
+  return `<svg viewBox="0 0 300 300"><polygon points="${pts}" fill="#ffd93b" stroke="#0d1f1a" stroke-width="6" stroke-linejoin="round"/><polygon points="${in2}" fill="#fff6a8" stroke="#0d1f1a" stroke-width="3" stroke-linejoin="round"/><text x="150" y="162" text-anchor="middle" font-family="Bangers,Impact,'Arial Black',sans-serif" font-size="46" letter-spacing="2" fill="#97ce4c" stroke="#0d1f1a" stroke-width="9" paint-order="stroke" stroke-linejoin="round">HOTBOX!</text></svg>`}
 function start(){
   const r=dev.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(!reduce()){
@@ -1156,7 +1281,7 @@ function start(){
     zone.animate([{transform:'translate(0,0)'},{transform:'translate(-7px,4px)'},{transform:'translate(6px,-5px)'},{transform:'translate(-5px,-3px)'},{transform:'translate(4px,4px)'},{transform:'translate(-2px,1px)'},{transform:'translate(0,0)'}],{duration:420});
   }
   tick=setInterval(()=>{
-    badge.textContent='OVERDRIVE ×'+(+odMult().toFixed(2))+' · '+Math.max(0,Math.ceil(state.active))+'s';
+    badge.textContent='HOTBOX ×'+(+odMult().toFixed(2))+' · '+Math.max(0,Math.ceil(state.active))+'s';
     if(reduce())return;
     const rr=dev.getBoundingClientRect();
     for(let i=0;i<2;i++){
@@ -1316,7 +1441,7 @@ const SKIN={pale:'#f6d3b8',light:'#efc39c',tan:'#dba777',med:'#c68a5a',brown:'#a
 const CREWS={
  street:{name:'Street Team',emoji:'👟',color:'#ff9f43',blurb:'Hands-on sellers who turn every click into cash.',bg:['#ff9f43','#ffd98a']},
  office:{name:'Back Office',emoji:'📎',color:'#2ec4b6',blurb:'The operations crew keeping the money flowing while you sleep.',bg:['#2ec4b6','#a6f0d8']},
- night:{name:'Night Shift',emoji:'🌙',color:'#8a6bff',blurb:'Overdrive specialists. They live for the rush.',bg:['#7a5cff','#c4a8ff']},
+ night:{name:'Night Shift',emoji:'🌙',color:'#8a6bff',blurb:'Hotbox specialists. They live for the rush.',bg:['#7a5cff','#c4a8ff']},
  brand:{name:'Brand & Hype',emoji:'📣',color:'#ff6fb5',blurb:'Faces and voices that make every yart a must-have.',bg:['#ff6fb5','#ffc2de']},
  board:{name:'Boardroom',emoji:'💼',color:'#f2b93b',blurb:'Suits who squeeze more out of every Rebirth.',bg:['#f2b93b','#ffe5a0']}
 };
@@ -1354,7 +1479,7 @@ const ROSTER=[
   look:{skin:SKIN.pale,hair:'long',hc:'#b04ad8',brow:'angry',eyes:'smug',lash:true,mouth:'smirk',lip:'#5d1d8a',outfit:'leather',oc:'#14161f',oc2:'#cfd3e6',extras:['choker'],ear:'#c9a7ff',bg:CREWS.night.bg}},
  {id:'fitz',name:'Eddie "Fitz" Fitzgerald',role:'Rush-Hour Runner',crew:'night',rarity:'epic',goal:{t:'od',n:5},bonuses:[['odtime',4],['odcd',.10]],
   look:{skin:SKIN.light,hair:'quiff',hc:'#d9632a',brow:'raised',eyes:'wide',mouth:'grin',outfit:'jacket',oc:'#2f6fd0',oc2:'#f4f0e0',extras:['freckles'],hat:'headset',hatc:'#222',hatc2:'#7ed957',bg:CREWS.night.bg}},
- {id:'vexa',name:'Vexa Okonkwo',role:'Queen of Overdrive',crew:'night',rarity:'legendary',goal:{t:'od',n:8},bonuses:[['odpower',.15],['odtime',6],['odcd',.15]],
+ {id:'vexa',name:'Vexa Okonkwo',role:'Queen of the Hotbox',crew:'night',rarity:'legendary',goal:{t:'od',n:8},bonuses:[['odpower',.15],['odtime',6],['odcd',.15]],
   look:{skin:SKIN.deep,hair:'afro',hc:'#140d1c',glasses:'visor',gc:'#35e0ff',brow:'arch',eyes:'normal',lash:true,mouth:'lips',lip:'#a122c9',outfit:'jacket',oc:'#7a5cff',oc2:'#d9ccff',ear:'hoop:#35e0ff',bg:CREWS.night.bg}},
  /* BRAND & HYPE */
  {id:'bree',name:'Bree Callahan',role:'Local Influencer',crew:'brand',rarity:'common',goal:{t:'sold',n:500},bonuses:[['all',.035]],
@@ -1436,8 +1561,8 @@ const shortName=c=>{const m=c.name.match(/"([^"]+)"/);if(m)return m[1];return c.
 function bonusText(k,v){switch(k){
  case'click':return `+${pctS(v)}% click income`;case'passive':return `+${pctS(v)}% passive income`;case'all':return `+${pctS(v)}% all income`;
  case'discount':return `${pctS(v)}% cheaper upgrades`;case'crit':return `+${pctS(v)}% crit chance (${CRIT_MULT}× click)`;
- case'charge':return `+${pctS(v)}% Overdrive charge speed`;case'odpower':return `+${+v.toFixed(2)}× Overdrive multiplier`;
- case'odtime':return `+${+v.toFixed(1)}s Overdrive duration`;case'odcd':return `-${pctS(v)}% Overdrive cooldown`;case'prestige':return `+${pctS(v)}% Prestige Points`}return k}
+ case'charge':return `+${pctS(v)}% Hotbox charge speed`;case'odpower':return `+${+v.toFixed(2)}× Hotbox multiplier`;
+ case'odtime':return `+${+v.toFixed(1)}s Hotbox duration`;case'odcd':return `-${pctS(v)}% Hotbox cooldown`;case'prestige':return `+${pctS(v)}% Prestige Points`}return k}
 function bonusShort(k,v){switch(k){
  case'click':return `+${pctS(v)}% click`;case'passive':return `+${pctS(v)}% passive`;case'all':return `+${pctS(v)}% all income`;
  case'discount':return `-${pctS(v)}% prices`;case'crit':return `${pctS(v)}% crit`;case'charge':return `+${pctS(v)}% OD charge`;
@@ -1493,7 +1618,7 @@ function goalVal(g){switch(g.t){case'clicks':return state.total_clicks;case'sold
  case'lines':return state.total_passive_levels_bought;case'upg':return state.total_upgrades_bought}return 0}
 function goalText(g){const n=g.n,f=fmt(n);switch(g.t){case'clicks':return `Click the yart ${f} times`;case'sold':return `Sell ${f} yarts`;case'earned':return `Earn $${f} in total`;case'run':return `Earn $${f} in a single run`;
  case'rebirths':return n===1?'Rebirth once':`Rebirth ${n} times`;case'pp':return `Earn ${f} lifetime Prestige Points`;case'ach':return `Complete ${n} achievements`;
- case'od':return n===1?'Trigger Overdrive once':`Trigger Overdrive ${n} times`;case'lines':return `Buy ${f} production levels`;case'upg':return `Buy ${f} upgrades`}return ''}
+ case'od':return n===1?'Trigger Hotbox once':`Trigger Hotbox ${n} times`;case'lines':return `Buy ${f} production levels`;case'upg':return `Buy ${f} upgrades`}return ''}
 const AVC={};const av=c=>AVC[c.id]||(AVC[c.id]=avatarSVG(c.look));
 const popQueue=[];let popBusy=false;
 function recruitPop(c){popQueue.push(c);if(!popBusy)nextPop()}
@@ -1573,12 +1698,12 @@ const _ru2=renderUpgrades;
 renderUpgrades=function(){const sc=$('content').scrollTop;_ru2();injectPerks();lastSig=structSig();$('content').scrollTop=sc};
 function injectPerks(){const box=$('content');if(!box||state.tab!=='upgrades')return;
   const anchor=[...box.querySelectorAll('.section-title')].find(e=>/core production/i.test(e.textContent));
-  const own=state.perks||[],vis=PERKS.filter(p=>own.includes(p.id)||state.run_earned>=p.req),next=PERKS.find(p=>!own.includes(p.id)&&state.run_earned<p.req);
-  let h='<div class="section-title">Business perks · single purchase</div>';
+  const own=state.perks||[],vis=PERKS.filter(p=>!own.includes(p.id)&&state.run_earned>=p.req),next=PERKS.find(p=>!own.includes(p.id)&&state.run_earned<p.req);
+  let h=(vis.length||next)?'<div class="section-title">Business perks · single purchase</div>':'';
   h+=vis.map(p=>{const price=Math.max(1,Math.floor(p.cost*discount())),has=own.includes(p.id),ic=perkIcon(p.kind);
     return `<article class="card has-ico perk"><div class="up-ico" style="background:${ic[0]}" aria-hidden="true"><svg viewBox="0 0 48 48">${ic[1]}</svg></div><div class="meta"><h3>${p.name}</h3><p>${bonusText(p.kind,p.val)}<span class="perk-flavor"> · ${p.flavor}</span></p></div><button class="buy ${has?'owned':'blue'}" ${has?'disabled':`data-price="${price}" ${state.money<price?'disabled':''}`}>${has?'OWNED':'$'+fmt(price)}</button></article>`}).join('');
   if(next){const ic=perkIcon(next.kind);h+=`<article class="card has-ico perk teaser"><div class="up-ico" style="background:${ic[0]}" aria-hidden="true"><svg viewBox="0 0 48 48">${ic[1]}</svg></div><div class="meta"><h3>🔒 ${next.name}</h3><p>Unlocks after you earn $${fmt(next.req)} this run.</p></div></article>`}
-  h+='<p class="muted" style="margin:2px 0 8px;font-size:11.5px;color:#cfe8d4">Perks reset when you Rebirth.</p>';
+  if(vis.length||next)h+='<p class="muted" style="margin:2px 0 8px;font-size:11.5px;color:#cfe8d4">Perks reset when you Rebirth.</p>';
   const w=document.createElement('div');w.id='perkBox';w.innerHTML=h;anchor?anchor.parentNode.insertBefore(w,anchor):box.appendChild(w);
   w.querySelectorAll('[data-perk]').forEach(()=>{});w.querySelectorAll('.buy[data-price]').forEach((b,i)=>{const id=vis.filter(p=>!own.includes(p.id))[i].id;b.onclick=()=>buyPerk(id)})}
 
@@ -1634,19 +1759,19 @@ const Q={
  sunset:{tag:'Builder',story:'A real operation has real staff.',steps:[S('Own production levels',_sum,25)]},
  toxic:{tag:'Recruiter',story:'Every business starts with a crew.',steps:[S('Recruit squad members',_rec,3)]},
  chrome:{tag:'Shopper',story:'Spend smart, shine harder.',steps:[S('Own Business Perks in one run',()=>(state.perks||[]).length,3)]},
- arcade:{tag:'Thrill',story:'Feel the rush at least once.',steps:[S('Trigger Overdrive',()=>state.overdrive_count||0,1)]},
+ arcade:{tag:'Thrill',story:'Feel the rush at least once.',steps:[S('Trigger Hotbox',()=>state.overdrive_count||0,1)]},
  crimson:{tag:'Build',story:'Pile on the crits. Make every tap count.',steps:[S('Reach crit chance %',()=>Math.floor(critChance()*100),15)]},
  nebula:{tag:'Volume',story:'A galaxy of satisfied customers.',steps:[S('Yarts sold',()=>state.total_sold,100000)]},
  matrix:{tag:'Mentor',story:'Train one star until they glow.',steps:[S('Raise any squad member to Level',_maxIconLv,3)]},
  glacier:{tag:'Collector',story:'Cool under pressure, decorated for it.',steps:[S('Complete achievements',()=>state.completed_achievements.length,10)]},
- inferno:{tag:'Adrenaline',story:'Burn bright. Burn often.',steps:[S('Trigger Overdrive',()=>state.overdrive_count||0,5)]},
+ inferno:{tag:'Adrenaline',story:'Burn bright. Burn often.',steps:[S('Trigger Hotbox',()=>state.overdrive_count||0,5)]},
  aurora:{tag:'Rebirth',story:'Step through the portal for the first time.',steps:[S('Rebirth',()=>state.total_prestiges,1)]},
  royal:{tag:'Teamwork',story:'A crew that works as one.',steps:[S('Equip squad members from the same crew',_bestSet,3)]},
  prism:{tag:'Full house',story:'Every color of the spectrum on your payroll.',steps:[S('Recruit squad members',_rec,12)]},
  void:{tag:'Veteran',story:'You have seen the other side. Repeatedly.',steps:[S('Rebirth',()=>state.total_prestiges,3)]},
  /* ---- legendary trials: three goals each ---- */
- legend_aurora:{tag:'Trial',story:'Command the night shift through the portal.',steps:[S('Rebirth',()=>state.total_prestiges,10),S('Recruit the full Night Shift',()=>_crewDone('night'),1),S('Trigger Overdrive',()=>state.overdrive_count||0,25)]},
- legend_inferno:{tag:'Trial',story:'Click like the world is ending.',steps:[S('Reach crit chance %',()=>Math.floor(critChance()*100),30),S('Yarts sold',()=>state.total_sold,1000000),S('Trigger Overdrive',()=>state.overdrive_count||0,50)]},
+ legend_aurora:{tag:'Trial',story:'Command the night shift through the portal.',steps:[S('Rebirth',()=>state.total_prestiges,10),S('Recruit the full Night Shift',()=>_crewDone('night'),1),S('Trigger Hotbox',()=>state.overdrive_count||0,25)]},
+ legend_inferno:{tag:'Trial',story:'Click like the world is ending.',steps:[S('Reach crit chance %',()=>Math.floor(critChance()*100),30),S('Yarts sold',()=>state.total_sold,1000000),S('Trigger Hotbox',()=>state.overdrive_count||0,50)]},
  legend_glacier:{tag:'Trial',story:'Total control of your operation.',steps:[S('Business Perks in one run',()=>(state.perks||[]).length,20),S('Rebirth',()=>state.total_prestiges,5),S('Complete achievements',()=>state.completed_achievements.length,20)]},
  legend_matrix:{tag:'Trial',story:'Master every line of the business.',steps:[S('Own production lines',_lines,20),S('Recruit squad members',_rec,20),S('Raise a squad member to Level',_maxIconLv,5)]},
  legend_royal:{tag:'Trial',story:'The boardroom takes the throne.',steps:[S('Recruit the full Boardroom',()=>_crewDone('board'),1),S('Equip 5 from one crew',_bestSet,5),S('Lifetime earnings',()=>state.total_earned,1e12)]},
@@ -1726,7 +1851,7 @@ let ctx=null,master,sfxBus,musBus,analyser,dryBus,verb,verbSend,delay,delaySend,
 function reverbIR(sec){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}return b}
 function init(){
  if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- ctx=new AC();master=ctx.createGain();master.gain.value=.9;
+ ctx=new AC({latencyHint:'playback'});master=ctx.createGain();master.gain.value=.9;
  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3.5;comp.attack.value=.01;comp.release.value=.25;
  analyser=ctx.createAnalyser();analyser.fftSize=512;
  master.connect(comp);comp.connect(analyser);analyser.connect(ctx.destination);
@@ -1759,8 +1884,8 @@ function noise(t,d,v,f,dest,q,type){
 let lastClick=0,combo=0;
 const SFX={
  click(){const t=ctx.currentTime;combo=t-lastClick<.45?Math.min(combo+1,8):0;lastClick=t;
-  const f=520*Math.pow(2,[0,2,4,7,9,12,14,16,19][combo]/12);
-  tone({f,f2:f*.7,type:'triangle',a:.004,d:.09,v:.35,t});noise(t,.03,.18,3000)},
+  const f=300*Math.pow(2,[0,2,4,5,7,9,11,12,14][combo]/12);
+  tone({f,f2:f*.78,type:'sine',a:.004,d:.1,v:.3,t});tone({f:f*2,f2:f*1.5,type:'triangle',a:.003,d:.05,v:.06,t});noise(t,.03,.1,1400)},
  crit(){const t=ctx.currentTime;[0,4,7,12,16].forEach((n,i)=>tone({f:hz(76+n),type:'square',a:.003,d:.12,v:.13,t:t+i*.045}));
   tone({f:1900,f2:5200,type:'sine',a:.01,d:.35,v:.12,t:t+.05});noise(t,.06,.3,5000)},
  buy(){const t=ctx.currentTime;tone({f:660,type:'square',a:.003,d:.08,v:.16,t});tone({f:990,type:'square',a:.003,d:.16,v:.16,t:t+.07});noise(t+.07,.05,.12,6000)},
@@ -1831,7 +1956,7 @@ const intensity=()=>{if(typeof state==='undefined')return 0;const rb=state.total
 const odOn=()=>typeof state!=='undefined'&&state.active>0;
 function schedGreenhouse(){
  const od=odOn(),inten=Math.max(od?2:0,intensity());const bpm=od?92:76,sd=60/bpm/4;
- while(nextT<ctx.currentTime+.4){
+ while(nextT<ctx.currentTime+1.1){
   const s=step%16,bi=Math.floor(step/16),bar=bi%8,sec=Math.floor(bi/8)%4,name=FORM[sec][bar],ch=C[name];
   const sw=(s%2===1)?sd*.22:0,t=nextT+sw;
   if(s===0){ /* bar start */
@@ -1848,7 +1973,7 @@ function schedGreenhouse(){
   /* rhodes comping */
   const comp=sec===2?[0,3,8,11]:[0,6,10];
   if(comp.includes(s)){const vel=(s===0?1:.78)*(.85+Math.random()*.3);ch.k.forEach((k,i)=>rhodes(k,t+i*.012,sd*(s===0?5:3),vel*.9,dryBus));ch.k.forEach((k,i)=>{if(i<2)rhodes(k,t+i*.012,sd*3,vel*.2,verbSend)})}
-  /* lead, introduced as you progress, always during Overdrive */
+  /* lead, introduced as you progress, always during Hotbox */
   if((inten>=1&&(sec===1||sec===3))||inten>=3||od){const mel=melodyBar(sec,bar,name);mel.forEach(([st,n,len])=>{if(st===s)lead(n,t,len*sd,.075+(od?.02:0))})}
   /* high bell sparkle */
   if(inten>=3&&s===12&&bar%2===1)rhodes(ch.k[3]+24,t,.6,.3,delaySend);
@@ -1856,7 +1981,7 @@ function schedGreenhouse(){
 }
 function schedCosmic(){
  const sd=60/60/4;const prog=['Am9','Fmaj9','Cmaj9','Em7'];
- while(nextT<ctx.currentTime+.5){
+ while(nextT<ctx.currentTime+1.2){
   const s=step%32,bar=Math.floor(step/32)%4,ch=C[prog[bar]],t=nextT;
   if(s===0){pad(ch.k.map(k=>k-12),t,sd*32,.03);pad([ch.b+12,ch.b+19],t,sd*32,.02);bass(ch.b,t,sd*30,.42)}
   if(s%4===0&&((step/4)|0)%3!==2){const r=rngS(bar*91+s);const k=ch.k[Math.floor(r()*4)]+12*(r()<.5?1:2);const g=ctx.createGain();g.gain.value=1;rhodes(k,t,sd*3,.55,verbSend);rhodes(k,t,sd*3,.3,delaySend)}
@@ -1868,7 +1993,7 @@ function startMusic(){if(!ctx||timer)return;step=0;nextT=ctx.currentTime+.15;tim
 function stopMusic(){clearInterval(timer);timer=null}
 
 /* ---------- wiring ---------- */
-function unlock(){init();if(ctx&&ctx.state==='suspended')ctx.resume()}
+function unlock(){init();if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});if(ctx&&!ctx.__w){ctx.__w=1;ctx.onstatechange=()=>{if(ctx.state==='suspended'&&!document.hidden)ctx.resume().catch(()=>{})}}}
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,unlock,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else ctx.resume()});
 
@@ -1878,7 +2003,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(b.classList.contains('tab')){play('tab');return}
  if(b.classList.contains('buy')&&!b.disabled&&!b.hasAttribute('data-lock')){setTimeout(()=>play('buy'),0)}
 },true);
-const _toast=toast;toast=function(t){_toast.apply(this,arguments);if(/OVERDRIVE ACTIVATED/.test(t))play('overdrive');else if(/wiped/i.test(t))play('wipe');else if(!/RECRUIT|GACHA/i.test(t))play('toast')};
+const _toast=toast;toast=function(t){_toast.apply(this,arguments);if(/HOTBOX ACTIVATED/.test(t))play('overdrive');else if(/wiped/i.test(t))play('wipe');else if(!/RECRUIT|GACHA/i.test(t))play('toast')};
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;const c=n.className&&n.className.toString()||'';
  if(c.includes('popup')&&c.includes('crit'))play('crit');
  else if(c.includes('recruit-pop'))play('recruit');
@@ -2001,7 +2126,7 @@ function drawSky(t,still){
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
  const s=K*DPR;ctx.setTransform(s,0,0,s,0,0);ctx.save();
  ctx.beginPath();PANES.forEach(p=>{ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath()});ctx.clip();
- const od=typeof state!=='undefined'&&state.active>0;
+ const od=typeof state!=='undefined'&&state.active>0&&!document.body.classList.contains('no-distortion');
  /* aurora ribbons */
  ctx.globalCompositeOperation='lighter';
  for(let b=0;b<3;b++){const hue=od?(8+b*22+Math.sin(t*.8)*10):(150+b*60+Math.sin(t*.12+b)*30);const base=od?.13:.07;
@@ -2095,7 +2220,7 @@ pp:['#d4ff7a',`<circle cx="24" cy="25" r="18" fill="#97ce4c" ${ST}/><circle cx="
 style:['#ffc4e3',`<path d="M24 6 C10 6 4 16 6 27 C8 38 19 43 27 40 C33 38 28 32 33 30 C39 28 45 30 43 22 C41 11 34 6 24 6Z" fill="#ffe6b8" ${ST}/><circle cx="15" cy="19" r="3.6" fill="#ff5d50" ${TH}/><circle cx="25" cy="14" r="3.6" fill="#58d36b" ${TH}/><circle cx="35" cy="19" r="3.6" fill="#4dbeeb" ${TH}/><circle cx="14" cy="31" r="3.6" fill="#ffd93b" ${TH}/><path d="M24 40 L44 8" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M24 40 L44 8" fill="none" stroke="#b87333" stroke-width="2.6" stroke-linecap="round"/>`],
 heirloom:['#ffe8a8',`<path d="M6 24 Q6 9 24 9 Q42 9 42 24Z" fill="#cf8a45" ${ST}/><rect x="6" y="24" width="36" height="18" rx="3" fill="#b9733a" ${ST}/><path d="M6 24 H42 M16 12 V42 M32 12 V42" fill="none" ${TH}/><rect x="20" y="22" width="8" height="9" rx="2" fill="#ffd93b" ${ST}/><circle cx="24" cy="26" r="1.4" fill="${I}"/>${spark(40,6,5,'#fff3a0')}${spark(8,8,3.6,'#fff3a0')}`]
 };
-const BR=[['wealth','Wealth','#58d36b','💰'],['hustle','Hustle','#ff9f43','👆'],['industry','Industry','#2ec4b6','🏭'],['drive','Overdrive','#8a6bff','⚡'],['rebirth','Rebirth','#4dbeeb','🌀']];
+const BR=[['wealth','Wealth','#58d36b','💰'],['hustle','Hustle','#ff9f43','👆'],['industry','Industry','#2ec4b6','🏭'],['drive','Hotbox','#8a6bff','⚡'],['rebirth','Rebirth','#4dbeeb','🌀']];
 const pc=v=>(Math.round(v*10)/10)+'%';
 const NODES=[
  ['seed','wealth',0,'Seed Money',5,'Start every Rebirth with $25,000 per level.',l=>'$'+fmt(l*25000)+' starting cash'],
@@ -2106,17 +2231,17 @@ const NODES=[
  ['muscle','hustle',0,'Thumb Callus',5,'+8% click income per level.',l=>'+'+l*8+'% click'],
  ['lucky','hustle',1,'Four-Leaf Yart',5,'+4% crit chance and +0.5× crit damage per level.',l=>'+'+l*4+'% crit · crits ×'+(4+.5*l)],
  ['jackpot','hustle',2,'Jackpot Jar',5,'Every Nth click pays ×10. N drops by 10 per level.',l=>l?'every '+(70-l*10)+'th click pays ×10':'not owned'],
- ['static','hustle',3,'Static Fingers',5,'+0.2% click income per 1% of Overdrive charge, per level.',l=>'up to +'+l*20+'% click at full charge'],
+ ['static','hustle',3,'Static Fingers',5,'+0.2% click income per 1% of Hotbox charge, per level.',l=>'up to +'+l*20+'% click at full charge'],
  ['ghost','hustle',4,'Ghost Hand',5,'A spectral hand taps for you: 0.6 taps per second per level at half click value.',l=>(l*.6).toFixed(1)+' taps/s'],
  ['hired','industry',0,'Hired Help',5,'Start every Rebirth with free Intern Sellers, Pop-Up Sellers and Veterans.',l=>'+'+8*l+' / '+4*l+' / '+2*l+' levels'],
  ['synergy','industry',1,'Assembly Synergy',5,'+1% passive income per production line you own, per level.',l=>'+'+l+'% per line owned'],
- ['overtime','industry',2,'Overtime Pay',5,'+12% passive income per level, but only while Overdrive is on.',l=>'+'+l*12+'% passive in Overdrive'],
+ ['overtime','industry',2,'Overtime Pay',5,'+12% passive income per level, but only while Hotbox is on.',l=>'+'+l*12+'% passive in Hotbox'],
  ['crew','industry',3,'Crew Synergy',5,'Your squad and business perk bonuses are 8% stronger per level.',l=>'×'+(1+l*.08).toFixed(2)+' squad & perks'],
- ['capacitor','drive',0,'Rapid Charge',5,'Overdrive charges 15% faster per level.',l=>'+'+l*15+'% charge speed'],
- ['reactor','drive',1,'Overdrive Reactor',5,'+0.2× Overdrive income multiplier per level.',l=>'+'+(l*.2).toFixed(1)+'× multiplier'],
- ['afterburn','drive',2,'Afterburner',5,'+3 seconds of Overdrive per level.',l=>'+'+l*3+'s duration'],
- ['coolant','drive',3,'Coolant Loop',5,'Overdrive cooldown is 10% shorter per level.',l=>'-'+l*10+'% cooldown'],
- ['battery','drive',4,'Portal Battery',5,'Start each Rebirth with 20% Overdrive charge per level. Level 5 also resets the cooldown.',l=>l*20+'% charge'+(l>=5?' + cooldown reset':'')],
+ ['capacitor','drive',0,'Rapid Charge',5,'Hotbox charges 15% faster per level.',l=>'+'+l*15+'% charge speed'],
+ ['reactor','drive',1,'Hotbox Reactor',5,'+0.2× Hotbox income multiplier per level.',l=>'+'+(l*.2).toFixed(1)+'× multiplier'],
+ ['afterburn','drive',2,'Afterburner',5,'+3 seconds of Hotbox per level.',l=>'+'+l*3+'s duration'],
+ ['coolant','drive',3,'Coolant Loop',5,'Hotbox cooldown is 10% shorter per level.',l=>'-'+l*10+'% cooldown'],
+ ['battery','drive',4,'Portal Battery',5,'Start each Rebirth with 20% Hotbox charge per level. Level 5 also resets the cooldown.',l=>l*20+'% charge'+(l>=5?' + cooldown reset':'')],
  ['pp','rebirth',0,'Portal Resonance',5,'+10% Prestige Points from every Rebirth per level.',l=>'+'+l*10+'% PP'],
  ['style','rebirth',1,'Style Mentor',5,'+1 Style Credit from every Rebirth per level.',l=>'+'+l+' ✦ per Rebirth'],
  ['heirloom','rebirth',2,'Heirloom Perks',5,'Keep your cheapest 2 Business Perks per level through a Rebirth.',l=>'keep '+l*2+' perks']
@@ -2179,6 +2304,22 @@ renderPrestige=function(){
  document.querySelectorAll('[data-rbbuy]').forEach(b=>b.onclick=()=>buy(b.dataset.rbbuy));$('content').scrollTop=sc};
 setInterval(()=>{if(state.tab!=='prestige')return;const rw=$('rbReward');if(!rw)return;const reward=prestigeReward();rw.textContent=reward+' PP';const nd=$('rbNeed');if(nd)nd.textContent=reward<1?'Earn $'+fmt(Math.max(0,1e6-state.run_earned))+' more this run to unlock your first PP':'Next +1 PP at $'+fmt(needNext())+' more this run';const b=$('rebirth');if(b){b.disabled=reward<1;b.textContent='REBIRTH · +'+reward+' PP'}},700);
 window.__RB={NODES,buy,cost,spentAll,rbBonus};
+render();
+})();
+
+/* ===== polish: owned strip, fit-to-box numbers ===== */
+(function(){
+const _ru=renderUpgrades;
+renderUpgrades=function(){const sc=$('content').scrollTop;_ru.apply(this,arguments);
+ const names=[...(window.__owned||[]),...(state.perks||[]).map(id=>{const p=PERKS.find(x=>x.id===id);return p?p.name:null}).filter(Boolean)];
+ const box=$('content');if(box&&names.length){const d=document.createElement('details');d.className='owned-strip';d.open=!!renderUpgrades.open;
+  d.innerHTML=`<summary>✔ Purchased boosts · ${names.length}</summary><div class="oc">${names.map(n=>`<span>${n}</span>`).join('')}</div>`;d.addEventListener('toggle',()=>{renderUpgrades.open=d.open});box.insertBefore(d,box.firstChild)}
+ box.scrollTop=sc};
+const targets=()=>[...document.querySelectorAll('.left .stat strong'),document.getElementById('money')].filter(Boolean);
+const last=new WeakMap();
+function fit(el){const key=el.textContent+'|'+el.clientWidth;if(last.get(el)===key)return;el.style.fontSize='';const base=parseFloat(getComputedStyle(el).fontSize);let f=base,guard=0;
+ while(el.scrollWidth>el.clientWidth+1&&f>base*.5&&guard++<24){f*=.94;el.style.fontSize=f+'px'}last.set(el,el.textContent+'|'+el.clientWidth)}
+setInterval(()=>targets().forEach(fit),250);addEventListener('resize',()=>targets().forEach(e=>last.delete(e)));
 render();
 })();
 </script></body></html>
