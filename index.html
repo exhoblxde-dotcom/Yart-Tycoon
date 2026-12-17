@@ -1348,6 +1348,32 @@ body.lu-inferno #dzDefault{min-width:0}
 .card.jflash{animation:jcard .55s ease-out}
 @keyframes jcard{0%{transform:scale(.97);box-shadow:0 0 0 0 rgba(212,255,122,.9)}45%{transform:scale(1.015);box-shadow:0 0 0 8px rgba(212,255,122,.55),0 0 26px rgba(212,255,122,.8)}100%{transform:none;box-shadow:0 0 0 0 rgba(212,255,122,0)}}
 @media (prefers-reduced-motion:reduce){.jbit{display:none}.card.jflash{animation:none}}
+
+/* ===== declutter: calmer left panel ===== */
+.left .brand+.sub,.left .money+.sub{display:none!important}
+.left .stats{display:flex!important;justify-content:center;gap:clamp(14px,3vw,30px)!important;margin:2px 0 0!important}
+.left .stat{flex:0 0 auto;text-align:center;padding:3px 16px 4px!important;min-width:104px;border-width:3px!important;border-radius:14px!important;box-shadow:3px 3px 0 var(--ink)!important;animation-name:none}
+.left .stat:nth-child(1){transform:rotate(-2deg)}.left .stat:nth-child(2){transform:rotate(1.5deg)}.left .stat:nth-child(4){transform:rotate(-1deg)}
+.left .stat small{display:block;font-size:9.5px!important;letter-spacing:.1em}
+.left .stat strong{font-size:clamp(16px,2.5vh,21px)!important;line-height:1.15}
+.left .stats{margin:10px 0 0!important}
+.left .stat:nth-child(3){display:none!important}
+.left .stat:nth-child(4){display:none!important}
+.left.has-pp .stat:nth-child(4){display:block!important}
+.left .rename-hint{font-size:10.5px!important;opacity:.5!important;margin:0!important}
+.left .rename-hint:hover{opacity:1!important}
+.left .clickhint{transition:opacity .6s,max-height .6s;max-height:40px;overflow:hidden}
+.left .bottom-stats{display:none!important}
+.left .heatlabel{font-size:11px!important}
+.left .device-zone .device{zoom:1.16}
+@media(max-width:700px){.left .device-zone .device{zoom:1}}
+/* ===== charm + cash chip ===== */
+.cashchip{background:linear-gradient(180deg,#d4ff7a,#97ce4c)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:999px;box-shadow:3px 3px 0 var(--ink);font-family:var(--display);letter-spacing:.05em;font-size:17px!important;padding:3px 14px!important;white-space:nowrap}
+.topline{gap:8px;flex-wrap:wrap}
+.clickhint.sold{font-family:var(--marker)}
+/* cash chip: phones/tablets only (desktop already shows the big number) */
+#cashChip{display:none!important}
+@media (max-width:900px){#cashChip{display:inline-block!important}}
 </style></head>
 <body><div class="smoke-layer" id="smokeLayer" aria-hidden="true"></div>
 <main class="app">
@@ -3174,4 +3200,11 @@ setInterval(()=>{try{const hb=document.getElementById('heatText'),bw=hb&&hb.clos
  const w=document.getElementById('heatBar');if(w){w.parentElement.classList.toggle('ready',parseFloat((document.getElementById('heatText')||{}).textContent)>=90)}
  const pt=document.querySelector('.tab[data-tab="prestige"]');if(pt)pt.classList.toggle('ready',prestigeReward()>0)}catch(e){}},600);
 })();
+
+/* ===== declutter helpers ===== */
+setInterval(()=>{try{const l=document.querySelector('section.left');if(!l)return;l.classList.toggle('has-pp',(state.total_prestige_points_earned||0)>0);l.classList.toggle('seasoned',(state.total_clicks||0)>=25)}catch(e){}},700);
+
+setInterval(()=>{try{let c=document.getElementById('cashChip');const cr=document.getElementById('credits');if(!c&&cr){c=document.createElement('div');c.id='cashChip';c.className='credits cashchip';c.title='Your cash';cr.parentNode.insertBefore(c,cr)}
+if(c)c.textContent='💵 $'+fmt(state.money);
+const h=document.querySelector('.left .clickhint');if(h){if((state.total_clicks||0)>=25){h.classList.add('sold');h.textContent='☁ '+fmt(state.total_sold||0)+' yarts sold'}}}catch(e){}},250);
 </script></body></html>
